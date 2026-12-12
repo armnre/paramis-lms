@@ -1,0 +1,367 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   PARAMIS LMS — Design System Foundations
+   Tokens mirror src/lib/design-tokens.ts. Components must use these
+   variables (or the token module) — never hardcoded hex values.
+   ========================================================================== */
+
+@theme inline {
+  --font-sans: var(--font-vazirmatn), "Vazirmatn", "Tahoma", system-ui, sans-serif;
+  --font-mono: var(--font-mono), "JetBrains Mono", ui-monospace, monospace;
+
+  /* Brand */
+  --color-primary: #6758e8;
+  --color-primary-hover: #5747d6;
+  --color-primary-soft: #f0edff;
+  --color-secondary: #8b7cf6;
+  --color-accent: #4799f5;
+
+  /* Semantic */
+  --color-success: #19a878;
+  --color-warning: #f3a640;
+  --color-danger: #e45565;
+
+  /* Neutrals */
+  --color-bg: #f7f8fc;
+  --color-surface: #ffffff;
+  --color-ink: #171a2b;
+  --color-ink-2: #697087;
+  --color-ink-3: #9aa1b4;
+  --color-border: #e8eaf2;
+  --color-dark: #101426;
+
+  /* Extended semantic scale (see src/lib/design-tokens.ts) */
+  --color-primary-hover: #5747d6;
+  --color-primary-soft: #f0edff;
+  --color-success: #19a878;
+  --color-success-soft: #e6f6f0;
+  --color-success-deep: #0f7a58;
+  --color-warning: #f3a640;
+  --color-warning-soft: #fef4e7;
+  --color-warning-deep: #b7791f;
+  --color-danger: #e45565;
+  --color-danger-soft: #fdecef;
+  --color-danger-deep: #c3364a;
+  --color-accent: #4799f5;
+  --color-accent-soft: #eaf3fe;
+
+  /* Surface / line scale */
+  --color-surface-2: #fbfbfe;
+  --color-fill: #f2f4f9;
+  --color-fill-hover: #e8ebf3;
+  --color-fill-strong: #dde1ec;
+  --color-line: #e8eaf2;
+  --color-line-strong: #d6dae6;
+  --color-divider: #f0f2f8;
+  --color-track: #edeff6;
+
+  /* Text scale */
+  --color-body: #333a4f;
+  --color-body-2: #525b75;
+  --color-body-3: #8a92a6;
+  --color-body-4: #c3c9d6;
+}
+
+:root {
+  --tenant-accent: #6758e8;
+
+  /* Elevation */
+  --shadow-xs: 0 1px 2px rgba(23, 26, 43, 0.05);
+  --shadow-sm: 0 1px 3px rgba(23, 26, 43, 0.06), 0 4px 12px -6px rgba(23, 26, 43, 0.06);
+  --shadow-md: 0 2px 6px rgba(23, 26, 43, 0.06), 0 12px 28px -12px rgba(23, 26, 43, 0.12);
+  --shadow-lg: 0 8px 32px -8px rgba(23, 26, 43, 0.16);
+  --shadow-xl: 0 20px 48px -16px rgba(23, 26, 43, 0.22);
+
+  /* Radius */
+  --radius-xs: 0.375rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+  --radius-pill: 9999px;
+
+  /* Motion */
+  --duration-fast: 120ms;
+  --duration-base: 180ms;
+  --duration-slow: 260ms;
+  --easing: cubic-bezier(0.4, 0, 0.2, 1);
+  --easing-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-feature-settings: "ss01" on;
+  line-height: 1.7;
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  overflow-x: hidden;
+}
+
+/* ---- Accessibility: visible focus (WCAG 2.2 AA) ---- */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* ---- RTL-safe logical helpers ---- */
+.bleed-inline {
+  margin-inline: calc(-1 * var(--space-bleed, 1rem));
+}
+
+.ltr-num {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- PARAMIS surfaces ---- */
+.surface {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.surface-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition:
+    box-shadow var(--duration-base) var(--easing),
+    border-color var(--duration-base) var(--easing),
+    transform var(--duration-base) var(--easing);
+}
+
+.surface-card[data-interactive="true"]:hover {
+  box-shadow: var(--shadow-md);
+  border-color: color-mix(in srgb, var(--tenant-accent) 22%, var(--color-border));
+}
+
+.surface-muted {
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+/* ---- Tenant accent utilities ---- */
+.tenant-bg {
+  background-color: var(--tenant-accent);
+}
+.tenant-text {
+  color: var(--tenant-accent);
+}
+.tenant-border {
+  border-color: var(--tenant-accent);
+}
+.tenant-soft {
+  background-color: color-mix(in srgb, var(--tenant-accent) 10%, white);
+  color: var(--tenant-accent);
+}
+
+/* ---- Typography helpers ---- */
+.text-display {
+  font-size: clamp(1.5rem, 1.25rem + 1.1vw, 2.25rem);
+  line-height: 1.35;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  color: var(--color-ink);
+}
+
+.text-title {
+  font-size: 1.25rem;
+  line-height: 1.45;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+}
+
+.text-section {
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.text-eyebrow {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tenant-accent);
+}
+
+.text-muted {
+  color: var(--color-ink-2);
+}
+
+/* ---- Motion primitives ---- */
+@keyframes px-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes px-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes px-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes px-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes px-shimmer {
+  0% {
+    background-position: -400px 0;
+  }
+  100% {
+    background-position: 400px 0;
+  }
+}
+
+@keyframes px-indeterminate {
+  0% {
+    transform: translateX(-100%) scaleX(0.4);
+  }
+  50% {
+    transform: translateX(20%) scaleX(0.7);
+  }
+  100% {
+    transform: translateX(120%) scaleX(0.4);
+  }
+}
+
+.anim-fade {
+  animation: px-fade-in var(--duration-base) var(--easing) both;
+}
+.anim-slide-up {
+  animation: px-slide-up var(--duration-slow) var(--easing-out) both;
+}
+.anim-slide-in {
+  animation: px-slide-in var(--duration-slow) var(--easing-out) both;
+}
+.anim-scale {
+  animation: px-scale-in var(--duration-base) var(--easing-out) both;
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    #eef0f6 0%,
+    #f6f7fb 40%,
+    #eef0f6 80%
+  );
+  background-size: 800px 100%;
+  border-radius: var(--radius-sm);
+  animation: px-shimmer 1.4s linear infinite;
+}
+
+/* ---- Comfortable touch targets on coarse pointers ---- */
+@media (pointer: coarse) {
+  button,
+  a,
+  input,
+  select,
+  textarea,
+  [role="button"] {
+    min-height: 44px;
+  }
+}
+
+/* ---- Reduced motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .skeleton {
+    animation: none;
+  }
+}
+
+/* ---- Print ---- */
+@media print {
+  aside,
+  header,
+  nav[aria-label="ناوبری سریع موبایل"],
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .surface-card,
+  .surface {
+    box-shadow: none !important;
+    border-color: #d9dce6 !important;
+  }
+}
+
+/* ==========================================================================
+   Mobile-first refinements
+   ========================================================================== */
+html { -webkit-text-size-adjust: 100%; }
+body { -webkit-tap-highlight-color: transparent; overscroll-behavior-y: none; }
+
+/* Prevent iOS zoom-on-focus: inputs must be ≥16px on phones */
+@media (max-width: 767px) {
+  input, select, textarea { font-size: 16px !important; }
+  /* Wide tables scroll inside their own box instead of the whole page */
+  table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; white-space: nowrap; }
+  /* Dialogs become bottom sheets */
+  [role="dialog"] { max-height: calc(100dvh - 2rem); overflow-y: auto; }
+  h1 { font-size: 1.25rem; line-height: 1.6; }
+}
+
+/* Comfortable touch targets */
+@media (pointer: coarse) {
+  a, button, [role="button"], [role="menuitem"] { touch-action: manipulation; }
+}
+
+/* Safe areas for installed PWA (notch / home indicator) */
+header.sticky, header[class*="sticky"] { padding-top: env(safe-area-inset-top); }
+
+:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; border-radius: 0.5rem; }

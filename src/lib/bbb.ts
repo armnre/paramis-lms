@@ -1,0 +1,214 @@
+import crypto from "crypto";
+
+/**
+ * BigBlueButton server-side adapter for Paramis LMS.
+ *
+ * - The shared secret never reaches client code.
+ * - With BBB_SERVER_URL + BBB_SHARED_SECRET set, real signed API calls are made
+ *   (works with "https://host/bigbluebutton" or "https://host/bigbluebutton/api").
+ * - BBB_CHECKSUM_ALGORITHM: "sha1" (default, accepted by every BBB version) or
+ *   "sha256" / "sha512" (BBB 2.4+).
+ * - Without them, Paramis runs its built-in Smart Classroom simulation.
+ * - Rooms are customised for Paramis: Persian UI, RTL, branding, logout back to
+ *   the platform, and the client tuned for mobile.
+ */
+
+type Algo = "sha1" | "sha256" | "sha512";
+export type BbbMode = "external_bbb" | "paramis_smart_room";
+type ApiCall = "create" | "join" | "end" | "getMeetingInfo" | "isMeetingRunning" | "getRecordings";
+
+function getBbbSecret(): string {
+  return process.env.BBB_SHARED_SECRET || "paramis-bbb-internal-signing-key-server-only";
+}
+
+function getAlgo(): Algo {
+  const a = (process.env.BBB_CHECKSUM_ALGORITHM || "sha1").toLowerCase();
+  return a === "sha256" || a === "sha512" ? a : "sha1";
+}
+
+/** Normalises the server URL to ".../bigbluebutton/api". */
+export function getBbbApiBase(): string {
+  let base = (process.env.BBB_SERVER_URL || "").trim().replace(/\/+$/, "");
+  if (base.endsWith("/api")) return base;
+  if (!base.endsWith("/bigbluebutton")) base = `${base}/bigbluebutton`;
+  return `${base}/api`;
+}
+
+export function isExternalBbbConfigured(): boolean {
+  return Boolean(process.env.BBB_SERVER_URL && process.env.BBB_SHARED_SECRET);
+}
+
+export function generateBbbMeetingId(tenantSlug: string): string {
+  const rand = crypto.randomBytes(10).toString("hex");
+  return `prm-${tenantSlug.replace(/[^a-z0-9]/gi, "").slice(0, 12)}-${rand}`;
+}
+
+export function generateBbbPassword(prefix: "mod" | "att"): string {
+  return `${prefix}-${crypto.randomBytes(12).toString("base64url")}`;
+}
+
+export function computeBbbChecksum(apiCall: string, queryString: string): string {
+  return crypto.createHash(getAlgo()).update(`${apiCall}${queryString}${getBbbSecret()}`).digest("hex");
+}
+
+export function buildSignedBbbUrl(
+  apiCall: ApiCall,
+  params: Record<string, string | number | boolean | undefined>
+): { url: string; checksum: string; mode: BbbMode } {
+  const search = new URLSearchParams();
+  for (const [k, v] of Object.entries(params)) if (v !== undefined) search.set(k, String(v));
+  const queryString = search.toString();
+  const checksum = computeBbbChecksum(apiCall, queryString);
+
+  if (isExternalBbbConfigured()) {
+    const sep = queryString ? "&" : "";
+    return { url: `${getBbbApiBase()}/${apiCall}?${queryString}${sep}checksum=${checksum}`, checksum, mode: "external_bbb" };
+  }
+  return {
+    url: `bbb-signed://${apiCall}?meetingID=${encodeURIComponent(String(params.meetingID ?? ""))}&checksum=${checksum}`,
+    checksum,
+    mode: "paramis_smart_room",
+  };
+}
+
+/** Tiny XML reader for BBB's flat responses. */
+export function readXmlTag(xml: string, tag: string): string | undefined {
+  const m = xml.match(new RegExp(`<${tag}>([\\s\\S]*?)</${tag}>`));
+  return m?.[1]?.trim();
+}
+
+async function callBbb(apiCall: ApiCall, params: Record<string, string | number | boolean | undefined>) {
+  const signed = buildSignedBbbUrl(apiCall, params);
+  if (signed.mode !== "external_bbb") return { ok: true, xml: "", checksum: signed.checksum, mode: signed.mode };
+  try {
+    const resp = await fetch(signed.url, { method: "GET", signal: AbortSignal.timeout(10000), cache: "no-store" });
+    const xml = await resp.text();
+    const ok = resp.ok && readXmlTag(xml, "returncode") === "SUCCESS";
+    if (!ok) console.error(`[bbb] ${apiCall} failed`, readXmlTag(xml, "messageKey"), readXmlTag(xml, "message"));
+    return { ok, xml, checksum: signed.checksum, mode: signed.mode };
+  } catch (err) {
+    console.error(`[bbb] ${apiCall} unreachable`, err);
+    return { ok: false, xml: "", checksum: signed.checksum, mode: signed.mode };
+  }
+}
+
+function appUrl(): string {
+  return (process.env.APP_URL || process.env.NEXT_PUBLIC_APP_URL || "").replace(/\/+$/, "");
+}
+
+export async function createBbbMeeting(params: {
+  meetingID: string;
+  name: string;
+  moderatorPW: string;
+  attendeePW: string;
+  maxParticipants: number;
+  record: boolean;
+  durationMinutes: number;
+  guestPolicy?: "ALWAYS_ACCEPT" | "ASK_MODERATOR";
+  tenantId: string;
+  sessionId?: string;
+}): Promise<{ ok: boolean; checksum: string; mode: BbbMode }> {
+  const base = appUrl();
+  const r = await callBbb("create", {
+    meetingID: params.meetingID,
+    name: params.name,
+    moderatorPW: params.moderatorPW,
+    attendeePW: params.attendeePW,
+    maxParticipants: params.maxParticipants,
+    record: params.record,
+    autoStartRecording: false,
+    allowStartStopRecording: params.record,
+    duration: params.durationMinutes,
+    guestPolicy: params.guestPolicy ?? "ALWAYS_ACCEPT",
+    welcome: `به کلاس «${params.name}» در پارامیس خوش آمدید 👋`,
+    bannerText: "Paramis LMS — کلاس آنلاین",
+    bannerColor: "#6758e8",
+    logo: base ? `${base}/icons/icon-192.png` : undefined,
+    logoutURL: base ? `${base}/app/sessions${params.sessionId ? `?ended=${params.sessionId}` : ""}` : undefined,
+    muteOnStart: true,
+    webcamsOnlyForModerator: false,
+    meetingLayout: "SMART_LAYOUT",
+    "meta_tenant-id": params.tenantId,
+    "meta_bbb-origin": "Paramis",
+    "meta_bbb-origin-server-name": "paramis-lms",
+  });
+  return { ok: r.ok, checksum: r.checksum, mode: r.mode };
+}
+
+export async function endBbbMeeting(params: { meetingID: string; moderatorPW: string }): Promise<{ ok: boolean; checksum: string }> {
+  const r = await callBbb("end", { meetingID: params.meetingID, password: params.moderatorPW });
+  return { ok: r.ok, checksum: r.checksum };
+}
+
+export async function getBbbMeetingInfo(meetingID: string): Promise<{
+  ok: boolean; running: boolean; participantCount: number; moderatorCount: number; mode: BbbMode;
+}> {
+  const r = await callBbb("getMeetingInfo", { meetingID });
+  return {
+    ok: r.ok,
+    running: readXmlTag(r.xml, "running") === "true",
+    participantCount: Number(readXmlTag(r.xml, "participantCount") ?? 0),
+    moderatorCount: Number(readXmlTag(r.xml, "moderatorCount") ?? 0),
+    mode: r.mode,
+  };
+}
+
+export async function getBbbRecordings(meetingID: string): Promise<Array<{ recordID: string; url?: string; startTime?: number; endTime?: number }>> {
+  const r = await callBbb("getRecordings", { meetingID });
+  if (!r.ok || !r.xml) return [];
+  return [...r.xml.matchAll(/<recording>([\s\S]*?)<\/recording>/g)].map(([, rec]) => ({
+    recordID: readXmlTag(rec, "recordID") ?? "",
+    url: readXmlTag(rec, "url"),
+    startTime: Number(readXmlTag(rec, "startTime")) || undefined,
+    endTime: Number(readXmlTag(rec, "endTime")) || undefined,
+  }));
+}
+
+/** Paramis-specific client customisation applied on every join. */
+function paramisClientSettings(role: "moderator" | "attendee"): Record<string, string> {
+  return {
+    "userdata-bbb_override_default_locale": "fa",
+    "userdata-bbb_auto_join_audio": "true",
+    "userdata-bbb_listen_only_mode": "true",
+    "userdata-bbb_skip_check_audio": role === "attendee" ? "true" : "false",
+    "userdata-bbb_auto_share_webcam": "false",
+    "userdata-bbb_show_participants_on_login": role === "moderator" ? "true" : "false",
+    "userdata-bbb_show_public_chat_on_login": "true",
+    "userdata-bbb_preferred_camera_profile": "low",
+    "userdata-bbb_mirror_own_webcam": "true",
+    "userdata-bbb_custom_style": [
+      ":root{--color-primary:#6758e8;--color-brand:#6758e8}",
+      "body{font-family:Vazirmatn,Tahoma,sans-serif}",
+      "button[class*='primary']{background:#6758e8!important;border-color:#6758e8!important}",
+    ].join(""),
+  };
+}
+
+export function buildBbbJoinSignature(params: {
+  sessionId: string;
+  meetingID: string;
+  fullName: string;
+  password: string;
+  userID: string;
+  role: "moderator" | "attendee";
+  oneTimeToken: string;
+  avatarURL?: string;
+}): { joinUrl: string; externalUrl?: string; checksum: string; mode: BbbMode } {
+  const signed = buildSignedBbbUrl("join", {
+    meetingID: params.meetingID,
+    fullName: params.fullName,
+    password: params.password,
+    role: params.role === "moderator" ? "MODERATOR" : "VIEWER",
+    userID: params.userID,
+    avatarURL: params.avatarURL,
+    redirect: "true",
+    ...paramisClientSettings(params.role),
+  });
+
+  return {
+    joinUrl: `/classroom/${params.sessionId}?token=${encodeURIComponent(params.oneTimeToken)}`,
+    externalUrl: signed.mode === "external_bbb" ? signed.url : undefined,
+    checksum: signed.checksum,
+    mode: signed.mode,
+  };
+}

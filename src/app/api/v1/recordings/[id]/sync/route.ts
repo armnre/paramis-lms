@@ -1,0 +1,85 @@
+import { NextRequest, NextResponse } from "next/server";
+import { and, eq, sql } from "drizzle-orm";
+import { db } from "@/db";
+import { enrollments, notifications, recordings, tenants } from "@/db/schema";
+import { getClientIp, isValidUuid, requireTenantAuth, writeAuditLog } from "@/lib/auth";
+
+export async function POST(
+  req: NextRequest,
+  context: { params: Promise<{ id: string }> }
+) {
+  const auth = await requireTenantAuth("recordings:manage");
+  if (!auth.ok) return auth.response;
+
+  const { id } = await context.params;
+  if (!isValidUuid(id)) {
+    return NextResponse.json({ error: "شناسه ضبط نامعتبر است." }, { status: 400 });
+  }
+
+  const [existing] = await db
+    .select()
+    .from(recordings)
+    .where(and(eq(recordings.id, id), eq(recordings.tenantId, auth.ctx.tenantId)))
+    .limit(1);
+
+  if (!existing) {
+    return NextResponse.json({ error: "ضبط مورد نظر در سازمان جاری یافت نشد." }, { status: 404 });
+  }
+
+  const wasReady = existing.status === "ready";
+  const finalSize = existing.sizeMb > 0 ? existing.sizeMb : 320;
+
+  const [updated] = await db
+    .update(recordings)
+    .set({
+      status: "ready",
+      sizeMb: finalSize,
+      retryCount: existing.retryCount + 1,
+      summaryText:
+        existing.summaryText.includes("در حال پردازش") || existing.summaryText.includes("در صف پردازش")
+          ? "بازپخش تعاملی BigBlueButton شامل اسلایدها، صوت، رویدادهای تخته هوشمند و چت کلاس با موفقیت همگام‌سازی و منتشر شد."
+          : existing.summaryText,
+      updatedAt: new Date(),
+    })
+    .where(and(eq(recordings.id, id), eq(recordings.tenantId, auth.ctx.tenantId)))
+    .returning();
+
+  if (!wasReady) {
+    await db
+      .update(tenants)
+      .set({ storageUsedMb: sql`${tenants.storageUsedMb} + ${finalSize}` })
+      .where(eq(tenants.id, auth.ctx.tenantId));
+
+    const enrolled = await db
+      .select({ userId: enrollments.userId })
+      .from(enrollments)
+      .where(and(eq(enrollments.classId, existing.classId), eq(enrollments.status, "active")));
+
+    if (enrolled.length > 0) {
+      await db.insert(notifications).values(
+        enrolled.map((e) => ({
+          tenantId: auth.ctx.tenantId,
+          userId: e.userId,
+          title: "ضبط جلسه آماده مشاهده است",
+          body: `فایل بازپخش «${existing.title}» در آرشیو ضبط‌ها منتشر شد.`,
+          category: "recording",
+          linkUrl: "/app/recordings",
+        }))
+      );
+    }
+  }
+
+  await writeAuditLog({
+    tenantId: auth.ctx.tenantId,
+    actorUserId: auth.ctx.user.id,
+    actorName: auth.ctx.user.fullName,
+    scope: "tenant",
+    action: "recording.synced",
+    resourceType: "recording",
+    resourceId: id,
+    details: { status: "ready", sizeMb: finalSize },
+    ipAddress: getClientIp(req),
+  });
+
+  return NextResponse.json({ ok: true, recording: updated });
+}
