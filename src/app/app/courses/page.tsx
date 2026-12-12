@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useCallback, useEffect, useState } from "react";
-import { BookOpen, Layers, Plus, Trash2 } from "lucide-react";
+import { BookOpen, Plus } from "lucide-react";
+import { CourseCatalog } from "@/components/courses/CourseCatalog";
 import { useWorkspace } from "@/components/AppShell";
 import { ConfirmDialog, EmptyState, LoadingGrid, Modal, PageHeader, ToastBanner } from "@/components/ui";
 import { formatNumber } from "@/lib/format";
@@ -138,69 +139,12 @@ export default function CoursesPage() {
           icon={BookOpen}
         />
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {courses.map((c) => (
-            <div key={c.id} className="surface-card overflow-hidden flex flex-col">
-              <div className="relative h-40 overflow-hidden">
-                <img src={c.coverImage} alt={c.title} className="w-full h-full object-cover" />
-                <span className="absolute top-3 start-3 px-2.5 py-1 rounded-lg bg-white/95 text-slate-800 text-[11px] font-mono font-bold shadow-sm">
-                  {c.code}
-                </span>
-                <span className="absolute top-3 end-3 px-2.5 py-1 rounded-full bg-emerald-600/95 text-white text-[10px] font-bold">
-                  {c.status === "published" ? "منتشرشده" : c.status === "draft" ? "پیش‌نویس" : "آرشیو"}
-                </span>
-              </div>
-
-              <div className="p-5 flex-1 flex flex-col justify-between gap-4">
-                <div>
-                  <h3 className="text-base font-bold text-slate-900 leading-snug">{c.title}</h3>
-                  <p className="text-xs text-slate-500 mt-1">
-                    مدرس اصلی: <strong className="text-slate-700">{c.instructorName ?? "تعیین نشده"}</strong>
-                  </p>
-                  <p className="text-xs text-slate-600 mt-2.5 leading-relaxed line-clamp-2">
-                    {c.description}
-                  </p>
-                </div>
-
-                <div className="space-y-3 pt-3 border-t border-slate-100">
-                  <div className="space-y-1">
-                    <div className="flex items-center justify-between text-[11px] text-slate-500">
-                      <span>پیشرفت کل دوره</span>
-                      <span className="font-bold text-slate-800">{formatNumber(c.progressPercent)}٪</span>
-                    </div>
-                    <div className="h-1.5 rounded-full bg-slate-100 overflow-hidden">
-                      <div className="h-full tenant-bg rounded-full" style={{ width: `${c.progressPercent}%` }} />
-                    </div>
-                  </div>
-
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1 text-xs text-slate-500">
-                      <Layers className="w-3.5 h-3.5" />
-                      {formatNumber(c.classesCount)} کلاس اجرایی
-                    </span>
-                    <div className="flex items-center gap-1.5">
-                      <button
-                        onClick={() => setSelectedCourse(c)}
-                        className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 transition cursor-pointer"
-                      >
-                        سرفصل‌ها
-                      </button>
-                      {canManage && (
-                        <button
-                          onClick={() => handleDelete(c.id)}
-                          className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer"
-                          title="آرشیو دوره"
-                        >
-                          <Trash2 className="w-4 h-4" />
-                        </button>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
+        <CourseCatalog
+          courses={courses}
+          canManage={canManage}
+          onOpen={(id) => setSelectedCourse(courses.find((c) => c.id === id) ?? null)}
+          onDelete={(id) => setConfirmDelete(courses.find((c) => c.id === id) ?? null)}
+        />
       )}
 
       {/* Syllabus Modal */}
