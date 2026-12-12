@@ -337,11 +337,11 @@ export default function UsersPage() {
             رمز موقت کاربر جدید — فقط همین یک‌بار نمایش داده می‌شود
           </p>
           {Object.entries(issued).map(([em, pw]) => (
-            <p key={em} className="text-xs font-mono ltr-num text-[#333A4F] break-all">
+            <p key={em} className="text-xs font-mono ltr-num text-body break-all">
               {em} : {pw}
             </p>
           ))}
-          <p className="text-[11px] text-[#697087]">کاربر را از رمز موقت مطلع کنید تا پس از ورود آن را تغییر دهد.</p>
+          <p className="text-[11px] text-ink-2">کاربر را از رمز موقت مطلع کنید تا پس از ورود آن را تغییر دهد.</p>
           <Button variant="outline" size="sm" onClick={() => setIssued(null)}>
             متوجه شدم، پنهان کن
           </Button>

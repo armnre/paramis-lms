@@ -141,7 +141,7 @@ export function LandingClient() {
   const selectedWorkspace = WORKSPACE_TABS.find((t) => t.id === activeTab) ?? WORKSPACE_TABS[0];
 
   return (
-    <div className="min-h-screen bg-[#F6F8FB] text-slate-900">
+    <div className="min-h-screen bg-fill text-slate-900">
       {/* Top Navigation */}
       <header className="sticky top-0 z-30 bg-white/85 backdrop-blur-md border-b border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">

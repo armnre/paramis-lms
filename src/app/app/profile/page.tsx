@@ -108,8 +108,8 @@ export default function ProfilePage() {
             <div className="flex items-center gap-4">
               <Avatar name={me.user.fullName} color={me.activeTenant?.brandColor} size={56} />
               <div className="min-w-0">
-                <p className="text-sm font-extrabold text-[#171A2B] truncate">{me.user.fullName}</p>
-                <p className="text-xs text-[#697087] ltr-num text-end truncate">{me.user.email}</p>
+                <p className="text-sm font-extrabold text-ink truncate">{me.user.fullName}</p>
+                <p className="text-xs text-ink-2 ltr-num text-end truncate">{me.user.email}</p>
               </div>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -129,7 +129,7 @@ export default function ProfilePage() {
                 rows={3}
                 value={bio}
                 onChange={(e) => setBio(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8EAF2] bg-white text-sm leading-7 focus:outline-none focus:border-[#1E6FF1]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-line bg-white text-sm leading-7 focus:outline-none focus:border-[#1E6FF1]"
               />
             </Field>
             <div className="flex justify-end">
@@ -142,7 +142,7 @@ export default function ProfilePage() {
           <form onSubmit={changePassword} className="surface-card p-6 space-y-5" aria-labelledby="pw-title">
             <SectionHeader title="تغییر رمز عبور" description="پس از تغییر، همه نشست‌های دیگر شما خاتمه می‌یابند." icon={KeyRound} />
             {pwError && (
-              <div role="alert" className="p-3 rounded-xl bg-[#FDECEF] border border-[rgba(228,85,101,0.22)] text-xs font-medium text-[#C3364A]">
+              <div role="alert" className="p-3 rounded-xl bg-danger-soft border border-[rgba(228,85,101,0.22)] text-xs font-medium text-danger-deep">
                 {pwError}
               </div>
             )}
@@ -169,10 +169,10 @@ export default function ProfilePage() {
           <section className="surface-card p-5 space-y-3" aria-label="عضویت‌های سازمانی">
             <SectionHeader title="سازمان‌های من" icon={Building2} />
             {me.memberships.map((m) => (
-              <div key={m.tenantId} className="p-3 rounded-xl bg-[#FBFBFE] border border-[#E8EAF2] flex items-center justify-between gap-2">
+              <div key={m.tenantId} className="p-3 rounded-xl bg-[#FBFBFE] border border-line flex items-center justify-between gap-2">
                 <div className="min-w-0">
-                  <p className="text-xs font-bold text-[#171A2B] truncate">{m.name}</p>
-                  <p className="text-[11px] text-[#697087]">{TENANT_ROLE_LABELS[m.role] ?? m.role}</p>
+                  <p className="text-xs font-bold text-ink truncate">{m.name}</p>
+                  <p className="text-[11px] text-ink-2">{TENANT_ROLE_LABELS[m.role] ?? m.role}</p>
                 </div>
                 {m.tenantId === me.activeTenant?.id ? (
                   <Badge variant="success" size="sm">فعال</Badge>
@@ -188,9 +188,9 @@ export default function ProfilePage() {
           <section className="surface-card p-5 space-y-3" aria-label="نشست‌های فعال">
             <SectionHeader title="نشست‌های فعال" description="دستگاه‌هایی که با حساب شما وارد شده‌اند" icon={Laptop} />
             {me.activeSessions.map((s) => (
-              <div key={s.id} className="p-3 rounded-xl border border-[#E8EAF2] flex items-center justify-between gap-2 text-xs">
+              <div key={s.id} className="p-3 rounded-xl border border-line flex items-center justify-between gap-2 text-xs">
                 <div className="min-w-0">
-                  <p className="font-bold text-[#333A4F]">{s.isCurrent ? "این دستگاه (نشست جاری)" : "نشست دیگر"}</p>
+                  <p className="font-bold text-body">{s.isCurrent ? "این دستگاه (نشست جاری)" : "نشست دیگر"}</p>
                   <p className="text-[11px] text-[#9AA1B4] ltr-num text-end">
                     {s.ipAddress} · {formatJalaliDate(s.createdAt, { withTime: true })}
                   </p>

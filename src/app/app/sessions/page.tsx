@@ -615,7 +615,7 @@ export default function SessionsPage() {
       >
         <form onSubmit={submitReschedule} className="space-y-4">
           {changeError && (
-            <div role="alert" className="p-3 rounded-xl bg-[#FDECEF] border border-[rgba(228,85,101,0.22)] text-xs font-medium text-[#C3364A]">
+            <div role="alert" className="p-3 rounded-xl bg-danger-soft border border-[rgba(228,85,101,0.22)] text-xs font-medium text-danger-deep">
               {changeError}
             </div>
           )}

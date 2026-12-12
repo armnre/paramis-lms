@@ -263,7 +263,7 @@ export default function PlatformAdminPage() {
   const checkPct = Math.round((doneCount / totalCheck) * 100);
 
   return (
-    <div className="min-h-screen bg-[#F6F8FB]">
+    <div className="min-h-screen bg-fill">
       {/* Distinct Dark Slate Header for Super Admin Control Plane */}
       <header className="bg-slate-950 text-white border-b border-slate-800 sticky top-0 z-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">

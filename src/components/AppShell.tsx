@@ -32,6 +32,7 @@ import {
 } from "lucide-react";
 import { ParamisLogo } from "./ParamisLogo";
 import { CommandPalette } from "./CommandPalette";
+import { ThemeToggle } from "./ThemeToggle";
 import { Avatar, IconButton, SearchField } from "./ui";
 import { cn, formatNumber, TENANT_ROLE_LABELS } from "@/lib/format";
 import { getWorkspaceKind, hasPermission, isPlatformAdmin } from "@/lib/rbac";
@@ -806,6 +807,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               </button>
               <IconButton icon={Search} label="جست‌وجو" className="md:hidden" onClick={() => setPaletteOpen(true)} />
 
+              <ThemeToggle />
               <Link
                 href="/app/notifications"
                 className="relative w-10 h-10 inline-flex items-center justify-center rounded-lg text-ink-2 hover:bg-fill hover:text-ink transition-colors"

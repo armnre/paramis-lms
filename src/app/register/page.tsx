@@ -78,7 +78,7 @@ export default function RegisterTenantPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F6F8FB] py-10 px-4">
+    <div className="min-h-screen bg-fill py-10 px-4">
       <div className="max-w-3xl mx-auto">
         <div className="flex items-center justify-between mb-6">
           <Link href="/">

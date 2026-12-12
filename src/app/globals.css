@@ -6,9 +6,14 @@
    variables (or the token module) — never hardcoded hex values.
    ========================================================================== */
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme inline {
   --font-sans: var(--font-vazirmatn), "Vazirmatn", "Tahoma", system-ui, sans-serif;
   --font-mono: var(--font-mono), "JetBrains Mono", ui-monospace, monospace;
+}
+
+@theme {
 
   /* Brand */
   --color-primary: #1E6FF1;
@@ -386,3 +391,62 @@ body { background:
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+
+/* ==========================================================================
+   Dark theme — toggled by the `dark` class on <html> (see ThemeToggle).
+   Overrides brand tokens and the slate scale so legacy utility classes
+   follow along without touching every component.
+   ========================================================================== */
+.dark {
+  color-scheme: dark;
+  --color-primary: #4C8DFF;
+  --color-primary-hover: #6FA3FF;
+  --color-primary-soft: #16294A;
+  --color-secondary: #2DD4BF;
+  --color-accent: #38BDF8;
+  --color-accent-soft: #0F2C3D;
+  --color-bg: #0B1220;
+  --color-surface: #111A2E;
+  --color-surface-2: #142038;
+  --color-ink: #E8EDF7;
+  --color-ink-2: #A5B0C8;
+  --color-ink-3: #7A86A1;
+  --color-border: #22304D;
+  --color-line: #22304D;
+  --color-line-strong: #2C3C5E;
+  --color-divider: #1A2640;
+  --color-track: #1C2944;
+  --color-fill: #17223A;
+  --color-fill-hover: #1E2B47;
+  --color-fill-strong: #26355A;
+  --color-body: #CBD4E6;
+  --color-body-2: #A5B0C8;
+  --color-body-3: #8592AD;
+  --color-body-4: #4A5878;
+  --color-success-soft: #0E2E25;
+  --color-success-deep: #4ADE9B;
+  --color-warning-soft: #33260F;
+  --color-warning-deep: #FCC572;
+  --color-danger-soft: #3A1620;
+  --color-danger-deep: #FF8A98;
+  --color-slate-50: #131D33;
+  --color-slate-100: #17223A;
+  --color-slate-200: #22304D;
+  --color-slate-300: #34466B;
+  --color-slate-400: #7A86A1;
+  --color-slate-500: #8592AD;
+  --color-slate-600: #A5B0C8;
+  --color-slate-700: #C3CCDF;
+  --color-slate-800: #DCE3F0;
+  --color-slate-900: #E8EDF7;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 8px 24px -10px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 16px 40px -12px rgba(0, 0, 0, 0.7);
+  --shadow-xl: 0 24px 56px -16px rgba(0, 0, 0, 0.8);
+}
+.dark .bg-white { background-color: var(--color-surface); }
+.dark .bg-white\/85, .dark .bg-white\/95 { background-color: color-mix(in srgb, var(--color-surface) 88%, transparent); }
+.dark .border-white { border-color: var(--color-surface); }
+.dark .surface-card { background-color: var(--color-surface); border-color: var(--color-line); }
+.dark img { filter: brightness(0.92); }
+html { transition: background-color var(--duration-slow) var(--easing); }

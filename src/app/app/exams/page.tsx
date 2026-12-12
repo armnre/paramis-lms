@@ -399,7 +399,7 @@ export default function ExamsPage() {
         <div className="surface-card p-4 sm:p-5 sticky top-16 z-20 flex items-center justify-between gap-3">
           <div className="min-w-0">
             <p className="text-eyebrow">آزمون در حال انجام</p>
-            <h1 className="text-base font-extrabold text-[#171A2B] truncate">{run.title}</h1>
+            <h1 className="text-base font-extrabold text-ink truncate">{run.title}</h1>
           </div>
           <div className="flex items-center gap-3 shrink-0">
             <div
@@ -407,7 +407,7 @@ export default function ExamsPage() {
               aria-live="off"
               aria-label={`زمان باقی‌مانده ${mm} دقیقه و ${ss} ثانیه`}
               className={`inline-flex items-center gap-2 px-3.5 h-10 rounded-xl font-extrabold tabular-nums ltr-num ${
-                low ? "bg-[#FDECEF] text-[#C3364A]" : "bg-[#EAF2FF] text-[#1E6FF1]"
+                low ? "bg-danger-soft text-danger-deep" : "bg-[#EAF2FF] text-[#1E6FF1]"
               }`}
             >
               <AlarmClock className="w-4 h-4" aria-hidden="true" />
@@ -422,9 +422,9 @@ export default function ExamsPage() {
           </div>
         )}
 
-        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#697087]">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-ink-2">
           <span>
-            پاسخ داده‌شده: <strong className="text-[#171A2B]">{formatNumber(answeredCount)}</strong> از{" "}
+            پاسخ داده‌شده: <strong className="text-ink">{formatNumber(answeredCount)}</strong> از{" "}
             {formatNumber(run.questions.length)}
           </span>
           <span
@@ -434,7 +434,7 @@ export default function ExamsPage() {
             {offline ? (
               <>
                 <WifiOff className="w-3.5 h-3.5 text-[#E45565]" aria-hidden="true" />
-                <span className="text-[#C3364A]">آفلاین — پاسخ‌ها موقتاً روی دستگاه ذخیره شده‌اند</span>
+                <span className="text-danger-deep">آفلاین — پاسخ‌ها موقتاً روی دستگاه ذخیره شده‌اند</span>
               </>
             ) : saveState === "saving" ? (
               <span>در حال ذخیره...</span>
@@ -444,7 +444,7 @@ export default function ExamsPage() {
                 <span className="text-[#0F7A58]">پاسخ‌ها ذخیره شد</span>
               </>
             ) : saveState === "failed" ? (
-              <span className="text-[#C3364A]">ذخیره نشد؛ با تغییر بعدی یا اتصال مجدد دوباره تلاش می‌شود</span>
+              <span className="text-danger-deep">ذخیره نشد؛ با تغییر بعدی یا اتصال مجدد دوباره تلاش می‌شود</span>
             ) : (
               <span>پاسخ‌ها به‌صورت خودکار ذخیره می‌شوند</span>
             )}
@@ -455,7 +455,7 @@ export default function ExamsPage() {
           {run.questions.map((q, idx) => (
             <li key={q.id} className="surface-card p-5 sm:p-6 space-y-4">
               <div className="flex items-start justify-between gap-3">
-                <p className="text-sm font-bold text-[#171A2B] leading-7">
+                <p className="text-sm font-bold text-ink leading-7">
                   <span className="text-[#1E6FF1] ms-1">{formatNumber(idx + 1)}.</span> {q.prompt}
                 </p>
                 <Badge variant="neutral" size="sm">
@@ -471,7 +471,7 @@ export default function ExamsPage() {
                       <label
                         key={opt}
                         className={`flex items-center gap-3 p-3.5 min-h-[48px] rounded-xl border cursor-pointer transition-colors ${
-                          checked ? "border-[#1E6FF1] bg-[#EAF2FF]" : "border-[#E8EAF2] bg-white hover:border-[#D6DAE6]"
+                          checked ? "border-[#1E6FF1] bg-[#EAF2FF]" : "border-line bg-white hover:border-[#D6DAE6]"
                         }`}
                       >
                         <input
@@ -482,7 +482,7 @@ export default function ExamsPage() {
                           onChange={() => setAnswer(q.id, opt)}
                           className="w-4 h-4 accent-[#1E6FF1]"
                         />
-                        <span className="text-sm text-[#333A4F]">{opt}</span>
+                        <span className="text-sm text-body">{opt}</span>
                       </label>
                     );
                   })}
@@ -494,7 +494,7 @@ export default function ExamsPage() {
                   value={answers[q.id] ?? ""}
                   onChange={(e) => setAnswer(q.id, e.target.value.slice(0, 2000))}
                   placeholder="پاسخ خود را با جزئیات بنویسید..."
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8EAF2] bg-white text-sm leading-7 focus:outline-none focus:border-[#1E6FF1]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-line bg-white text-sm leading-7 focus:outline-none focus:border-[#1E6FF1]"
                 />
               ) : (
                 <Input
@@ -509,7 +509,7 @@ export default function ExamsPage() {
         </ol>
 
         <div className="surface-card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sticky bottom-20 lg:bottom-4">
-          <p className="text-xs text-[#697087]">
+          <p className="text-xs text-ink-2">
             پس از ارسال نهایی امکان تغییر پاسخ‌ها وجود ندارد.
           </p>
           <Button variant="primary" onClick={() => setConfirmSubmit(true)} disabled={submitting} icon={CheckSquare}>
@@ -588,13 +588,13 @@ export default function ExamsPage() {
                       {windowOpen ? "در بازه برگزاری" : "خارج از بازه"}
                     </Badge>
                   </div>
-                  <h3 className="text-base font-extrabold text-[#171A2B]">{ex.title}</h3>
-                  {ex.description && <p className="text-xs text-[#525B75] leading-6">{ex.description}</p>}
-                  <p className="text-xs text-[#697087] inline-flex items-center gap-1.5">
+                  <h3 className="text-base font-extrabold text-ink">{ex.title}</h3>
+                  {ex.description && <p className="text-xs text-body-2 leading-6">{ex.description}</p>}
+                  <p className="text-xs text-ink-2 inline-flex items-center gap-1.5">
                     <Clock className="w-3.5 h-3.5" aria-hidden="true" />
                     {formatJalaliDate(ex.startsAt, { withTime: true })} تا {formatJalaliDate(ex.endsAt, { withTime: true })}
                   </p>
-                  <p className="text-xs text-[#697087]">
+                  <p className="text-xs text-ink-2">
                     {formatNumber(ex.questionsCount)} سؤال · {formatNumber(ex.durationMinutes)} دقیقه · {formatNumber(ex.maxScore)} نمره
                   </p>
                   {!canManage && best !== null && (
@@ -603,14 +603,14 @@ export default function ExamsPage() {
                     </p>
                   )}
                   {!canManage && ex.myAttempts.some((a) => a.feedback) && (
-                    <p className="text-[11px] text-[#525B75] leading-6 border-s-2 ps-3 border-[#E8EAF2]">
+                    <p className="text-[11px] text-body-2 leading-6 border-s-2 ps-3 border-line">
                       {ex.myAttempts.find((a) => a.feedback)?.feedback}
                     </p>
                   )}
                   {canManage && ex.attempts.length > 0 && (
                     <ul className="pt-2 border-t border-[#F0F2F8] space-y-1">
                       {ex.attempts.slice(0, 4).map((at) => (
-                        <li key={at.id} className="flex justify-between text-xs text-[#333A4F]">
+                        <li key={at.id} className="flex justify-between text-xs text-body">
                           <span>{at.studentName}</span>
                           <span className="font-bold tabular-nums">
                             {at.score !== null ? `${formatNumber(at.score)} / ${formatNumber(ex.maxScore)}` : "در انتظار بررسی"}
@@ -622,7 +622,7 @@ export default function ExamsPage() {
                 </div>
                 {!canManage && (
                   <div className="flex items-center justify-between gap-3 pt-3 border-t border-[#F0F2F8]">
-                    <span className="text-xs text-[#697087]">
+                    <span className="text-xs text-ink-2">
                       {open ? "آزمون شما در حال انجام است" : `${formatNumber(Math.max(0, ex.maxAttempts - used))} تلاش باقی‌مانده`}
                     </span>
                     <Button
@@ -648,7 +648,7 @@ export default function ExamsPage() {
       <Modal open={openCreate} onClose={() => setOpenCreate(false)} title="ساخت آزمون و تعریف سؤال‌ها" maxWidth="max-w-2xl" subtitle="سؤالات را به ترتیب اضافه کنید؛ گزینه‌ها را با کاما جدا کنید.">
         <form onSubmit={handleCreate} className="space-y-5">
           {formError && (
-            <div role="alert" className="p-3 rounded-xl bg-[#FDECEF] border border-[rgba(228,85,101,0.22)] text-xs font-medium text-[#C3364A]">
+            <div role="alert" className="p-3 rounded-xl bg-danger-soft border border-[rgba(228,85,101,0.22)] text-xs font-medium text-danger-deep">
               {formError}
             </div>
           )}
@@ -679,9 +679,9 @@ export default function ExamsPage() {
 
           <div className="space-y-3">
             {draftQs.map((q, i) => (
-              <fieldset key={q.key} className="p-4 rounded-xl border border-[#E8EAF2] bg-[#FBFBFE] space-y-3">
+              <fieldset key={q.key} className="p-4 rounded-xl border border-line bg-[#FBFBFE] space-y-3">
                 <div className="flex items-center justify-between gap-2">
-                  <legend className="text-xs font-extrabold text-[#171A2B]">سؤال {formatNumber(i + 1)}</legend>
+                  <legend className="text-xs font-extrabold text-ink">سؤال {formatNumber(i + 1)}</legend>
                   {draftQs.length > 1 && (
                     <Button variant="ghost" size="sm" icon={Trash2} onClick={() => setDraftQs((qs) => qs.filter((x) => x.key !== q.key))}>
                       حذف
@@ -714,7 +714,7 @@ export default function ExamsPage() {
                   <Input aria-label="پاسخ جای خالی" value={q.correct} onChange={(e) => updateDraft(q.key, { correct: e.target.value })} placeholder="پاسخ صحیح جای خالی" />
                 )}
                 {q.type === "descriptive" && (
-                  <p className="text-[11px] text-[#697087]">پاسخ تشریحی توسط استاد بررسی و نمره‌دهی می‌شود.</p>
+                  <p className="text-[11px] text-ink-2">پاسخ تشریحی توسط استاد بررسی و نمره‌دهی می‌شود.</p>
                 )}
               </fieldset>
             ))}

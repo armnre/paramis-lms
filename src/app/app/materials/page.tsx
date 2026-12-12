@@ -232,12 +232,12 @@ export default function MaterialsPage() {
                   </Badge>
                   <span className="text-[11px] text-[#9AA1B4]">فصل {formatNumber(m.moduleOrder)}</span>
                 </div>
-                <h3 className="text-sm font-extrabold text-[#171A2B] mt-3 leading-6">{m.title}</h3>
-                <p className="text-[11px] text-[#697087] mt-1">{m.courseTitle}</p>
-                {m.description && <p className="text-xs text-[#525B75] mt-2 line-clamp-2 leading-6">{m.description}</p>}
+                <h3 className="text-sm font-extrabold text-ink mt-3 leading-6">{m.title}</h3>
+                <p className="text-[11px] text-ink-2 mt-1">{m.courseTitle}</p>
+                {m.description && <p className="text-xs text-body-2 mt-2 line-clamp-2 leading-6">{m.description}</p>}
               </div>
               <div className="pt-3 border-t border-[#F0F2F8] flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2 text-[11px] text-[#697087] min-w-0">
+                <div className="flex items-center gap-2 text-[11px] text-ink-2 min-w-0">
                   {m.fileId ? (
                     <span className="inline-flex items-center gap-1">
                       <Paperclip className="w-3.5 h-3.5" aria-hidden="true" />
@@ -283,12 +283,12 @@ export default function MaterialsPage() {
         {viewing && (
           <div className="space-y-5">
             {viewing.contentBody && (
-              <div className="p-5 rounded-xl bg-[#F7F8FC] border border-[#E8EAF2] text-sm text-[#333A4F] leading-8 whitespace-pre-line">
+              <div className="p-5 rounded-xl bg-[#F7F8FC] border border-line text-sm text-body leading-8 whitespace-pre-line">
                 {viewing.contentBody}
               </div>
             )}
             {viewing.description && !viewing.contentBody && (
-              <p className="text-sm text-[#525B75] leading-7">{viewing.description}</p>
+              <p className="text-sm text-body-2 leading-7">{viewing.description}</p>
             )}
             {viewing.fileId && viewing.allowDownload && (
               <a
@@ -305,9 +305,9 @@ export default function MaterialsPage() {
               </p>
             )}
             {!viewing.fileId && !viewing.contentBody && (
-              <p className="text-sm text-[#697087]">برای این منبع فایل یا متن ثبت نشده است.</p>
+              <p className="text-sm text-ink-2">برای این منبع فایل یا متن ثبت نشده است.</p>
             )}
-            <div className="flex items-center gap-2 text-xs text-[#697087]">
+            <div className="flex items-center gap-2 text-xs text-ink-2">
               <FileText className="w-4 h-4" aria-hidden="true" />
               {viewing.uploaderName ? `منتشرشده توسط ${viewing.uploaderName}` : "منتشرشده در سازمان"}
             </div>
@@ -327,7 +327,7 @@ export default function MaterialsPage() {
       >
         <form onSubmit={handleCreate} className="space-y-4">
           {formError && (
-            <div role="alert" className="p-3 rounded-xl bg-[#FDECEF] border border-[rgba(228,85,101,0.22)] text-xs font-medium text-[#C3364A]">
+            <div role="alert" className="p-3 rounded-xl bg-danger-soft border border-[rgba(228,85,101,0.22)] text-xs font-medium text-danger-deep">
               {formError}
             </div>
           )}
@@ -363,10 +363,10 @@ export default function MaterialsPage() {
               type="file"
               accept=".pdf,.pptx,.docx,.png,.jpg,.jpeg,.webp,application/pdf,image/png,image/jpeg,image/webp"
               onChange={(e) => setFile(e.target.files?.[0] ?? null)}
-              className="block w-full text-xs text-[#525B75] file:me-3 file:px-3 file:h-9 file:rounded-lg file:border-0 file:bg-[#EAF2FF] file:text-[#1E6FF1] file:font-bold file:cursor-pointer"
+              className="block w-full text-xs text-body-2 file:me-3 file:px-3 file:h-9 file:rounded-lg file:border-0 file:bg-[#EAF2FF] file:text-[#1E6FF1] file:font-bold file:cursor-pointer"
             />
             {file && (
-              <p className="text-[11px] text-[#697087] mt-1.5">
+              <p className="text-[11px] text-ink-2 mt-1.5">
                 {file.name} · {formatNumber(Number((file.size / (1024 * 1024)).toFixed(2)))} مگابایت
               </p>
             )}
@@ -380,10 +380,10 @@ export default function MaterialsPage() {
               rows={4}
               value={contentBody}
               onChange={(e) => setContentBody(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8EAF2] bg-white text-sm leading-7 focus:outline-none focus:border-[#1E6FF1]"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-line bg-white text-sm leading-7 focus:outline-none focus:border-[#1E6FF1]"
             />
           </Field>
-          <label className="flex items-center gap-2 text-xs font-medium text-[#333A4F] cursor-pointer">
+          <label className="flex items-center gap-2 text-xs font-medium text-body cursor-pointer">
             <input type="checkbox" checked={allowDownload} onChange={(e) => setAllowDownload(e.target.checked)} className="w-4 h-4 accent-[#1E6FF1]" />
             اجازه دانلود فایل برای دانشجویان
           </label>
