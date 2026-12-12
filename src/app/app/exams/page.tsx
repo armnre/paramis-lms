@@ -8,6 +8,7 @@ import {
   Button,
   ConfirmDialog,
   EmptyState,
+  SearchField,
   ErrorState,
   Field,
   Input,
@@ -75,6 +76,8 @@ export default function ExamsPage() {
   const canManage = hasPermission(role, "assessments:manage");
 
   const [exams, setExams] = useState<ExamItem[]>([]);
+  const [examQuery, setExamQuery] = useState("");
+  const [examTab, setExamTab] = useState<"all" | "live" | "upcoming" | "ended">("all");
   const [classesList, setClassesList] = useState<Array<{ id: string; title: string }>>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -562,8 +565,13 @@ export default function ExamsPage() {
           action={canManage ? <Button variant="primary" icon={Plus} onClick={() => setOpenCreate(true)}>ساخت آزمون</Button> : undefined}
         />
       ) : (
+        <>
+        <ExamFilters query={examQuery} onQuery={setExamQuery} tab={examTab} onTab={setExamTab} exams={exams} />
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {exams.map((ex) => {
+          {filterExams(exams, examQuery, examTab).length === 0 && (
+            <p className="md:col-span-2 py-12 text-center text-sm text-ink-3">آزمونی با این فیلتر پیدا نشد.</p>
+          )}
+          {filterExams(exams, examQuery, examTab).map((ex) => {
             const used = ex.myAttempts.filter((a) => a.status !== "in_progress").length;
             const open = ex.myAttempts.some((a) => a.status === "in_progress");
             const best = ex.myAttempts.reduce<number | null>(
@@ -572,7 +580,7 @@ export default function ExamsPage() {
             );
             const windowOpen = new Date(ex.startsAt) <= new Date() && new Date() <= new Date(ex.endsAt);
             return (
-              <article key={ex.id} className="surface-card p-5 flex flex-col justify-between gap-4" data-interactive="true">
+              <article key={ex.id} className="animate-rise surface-card p-5 flex flex-col justify-between gap-4 transition-all hover:-translate-y-0.5 hover:shadow-[var(--shadow-md)]" data-interactive="true">
                 <div className="space-y-2.5">
                   <div className="flex items-center justify-between gap-2">
                     <Badge variant="neutral" size="sm">{ex.classTitle}</Badge>
@@ -633,6 +641,7 @@ export default function ExamsPage() {
             );
           })}
         </div>
+        </>
       )}
 
       {/* Builder */}
@@ -724,6 +733,41 @@ export default function ExamsPage() {
           </div>
         </form>
       </Modal>
+    </div>
+  );
+}
+
+type ExamTab = "all" | "live" | "upcoming" | "ended";
+
+function examPhase(ex: ExamItem): Exclude<ExamTab, "all"> {
+  const now = Date.now();
+  if (now < new Date(ex.startsAt).getTime()) return "upcoming";
+  if (now > new Date(ex.endsAt).getTime()) return "ended";
+  return "live";
+}
+
+function filterExams(exams: ExamItem[], query: string, tab: ExamTab) {
+  const q = query.trim().toLowerCase();
+  return exams.filter(
+    (ex) => (tab === "all" || examPhase(ex) === tab) && (!q || `${ex.title} ${ex.classTitle}`.toLowerCase().includes(q))
+  );
+}
+
+function ExamFilters({ query, onQuery, tab, onTab, exams }: {
+  query: string; onQuery: (v: string) => void; tab: ExamTab; onTab: (t: ExamTab) => void; exams: ExamItem[];
+}) {
+  const tabs: Array<[ExamTab, string]> = [["all", "همه"], ["live", "در حال برگزاری"], ["upcoming", "پیش‌رو"], ["ended", "پایان‌یافته"]];
+  return (
+    <div className="flex flex-col lg:flex-row lg:items-center gap-3 mb-5">
+      <SearchField value={query} onChange={onQuery} placeholder="جست‌وجو در آزمون‌ها…" className="flex-1 min-w-0" />
+      <div className="flex gap-2 overflow-x-auto -mx-1 px-1 pb-1 lg:pb-0">
+        {tabs.map(([id, label]) => (
+          <button key={id} type="button" onClick={() => onTab(id)}
+            className={`shrink-0 h-10 px-4 rounded-full text-[13px] font-bold border transition-colors ${tab === id ? "bg-primary text-white border-primary" : "bg-surface text-body-2 border-line hover:bg-fill"}`}>
+            {label} <span className="opacity-70 tabular-nums">{formatNumber(id === "all" ? exams.length : exams.filter((e) => examPhase(e) === id).length)}</span>
+          </button>
+        ))}
+      </div>
     </div>
   );
 }

@@ -3,6 +3,7 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { CheckCircle2, Clock, FileText, Plus, Send } from "lucide-react";
 import { useWorkspace } from "@/components/AppShell";
+import { AssignmentToolbar, DeadlineChip, deadlineInfo, type AssignmentTab } from "@/components/assignments/AssignmentToolbar";
 import { EmptyState, LoadingGrid, Modal, PageHeader, ToastBanner } from "@/components/ui";
 import { formatJalaliDate, formatNumber, toFaDigits } from "@/lib/format";
 import { hasPermission } from "@/lib/rbac";
@@ -41,6 +42,14 @@ export default function AssignmentsPage() {
   const canGrade = hasPermission(role, "assessments:grade");
 
   const [list, setList] = useState<AssignmentItem[]>([]);
+  const [query, setQuery] = useState("");
+  const [tab, setTab] = useState<AssignmentTab>("all");
+  const [now, setNow] = useState<number | null>(null);
+  useEffect(() => {
+    const t = setTimeout(() => setNow(Date.now()), 0);
+    const i = setInterval(() => setNow(Date.now()), 60_000);
+    return () => { clearTimeout(t); clearInterval(i); };
+  }, []);
   const [classesList, setClassesList] = useState<Array<{ id: string; title: string }>>([]);
   const [loading, setLoading] = useState(true);
   const [openCreate, setOpenCreate] = useState(false);
@@ -180,6 +189,21 @@ export default function AssignmentsPage() {
     load();
   };
 
+  const matches = (a: AssignmentItem, t: AssignmentTab) => {
+    if (t === "all" || now === null) return true;
+    const d = deadlineInfo(a.dueAt, now);
+    if (t === "open") return !d.overdue;
+    if (t === "soon") return d.soon;
+    if (t === "overdue") return d.overdue;
+    return canGrade ? a.pendingGradeCount > 0 : Boolean(a.mySubmission);
+  };
+  const q = query.trim().toLowerCase();
+  const searched = list.filter((a) => !q || `${a.title} ${a.classTitle} ${a.description}`.toLowerCase().includes(q));
+  const counts = Object.fromEntries(
+    (["all", "open", "soon", "overdue", "done"] as AssignmentTab[]).map((t) => [t, searched.filter((a) => matches(a, t)).length])
+  ) as Record<AssignmentTab, number>;
+  const filtered = searched.filter((a) => matches(a, tab));
+
   return (
     <div>
       <PageHeader
@@ -205,9 +229,12 @@ export default function AssignmentsPage() {
       ) : list.length === 0 ? (
         <EmptyState title="تکلیفی تعریف نشده است" description="تمرین‌ها و پروژه‌های کلاس‌ها در این بخش قرار می‌گیرند." icon={FileText} />
       ) : (
+        <>
+        <AssignmentToolbar query={query} onQuery={setQuery} tab={tab} onTab={setTab} counts={counts} canGrade={canGrade} />
+        {filtered.length === 0 && <EmptyState title="موردی پیدا نشد" description="فیلتر یا عبارت جست‌وجو را تغییر دهید." icon={FileText} />}
         <div className="space-y-4">
-          {list.map((a) => (
-            <div key={a.id} className="surface-card p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          {filtered.map((a) => (
+            <div key={a.id} className="animate-rise surface-card p-5 transition-shadow hover:shadow-[var(--shadow-md)] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
               <div className="space-y-1.5">
                 <div className="flex items-center gap-2 flex-wrap">
                   <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-lg bg-slate-100 text-slate-700">
@@ -222,6 +249,7 @@ export default function AssignmentsPage() {
                 <p className="text-xs text-slate-500 inline-flex items-center gap-1 pt-1">
                   <Clock className="w-3.5 h-3.5 text-slate-400" />
                   مهلت ارسال: {formatJalaliDate(a.dueAt, { withTime: true })}
+                  <span className="ms-2"><DeadlineChip dueAt={a.dueAt} now={now} /></span>
                 </p>
 
                 {!canGrade && a.mySubmission && (
@@ -267,6 +295,7 @@ export default function AssignmentsPage() {
             </div>
           ))}
         </div>
+        </>
       )}
 
       {/* Create Assignment Modal */}
