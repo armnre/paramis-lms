@@ -22,6 +22,7 @@ import {
   Video,
 } from "lucide-react";
 import { ParamisLogo } from "./ParamisLogo";
+import { ThemeToggle } from "./ThemeToggle";
 import { formatNumber, formatToman } from "@/lib/format";
 
 interface PublicPlan {
@@ -168,6 +169,7 @@ export function LandingClient() {
           </nav>
 
           <div className="flex items-center gap-2.5 shrink-0">
+            <ThemeToggle />
             <Link
               href="/login"
               className="px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 transition whitespace-nowrap"

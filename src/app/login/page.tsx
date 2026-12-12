@@ -1,5 +1,6 @@
 "use client";
 
+import { PasswordInput } from "@/components/PasswordInput";
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -14,6 +15,7 @@ import {
   UserCheck,
 } from "lucide-react";
 import { ParamisLogo } from "@/components/ParamisLogo";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { Button, Field, Input, ToastBanner } from "@/components/ui";
 
 const DEMO_ENABLED =
@@ -107,12 +109,15 @@ export default function LoginPage() {
           <Link href="/">
             <ParamisLogo subtitle="lms.paramistech.ir" />
           </Link>
-          <Link
-            href="/"
-            className="text-xs font-semibold text-ink-2 hover:text-primary transition-colors px-3 py-2 rounded-lg hover:bg-white"
-          >
-            بازگشت به صفحه اصلی
-          </Link>
+          <div className="flex items-center gap-1">
+            <ThemeToggle />
+            <Link
+              href="/"
+              className="text-xs font-semibold text-ink-2 hover:text-primary transition-colors px-3 py-2 rounded-lg hover:bg-fill"
+            >
+              بازگشت به صفحه اصلی
+            </Link>
+          </div>
         </div>
       </header>
 
@@ -123,7 +128,7 @@ export default function LoginPage() {
             <div
               className="rounded-3xl p-8 sm:p-10 border overflow-hidden"
               style={{
-                background: "linear-gradient(150deg,#0A1A30 0%,#1C2338 62%,#2A2350 100%)",
+                background: "linear-gradient(150deg,#0A1A30 0%,#0F2A4F 55%,#0B5E66 100%)",
                 borderColor: "rgba(255,255,255,0.08)",
               }}
             >
@@ -170,7 +175,7 @@ export default function LoginPage() {
 
           {/* Login form */}
           <div className="order-1 lg:order-2">
-            <div className="surface-card p-7 sm:p-9">
+            <div className="animate-rise surface-card p-7 sm:p-9">
               <div>
                 <p className="text-eyebrow mb-1.5">ورود به سامانه</p>
                 <h2 className="text-title">خوش آمدید</h2>
@@ -200,17 +205,13 @@ export default function LoginPage() {
                 </Field>
 
                 <Field label="رمز عبور" required htmlFor="login-pw">
-                  <Input
+                  <PasswordInput
                     id="login-pw"
-                    type="password"
                     required
-                    dir="ltr"
-                    icon={KeyRound}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="••••••••"
                     autoComplete="current-password"
-                    className="text-left"
                   />
                 </Field>
 
