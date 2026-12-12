@@ -3,7 +3,7 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { Calendar, GraduationCap, Plus, UserPlus, Users, X } from "lucide-react";
 import { useWorkspace } from "@/components/AppShell";
-import { EmptyState, LoadingGrid, Modal, PageHeader, ToastBanner } from "@/components/ui";
+import { EmptyState, LoadingGrid, SearchField, Modal, PageHeader, ToastBanner } from "@/components/ui";
 import { formatNumber, TENANT_ROLE_LABELS } from "@/lib/format";
 import { hasPermission } from "@/lib/rbac";
 
@@ -32,6 +32,7 @@ export default function ClassesPage() {
   const canManage = hasPermission(me?.activeMembership?.role ?? "student", "classes:manage");
 
   const [classesList, setClassesList] = useState<ClassItem[]>([]);
+  const [classQuery, setClassQuery] = useState("");
   const [coursesList, setCoursesList] = useState<Array<{ id: string; title: string; code: string }>>([]);
   const [members, setMembers] = useState<Array<{ id: string; fullName: string; email: string; role: string }>>([]);
   const [loading, setLoading] = useState(true);
@@ -134,6 +135,11 @@ export default function ClassesPage() {
     }
   };
 
+  const cq = classQuery.trim().toLowerCase();
+  const visibleClasses = classesList.filter(
+    (c) => !cq || `${c.title} ${c.code} ${c.courseTitle} ${c.instructorName ?? ""} ${c.termName}`.toLowerCase().includes(cq)
+  );
+
   return (
     <div>
       <PageHeader
@@ -163,9 +169,13 @@ export default function ClassesPage() {
           icon={GraduationCap}
         />
       ) : (
+        <>
+        <SearchField value={classQuery} onChange={setClassQuery} placeholder="جست‌وجو در کلاس، دوره، مدرس یا ترم…" className="mb-5" />
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {classesList.map((cls) => (
-            <div key={cls.id} className="surface-card p-5 flex flex-col justify-between gap-4">
+          {visibleClasses.length === 0 && <p className="md:col-span-2 py-12 text-center text-sm text-ink-3">کلاسی با این عبارت پیدا نشد.</p>}
+          {visibleClasses.map((cls) => (
+            <div key={cls.id} className="animate-rise surface-card p-5 flex flex-col justify-between gap-4 transition-all hover:-translate-y-0.5 hover:shadow-[var(--shadow-md)]">
+              <CapacityMeter enrolled={cls.enrolledCount} capacity={cls.capacity} />
               <div>
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-lg bg-slate-100 text-slate-700">
@@ -207,6 +217,7 @@ export default function ClassesPage() {
             </div>
           ))}
         </div>
+        </>
       )}
 
       {/* Create Class Modal */}
@@ -362,6 +373,20 @@ export default function ClassesPage() {
           </div>
         )}
       </Modal>
+    </div>
+  );
+}
+
+function CapacityMeter({ enrolled, capacity }: { enrolled: number; capacity: number }) {
+  const pct = capacity > 0 ? Math.min(100, Math.round((enrolled / capacity) * 100)) : 0;
+  const tone = pct >= 100 ? "bg-danger" : pct >= 80 ? "bg-warning" : "bg-success";
+  return (
+    <div className="-mt-1 -mx-1 order-last">
+      <div className="flex justify-between text-[11px] text-body-3 mb-1">
+        <span>ظرفیت پرشده</span>
+        <span className="font-bold text-ink tabular-nums">{formatNumber(enrolled)} / {formatNumber(capacity)}</span>
+      </div>
+      <div className="h-1.5 rounded-full bg-track overflow-hidden"><div className={`h-full rounded-full ${tone}`} style={{ width: `${pct}%` }} /></div>
     </div>
   );
 }

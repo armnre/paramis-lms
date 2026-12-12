@@ -1,8 +1,9 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { CalendarCheck, FileText, TrendingUp } from "lucide-react";
 import { Award, CheckCircle2, Printer } from "lucide-react";
-import { EmptyState, LoadingGrid, PageHeader } from "@/components/ui";
+import { EmptyState, KpiCard, LoadingGrid, PageHeader, SearchField } from "@/components/ui";
 import { formatNumber, toFaDigits } from "@/lib/format";
 
 interface GradeRow {
@@ -26,6 +27,7 @@ export default function GradesPage() {
   const [minAtt, setMinAtt] = useState(75);
   const [tenantName, setTenantName] = useState("");
   const [loading, setLoading] = useState(true);
+  const [gq, setGq] = useState("");
 
   useEffect(() => {
     fetch("/api/v1/grades", { cache: "no-store" })
@@ -62,7 +64,9 @@ export default function GradesPage() {
         <EmptyState title="کارنامه‌ای برای نمایش وجود ندارد" description="پس از ثبت‌نام در کلاس و نمره‌دهی تکالیف و آزمون‌ها، کارنامه شما در این بخش محاسبه می‌شود." icon={Award} />
       ) : (
         <div className="space-y-4">
-          {rows.map((r) => (
+          <GradeSummary rows={rows} />
+          <SearchField value={gq} onChange={setGq} placeholder="جست‌وجو در دانشجو، کلاس یا دوره…" className="no-print" />
+          {rows.filter((r) => !gq.trim() || `${r.studentName} ${r.classTitle} ${r.courseTitle} ${r.classCode}`.toLowerCase().includes(gq.trim().toLowerCase())).map((r) => (
             <div key={r.enrollmentId} className="surface-card p-6 space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
                 <div>
@@ -131,6 +135,21 @@ export default function GradesPage() {
           ))}
         </div>
       )}
+    </div>
+  );
+}
+
+function GradeSummary({ rows }: { rows: GradeRow[] }) {
+  const scored = rows.filter((r) => r.finalScore !== null);
+  const avg = scored.length ? scored.reduce((a, r) => a + (r.finalScore ?? 0), 0) / scored.length : null;
+  const att = rows.length ? rows.reduce((a, r) => a + r.attendanceAvgPercent, 0) / rows.length : 0;
+  const cert = rows.filter((r) => r.certificateEligible).length;
+  return (
+    <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 no-print">
+      <KpiCard icon={FileText} label="کارنامه‌ها" value={formatNumber(rows.length)} />
+      <KpiCard icon={TrendingUp} label="میانگین نمره نهایی" value={avg === null ? "—" : `${formatNumber(Math.round(avg * 10) / 10)} از ۲۰`} />
+      <KpiCard icon={CalendarCheck} accentClass="bg-accent-soft text-accent" label="میانگین حضور" value={`${formatNumber(Math.round(att))}٪`} />
+      <KpiCard icon={Award} accentClass="bg-success-soft text-success-deep" label="واجد گواهینامه" value={formatNumber(cert)} />
     </div>
   );
 }
