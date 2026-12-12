@@ -31,6 +31,7 @@ import {
   X,
 } from "lucide-react";
 import { ParamisLogo } from "./ParamisLogo";
+import { CommandPalette } from "./CommandPalette";
 import { Avatar, IconButton, SearchField } from "./ui";
 import { cn, formatNumber, TENANT_ROLE_LABELS } from "@/lib/format";
 import { getWorkspaceKind, hasPermission, isPlatformAdmin } from "@/lib/rbac";
@@ -332,6 +333,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [switching, setSwitching] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
   const [navQuery, setNavQuery] = useState("");
+  const [paletteOpen, setPaletteOpen] = useState(false);
 
   useEffect(() => {
     // Deferred so this effect never writes state synchronously.
@@ -467,6 +469,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         .filter((g) => g.items.length > 0)
     : navGroups;
 
+  const paletteItems = navGroups.flatMap((g) =>
+    g.items.filter((i) => i.show).map((i) => ({ href: i.href, label: i.label, icon: i.icon, search: i.search, group: g.label }))
+  );
+
   const bottomNavItems = navGroups
     .flatMap((g) => g.items)
     .filter((i) => ["/app", "/app/sessions", "/app/courses", "/app/notifications", "/app/profile"].includes(i.href))
@@ -547,6 +553,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <WorkspaceContext.Provider value={{ me, loading, refreshMe, switchTenant }}>
+      <CommandPalette items={paletteItems} open={paletteOpen} onOpenChange={setPaletteOpen} />
       <div
         className="min-h-screen flex bg-bg"
         style={{ "--tenant-accent": accent } as React.CSSProperties}
@@ -788,7 +795,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 </span>
               </Link>
 
-              <IconButton icon={Search} label="جست‌وجو" className="hidden md:inline-flex" onClick={() => router.push("/app/courses")} />
+              <button
+                type="button"
+                onClick={() => setPaletteOpen(true)}
+                className="hidden md:inline-flex items-center gap-2 h-9 ps-3 pe-2 rounded-full border border-line bg-fill/60 text-[12px] text-ink-3 hover:bg-fill hover:text-ink transition-colors"
+              >
+                <Search className="w-4 h-4" aria-hidden="true" />
+                <span>جست‌وجوی سریع</span>
+                <kbd className="font-mono text-[10px] border border-line rounded px-1 bg-surface">Ctrl K</kbd>
+              </button>
+              <IconButton icon={Search} label="جست‌وجو" className="md:hidden" onClick={() => setPaletteOpen(true)} />
 
               <Link
                 href="/app/notifications"

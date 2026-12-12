@@ -7,6 +7,7 @@ import { getWorkspaceKind } from "@/lib/rbac";
 import { StudentDashboard } from "@/components/dashboards/StudentDashboard";
 import { InstructorDashboard } from "@/components/dashboards/InstructorDashboard";
 import { AdminDashboard } from "@/components/dashboards/AdminDashboard";
+import { GreetingHero } from "@/components/dashboards/GreetingHero";
 
 /**
  * Role-dispatched dashboard.
@@ -26,12 +27,14 @@ export default function DashboardPage() {
   const role = me.activeMembership?.role ?? "student";
   const kind = getWorkspaceKind(role);
 
-  if (kind === "student") return <StudentDashboard />;
-  if (kind === "instructor") return <InstructorDashboard />;
-
-  if (!me.activeTenant) {
+  if (kind === "admin" && !me.activeTenant) {
     return <ErrorState title="سازمان فعالی یافت نشد" description="برای مشاهده داشبورد، ابتدا یک سازمان فعال انتخاب کنید." />;
   }
 
-  return <AdminDashboard />;
+  return (
+    <>
+      <GreetingHero name={me.user.fullName} tenantName={me.activeTenant?.name} />
+      {kind === "student" ? <StudentDashboard /> : kind === "instructor" ? <InstructorDashboard /> : <AdminDashboard />}
+    </>
+  );
 }
