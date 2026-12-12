@@ -3,6 +3,7 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { Clock, HardDrive, Play, RefreshCw, Video } from "lucide-react";
 import { useWorkspace } from "@/components/AppShell";
+import { ListFilters, optionsFrom } from "@/components/ListFilters";
 import { EmptyState, LoadingGrid, Modal, PageHeader, ToastBanner } from "@/components/ui";
 import { formatJalaliDate, formatNumber, formatStorage, RECORDING_STATUS_META } from "@/lib/format";
 import { hasPermission } from "@/lib/rbac";
@@ -27,6 +28,8 @@ export default function RecordingsPage() {
   const { me } = useWorkspace();
   const canManage = hasPermission(me?.activeMembership?.role ?? "student", "recordings:manage");
   const [recordings, setRecordings] = useState<RecordingItem[]>([]);
+  const [rq, setRq] = useState("");
+  const [rst, setRst] = useState("all");
   const [loading, setLoading] = useState(true);
   const [playing, setPlaying] = useState<RecordingItem | null>(null);
   const [syncingId, setSyncingId] = useState<string | null>(null);
@@ -70,6 +73,11 @@ export default function RecordingsPage() {
     }
   };
 
+  const rql = rq.trim().toLowerCase();
+  const visibleRecs = recordings.filter(
+    (r) => (rst === "all" || r.status === rst) && (!rql || `${r.title} ${r.classTitle} ${r.courseTitle} ${r.summaryText}`.toLowerCase().includes(rql))
+  );
+
   return (
     <div>
       <PageHeader
@@ -88,8 +96,12 @@ export default function RecordingsPage() {
           icon={Video}
         />
       ) : (
+        <>
+        <ListFilters query={rq} onQuery={setRq} placeholder="جست‌وجو در ضبط‌ها، کلاس یا خلاصه…" value={rst} onValue={setRst}
+          options={optionsFrom(recordings, (r) => r.status, (k) => REC_STATUS[k] ?? k)} />
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {recordings.map((r) => {
+          {visibleRecs.length === 0 && <p className="md:col-span-2 py-12 text-center text-sm text-ink-3">ضبطی با این فیلتر پیدا نشد.</p>}
+          {visibleRecs.map((r) => {
             const meta = RECORDING_STATUS_META[r.status] ?? RECORDING_STATUS_META.pending;
             return (
               <div key={r.id} className="surface-card p-5 flex flex-col justify-between gap-4">
@@ -145,6 +157,7 @@ export default function RecordingsPage() {
             );
           })}
         </div>
+        </>
       )}
 
       {/* Interactive BBB Presentation Playback Modal */}
@@ -201,3 +214,5 @@ export default function RecordingsPage() {
     </div>
   );
 }
+
+const REC_STATUS: Record<string, string> = { ready: "آماده پخش", processing: "در حال پردازش", failed: "ناموفق", pending: "در صف" };

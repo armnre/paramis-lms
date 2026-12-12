@@ -17,6 +17,7 @@ import {
   SkeletonCard,
   ToastBanner,
 } from "@/components/ui";
+import { ListFilters, optionsFrom } from "@/components/ListFilters";
 import { formatNumber, MATERIAL_CATEGORY_LABELS } from "@/lib/format";
 import { hasPermission } from "@/lib/rbac";
 
@@ -44,6 +45,8 @@ export default function MaterialsPage() {
   const canManage = hasPermission(role, "materials:manage");
 
   const [items, setItems] = useState<MaterialItem[]>([]);
+  const [mq, setMq] = useState("");
+  const [mcat, setMcat] = useState("all");
   const [courses, setCourses] = useState<Array<{ id: string; title: string }>>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -179,6 +182,11 @@ export default function MaterialsPage() {
     }
   };
 
+  const mql = mq.trim().toLowerCase();
+  const visibleItems = items.filter(
+    (m) => (mcat === "all" || m.category === mcat) && (!mql || `${m.title} ${m.courseTitle} ${m.courseCode} ${m.description}`.toLowerCase().includes(mql))
+  );
+
   return (
     <div className="space-y-6">
       <PageHeader
@@ -222,9 +230,12 @@ export default function MaterialsPage() {
           }
         />
       ) : (
+        <>
+        <ListFilters query={mq} onQuery={setMq} placeholder="جست‌وجو در عنوان، دوره یا توضیحات…" options={optionsFrom(items, (m) => m.category)} value={mcat} onValue={setMcat} />
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {items.map((m) => (
-            <article key={m.id} className="surface-card p-5 flex flex-col justify-between gap-4" data-interactive="true">
+          {visibleItems.length === 0 && <p className="md:col-span-2 lg:col-span-3 py-12 text-center text-sm text-ink-3">محتوایی با این فیلتر پیدا نشد.</p>}
+          {visibleItems.map((m) => (
+            <article key={m.id} className="animate-rise surface-card p-5 flex flex-col justify-between gap-4" data-interactive="true">
               <div>
                 <div className="flex items-center justify-between gap-2">
                   <Badge variant="brand" size="sm">
@@ -270,6 +281,7 @@ export default function MaterialsPage() {
             </article>
           ))}
         </div>
+        </>
       )}
 
       {/* Viewer */}
