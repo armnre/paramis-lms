@@ -276,7 +276,7 @@ function ClassroomInner() {
   if (phase === "error") {
     return (
       <div className="min-h-screen bg-dark text-white flex items-center justify-center p-4">
-        <div className="max-w-md w-full rounded-2xl bg-[#171C31] border border-white/10 p-8 text-center space-y-5 anim-slide-up">
+        <div className="max-w-md w-full rounded-2xl bg-[#0F2442] border border-white/10 p-8 text-center space-y-5 anim-slide-up">
           <div className="w-14 h-14 rounded-2xl bg-danger/15 text-[#FF8A97] flex items-center justify-center mx-auto">
             <AlertCircle className="w-7 h-7" aria-hidden="true" />
           </div>
@@ -309,7 +309,7 @@ function ClassroomInner() {
     return (
       <div className="min-h-screen bg-dark text-white flex items-center justify-center p-4">
         <div className="text-center space-y-5 anim-fade">
-          <div className="w-14 h-14 rounded-2xl bg-primary/20 text-[#A5B4FC] flex items-center justify-center mx-auto">
+          <div className="w-14 h-14 rounded-2xl bg-primary/20 text-[#9CC3FF] flex items-center justify-center mx-auto">
             <Loader2 className="w-7 h-7 animate-spin" aria-hidden="true" />
           </div>
           <div>
@@ -409,9 +409,9 @@ function ClassroomInner() {
               {/* Honest BBB configuration notice */}
               {bbbMode === "paramis_smart_room" && (
                 <div className="flex items-start gap-3 p-4 rounded-xl bg-accent/10 border border-accent/25">
-                  <Info className="w-5 h-5 text-[#7EB8FA] shrink-0 mt-0.5" aria-hidden="true" />
+                  <Info className="w-5 h-5 text-[#7DD3FC] shrink-0 mt-0.5" aria-hidden="true" />
                   <div>
-                    <p className="text-sm font-bold text-[#B9DAFF]">حالت اتاق هوشمند پارامیس</p>
+                    <p className="text-sm font-bold text-[#BAE6FD]">حالت اتاق هوشمند پارامیس</p>
                     <p className="text-xs text-white/65 mt-1 leading-6">
                       سرور BigBlueButton واقعی در این محیط پیکربندی نشده است. این اتاق، تجربه کلاس پارامیس با
                       امضای امن سمت سرور، کنترل ظرفیت و حضور و غیاب خودکار است — نه جریان ویدیویی واقعی BBB.
@@ -526,14 +526,14 @@ function ClassroomInner() {
 
   return (
     <div className="h-[100dvh] bg-dark text-white flex flex-col overflow-hidden pb-[env(safe-area-inset-bottom)]">
-      <header className="h-14 px-4 bg-[#171C31] border-b border-white/10 flex items-center justify-between gap-3 shrink-0">
+      <header className="h-14 px-4 bg-[#0F2442] border-b border-white/10 flex items-center justify-between gap-3 shrink-0">
         <div className="flex items-center gap-3 min-w-0">
           <ParamisLogo dark size={30} showText={false} />
           <div className="min-w-0">
             <h1 className="text-xs sm:text-sm font-bold truncate">{session?.title}</h1>
             <p className="text-[10px] text-white/45 truncate">
               {session?.classTitle} · نقش:{" "}
-              <span className="text-[#A5B4FC] font-bold">
+              <span className="text-[#9CC3FF] font-bold">
                 {roomRole === "moderator" ? "مدیر جلسه (Moderator)" : "شرکت‌کننده (Attendee)"}
               </span>
               {checksum && <span className="hidden md:inline font-mono ms-2">· sig:{checksum}</span>}
@@ -559,12 +559,12 @@ function ClassroomInner() {
 
       <div className="flex-1 flex min-h-0">
         {/* Side panel: chat & participants */}
-        <aside className="hidden md:flex w-80 bg-[#171C31] border-e border-white/10 flex-col shrink-0">
+        <aside className="hidden md:flex w-80 bg-[#0F2442] border-e border-white/10 flex-col shrink-0">
           <div className="grid grid-cols-2 border-b border-white/10 text-xs font-bold">
             <button
               onClick={() => setSideTab("chat")}
               className={`py-3 flex items-center justify-center gap-1.5 cursor-pointer transition-colors ${
-                sideTab === "chat" ? "text-[#A5B4FC] border-b-2 border-primary bg-white/[0.04]" : "text-white/45 hover:text-white/70"
+                sideTab === "chat" ? "text-[#9CC3FF] border-b-2 border-primary bg-white/[0.04]" : "text-white/45 hover:text-white/70"
               }`}
             >
               <MessageSquare className="w-3.5 h-3.5" aria-hidden="true" />
@@ -573,7 +573,7 @@ function ClassroomInner() {
             <button
               onClick={() => setSideTab("users")}
               className={`py-3 flex items-center justify-center gap-1.5 cursor-pointer transition-colors ${
-                sideTab === "users" ? "text-[#A5B4FC] border-b-2 border-primary bg-white/[0.04]" : "text-white/45 hover:text-white/70"
+                sideTab === "users" ? "text-[#9CC3FF] border-b-2 border-primary bg-white/[0.04]" : "text-white/45 hover:text-white/70"
               }`}
             >
               <Users className="w-3.5 h-3.5" aria-hidden="true" />
@@ -657,13 +657,13 @@ function ClassroomInner() {
           )}
 
           {bbbMode === "paramis_smart_room" && !externalUrl && (
-            <div className="px-4 py-2.5 rounded-xl bg-accent/10 border border-accent/25 text-[#B9DAFF] text-xs leading-6">
+            <div className="px-4 py-2.5 rounded-xl bg-accent/10 border border-accent/25 text-[#BAE6FD] text-xs leading-6">
               <strong>حالت اتاق هوشمند پارامیس:</strong> جریان ویدیویی واقعی BigBlueButton در این محیط پیکربندی نشده
               است. مدیریت جلسه، کنترل ظرفیت و حضور و غیاب واقعی هستند.
             </div>
           )}
 
-          {roomRole === "moderator" && session && (
+          {roomRole === "moderator" && session && !externalUrl && process.env.NODE_ENV !== "production" && (
             <div className="px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs">
               <div className="flex items-center gap-2 text-white/65">
                 <Zap className="w-4 h-4 text-[#FFC978]" aria-hidden="true" />
@@ -754,7 +754,7 @@ function ClassroomInner() {
           </div>
 
           {/* Controls */}
-          <div className="min-h-16 rounded-2xl bg-[#171C31] border border-white/10 px-4 py-3 flex items-center justify-between gap-3 shrink-0 flex-wrap">
+          <div className="min-h-16 rounded-2xl bg-[#0F2442] border border-white/10 px-4 py-3 flex items-center justify-between gap-3 shrink-0 flex-wrap">
             <div className="flex items-center gap-2 flex-wrap">
               <button
                 onClick={() => setMicOn((v) => !v)}

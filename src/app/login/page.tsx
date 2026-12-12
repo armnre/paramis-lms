@@ -28,7 +28,7 @@ const DEMO_ACCOUNTS = [
     email: "superadmin@paramistech.ir",
     badge: "Super Admin",
     icon: ShieldCheck,
-    tint: "#101426",
+    tint: "#0A1A30",
   },
   {
     label: "مالک آکادمی پارس",
@@ -36,7 +36,7 @@ const DEMO_ACCOUNTS = [
     email: "owner-a@paramistech.ir",
     badge: "academy-a",
     icon: Building2,
-    tint: "#6758E8",
+    tint: "#1E6FF1",
   },
   {
     label: "مالک آموزشگاه آتیه",
@@ -52,7 +52,7 @@ const DEMO_ACCOUNTS = [
     email: "instructor@paramistech.ir",
     badge: "Instructor",
     icon: UserCheck,
-    tint: "#8B7CF6",
+    tint: "#12B3A8",
   },
   {
     label: "دانشجوی دوره",
@@ -60,7 +60,7 @@ const DEMO_ACCOUNTS = [
     email: "student-a@paramistech.ir",
     badge: "Student",
     icon: GraduationCap,
-    tint: "#4799F5",
+    tint: "#0EA5E9",
   },
 ];
 
@@ -123,12 +123,12 @@ export default function LoginPage() {
             <div
               className="rounded-3xl p-8 sm:p-10 border overflow-hidden"
               style={{
-                background: "linear-gradient(150deg,#101426 0%,#1C2338 62%,#2A2350 100%)",
+                background: "linear-gradient(150deg,#0A1A30 0%,#1C2338 62%,#2A2350 100%)",
                 borderColor: "rgba(255,255,255,0.08)",
               }}
             >
               <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/10 text-white/80 text-[11px] font-bold mb-6">
-                <Sparkles className="w-3.5 h-3.5 text-[#A5B4FC]" aria-hidden="true" />
+                <Sparkles className="w-3.5 h-3.5 text-[#9CC3FF]" aria-hidden="true" />
                 پلتفرم ابری چندسازمانی آموزش
               </div>
 
@@ -150,7 +150,7 @@ export default function LoginPage() {
                   "داشبورد اختصاصی دانشجو، استاد و مدیر سازمان",
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-3">
-                    <div className="w-6 h-6 rounded-full bg-primary/25 text-[#A5B4FC] flex items-center justify-center shrink-0 mt-0.5">
+                    <div className="w-6 h-6 rounded-full bg-primary/25 text-[#9CC3FF] flex items-center justify-center shrink-0 mt-0.5">
                       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                         <path
                           d="M20 6L9 17l-5-5"
@@ -261,7 +261,7 @@ export default function LoginPage() {
                         setPassword("Paramis123!");
                         doLogin(acc.email, "Paramis123!");
                       }}
-                      className="surface-card p-3 flex items-center gap-3 hover:border-[rgba(103,88,232,0.32)] hover:shadow-[var(--shadow-md)] hover:-translate-y-px transition-all text-start cursor-pointer disabled:opacity-50 disabled:translate-y-0"
+                      className="surface-card p-3 flex items-center gap-3 hover:border-[rgba(30, 111, 241,0.32)] hover:shadow-[var(--shadow-md)] hover:-translate-y-px transition-all text-start cursor-pointer disabled:opacity-50 disabled:translate-y-0"
                     >
                       <div
                         className="w-9 h-9 rounded-xl text-white flex items-center justify-center shrink-0"

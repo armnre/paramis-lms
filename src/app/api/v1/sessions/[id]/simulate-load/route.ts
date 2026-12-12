@@ -19,6 +19,9 @@ export async function POST(
   req: NextRequest,
   context: { params: Promise<{ id: string }> }
 ) {
+  if (process.env.NODE_ENV === "production" && process.env.ENABLE_LOAD_SIMULATION !== "true") {
+    return NextResponse.json({ error: "این ابزار فقط در محیط آزمایشی فعال است." }, { status: 404 });
+  }
   // Simulation tooling is disabled in production unless explicitly enabled.
   if (process.env.NODE_ENV === "production" && process.env.ENABLE_SIMULATION !== "true") {
     return NextResponse.json(

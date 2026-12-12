@@ -43,6 +43,14 @@ export async function POST(req: NextRequest) {
     const { identifier, password, tenantSlug } = parsed.data;
     const normalized = identifier.toLowerCase();
 
+    // Per-account throttle: stops password guessing spread across many IPs.
+    if (!checkRateLimit(`login-account:${normalized}`, 8, 15 * 60_000)) {
+      return NextResponse.json(
+        { error: "به دلیل تلاش‌های ناموفق متعدد، ورود به این حساب ۱۵ دقیقه محدود شد." },
+        { status: 429 }
+      );
+    }
+
     const [user] = await db
       .select()
       .from(users)

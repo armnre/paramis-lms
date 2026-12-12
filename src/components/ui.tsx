@@ -80,7 +80,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ) => {
     const primaryColors =
       variant === "primary"
-        ? "bg-[var(--tenant-accent,#6758E8)] hover:bg-primary-hover"
+        ? "bg-[var(--tenant-accent,#1E6FF1)] hover:bg-primary-hover"
         : "";
     return (
       <button
@@ -205,7 +205,7 @@ export function Field({
 const controlBase =
   "w-full rounded-xl border bg-white text-sm text-ink placeholder:text-ink-3 " +
   "transition-[border-color,box-shadow,background-color] duration-[150ms] " +
-  "focus:outline-none focus:border-[var(--color-primary)] focus:shadow-[0_0_0_3px_rgba(103,88,232,0.16)] " +
+  "focus:outline-none focus:border-[var(--color-primary)] focus:shadow-[0_0_0_3px_rgba(30, 111, 241,0.16)] " +
   "disabled:bg-bg disabled:text-ink-3 disabled:cursor-not-allowed";
 
 function controlState(error?: boolean) {
@@ -348,7 +348,7 @@ export function Switch({
         className={cn(
           "relative w-11 h-6 rounded-full transition-colors duration-[180ms] cursor-pointer shrink-0",
           "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)]",
-          checked ? "bg-[var(--tenant-accent,#6758E8)]" : "bg-line-strong"
+          checked ? "bg-[var(--tenant-accent,#1E6FF1)]" : "bg-line-strong"
         )}
       >
         <span
@@ -445,7 +445,7 @@ export function Badge({
 
 export function Avatar({
   name,
-  color = "#6758E8",
+  color = "#1E6FF1",
   size = 36,
   className,
 }: {
@@ -654,11 +654,11 @@ export function ProgressBar({
 }) {
   const pct = max > 0 ? Math.min(100, Math.max(0, (value / max) * 100)) : 0;
   const toneColors = {
-    brand: "var(--tenant-accent,#6758E8)",
+    brand: "var(--tenant-accent,#1E6FF1)",
     success: "#19A878",
     warning: "#F3A640",
     danger: "#E45565",
-    accent: "#4799F5",
+    accent: "#0EA5E9",
   };
   return (
     <div className={cn("space-y-1.5", className)}>
@@ -696,7 +696,7 @@ export function IndeterminateBar({ label }: { label?: string }) {
       {label && <p className="text-xs text-ink-2 mb-2">{label}</p>}
       <div className="h-1.5 w-full rounded-full bg-track overflow-hidden">
         <div
-          className="h-full rounded-full bg-[var(--tenant-accent,#6758E8)]"
+          className="h-full rounded-full bg-[var(--tenant-accent,#1E6FF1)]"
           style={{ animation: "px-indeterminate 1.2s ease-in-out infinite" }}
         />
       </div>
@@ -1085,7 +1085,7 @@ export function Pagination({
               className={cn(
                 "min-w-[36px] h-9 px-2 rounded-lg text-xs font-bold cursor-pointer transition-colors",
                 p === page
-                  ? "bg-[var(--tenant-accent,#6758E8)] text-white shadow-[var(--shadow-xs)]"
+                  ? "bg-[var(--tenant-accent,#1E6FF1)] text-white shadow-[var(--shadow-xs)]"
                   : "bg-white border border-line text-body-2 hover:bg-bg"
               )}
             >

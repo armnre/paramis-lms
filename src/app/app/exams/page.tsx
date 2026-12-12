@@ -404,7 +404,7 @@ export default function ExamsPage() {
               aria-live="off"
               aria-label={`زمان باقی‌مانده ${mm} دقیقه و ${ss} ثانیه`}
               className={`inline-flex items-center gap-2 px-3.5 h-10 rounded-xl font-extrabold tabular-nums ltr-num ${
-                low ? "bg-[#FDECEF] text-[#C3364A]" : "bg-[#F0EDFF] text-[#6758E8]"
+                low ? "bg-[#FDECEF] text-[#C3364A]" : "bg-[#EAF2FF] text-[#1E6FF1]"
               }`}
             >
               <AlarmClock className="w-4 h-4" aria-hidden="true" />
@@ -453,7 +453,7 @@ export default function ExamsPage() {
             <li key={q.id} className="surface-card p-5 sm:p-6 space-y-4">
               <div className="flex items-start justify-between gap-3">
                 <p className="text-sm font-bold text-[#171A2B] leading-7">
-                  <span className="text-[#6758E8] ms-1">{formatNumber(idx + 1)}.</span> {q.prompt}
+                  <span className="text-[#1E6FF1] ms-1">{formatNumber(idx + 1)}.</span> {q.prompt}
                 </p>
                 <Badge variant="neutral" size="sm">
                   {formatNumber(q.points)} نمره
@@ -468,7 +468,7 @@ export default function ExamsPage() {
                       <label
                         key={opt}
                         className={`flex items-center gap-3 p-3.5 min-h-[48px] rounded-xl border cursor-pointer transition-colors ${
-                          checked ? "border-[#6758E8] bg-[#F0EDFF]" : "border-[#E8EAF2] bg-white hover:border-[#D6DAE6]"
+                          checked ? "border-[#1E6FF1] bg-[#EAF2FF]" : "border-[#E8EAF2] bg-white hover:border-[#D6DAE6]"
                         }`}
                       >
                         <input
@@ -477,7 +477,7 @@ export default function ExamsPage() {
                           value={opt}
                           checked={checked}
                           onChange={() => setAnswer(q.id, opt)}
-                          className="w-4 h-4 accent-[#6758E8]"
+                          className="w-4 h-4 accent-[#1E6FF1]"
                         />
                         <span className="text-sm text-[#333A4F]">{opt}</span>
                       </label>
@@ -491,7 +491,7 @@ export default function ExamsPage() {
                   value={answers[q.id] ?? ""}
                   onChange={(e) => setAnswer(q.id, e.target.value.slice(0, 2000))}
                   placeholder="پاسخ خود را با جزئیات بنویسید..."
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8EAF2] bg-white text-sm leading-7 focus:outline-none focus:border-[#6758E8]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8EAF2] bg-white text-sm leading-7 focus:outline-none focus:border-[#1E6FF1]"
                 />
               ) : (
                 <Input

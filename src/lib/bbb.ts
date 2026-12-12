@@ -15,7 +15,7 @@ import crypto from "crypto";
 
 type Algo = "sha1" | "sha256" | "sha512";
 export type BbbMode = "external_bbb" | "paramis_smart_room";
-type ApiCall = "create" | "join" | "end" | "getMeetingInfo" | "isMeetingRunning" | "getRecordings";
+type ApiCall = "create" | "join" | "end" | "getMeetingInfo" | "isMeetingRunning" | "getRecordings" | "getMeetings";
 
 function getBbbSecret(): string {
   return process.env.BBB_SHARED_SECRET || "paramis-bbb-internal-signing-key-server-only";
@@ -122,7 +122,7 @@ export async function createBbbMeeting(params: {
     guestPolicy: params.guestPolicy ?? "ALWAYS_ACCEPT",
     welcome: `به کلاس «${params.name}» در پارامیس خوش آمدید 👋`,
     bannerText: "Paramis LMS — کلاس آنلاین",
-    bannerColor: "#6758e8",
+    bannerColor: "#1E6FF1",
     logo: base ? `${base}/icons/icon-192.png` : undefined,
     logoutURL: base ? `${base}/app/sessions${params.sessionId ? `?ended=${params.sessionId}` : ""}` : undefined,
     muteOnStart: true,
@@ -177,9 +177,9 @@ function paramisClientSettings(role: "moderator" | "attendee"): Record<string, s
     "userdata-bbb_preferred_camera_profile": "low",
     "userdata-bbb_mirror_own_webcam": "true",
     "userdata-bbb_custom_style": [
-      ":root{--color-primary:#6758e8;--color-brand:#6758e8}",
+      ":root{--color-primary:#1E6FF1;--color-brand:#1E6FF1}",
       "body{font-family:Vazirmatn,Tahoma,sans-serif}",
-      "button[class*='primary']{background:#6758e8!important;border-color:#6758e8!important}",
+      "button[class*='primary']{background:#1E6FF1!important;border-color:#1E6FF1!important}",
     ].join(""),
   };
 }
@@ -211,4 +211,34 @@ export function buildBbbJoinSignature(params: {
     checksum: signed.checksum,
     mode: signed.mode,
   };
+}
+
+/** Live health check: server reachable, version, secret valid, rooms & users right now. */
+export async function checkBbbHealth(): Promise<{
+  mode: BbbMode; reachable: boolean; secretValid: boolean; version?: string;
+  activeMeetings: number; participants: number; latencyMs?: number; error?: string;
+}> {
+  if (!isExternalBbbConfigured()) {
+    return { mode: "paramis_smart_room", reachable: false, secretValid: false, activeMeetings: 0, participants: 0 };
+  }
+  const started = Date.now();
+  try {
+    const root = await fetch(getBbbApiBase(), { signal: AbortSignal.timeout(8000), cache: "no-store" });
+    const rootXml = await root.text();
+    const latencyMs = Date.now() - started;
+    const reachable = root.ok && readXmlTag(rootXml, "returncode") === "SUCCESS";
+    const meetings = await callBbb("getMeetings", {});
+    const counts = [...meetings.xml.matchAll(/<participantCount>(\d+)<\/participantCount>/g)].map((m) => Number(m[1]));
+    return {
+      mode: "external_bbb",
+      reachable,
+      secretValid: meetings.ok || readXmlTag(meetings.xml, "messageKey") === "noMeetings",
+      version: readXmlTag(rootXml, "version"),
+      activeMeetings: counts.length,
+      participants: counts.reduce((a, b) => a + b, 0),
+      latencyMs,
+    };
+  } catch (err) {
+    return { mode: "external_bbb", reachable: false, secretValid: false, activeMeetings: 0, participants: 0, error: err instanceof Error ? err.message : "unreachable" };
+  }
 }

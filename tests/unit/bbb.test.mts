@@ -28,3 +28,39 @@ test("join links carry the Paramis client customisation and the right role", () 
 test("reads BBB XML tags", () => {
   assert.equal(bbb.readXmlTag("<response><returncode>SUCCESS</returncode></response>", "returncode"), "SUCCESS");
 });
+
+test("parses recordings from the BBB response", async () => {
+  const orig = globalThis.fetch;
+  globalThis.fetch = (async () => new Response(
+    "<response><returncode>SUCCESS</returncode><recordings><recording><recordID>r1</recordID><startTime>1000</startTime><endTime>601000</endTime><playback><format><url>https://bbb.example.com/playback/r1</url></format></playback></recording></recordings></response>"
+  )) as typeof fetch;
+  try {
+    const recs = await bbb.getBbbRecordings("m1");
+    assert.equal(recs.length, 1);
+    assert.equal(recs[0].recordID, "r1");
+    assert.equal(recs[0].url, "https://bbb.example.com/playback/r1");
+  } finally { globalThis.fetch = orig; }
+});
+
+test("health check reports a bad secret", async () => {
+  const orig = globalThis.fetch;
+  globalThis.fetch = (async (u: string) => new Response(
+    String(u).includes("getMeetings")
+      ? "<response><returncode>FAILED</returncode><messageKey>checksumError</messageKey></response>"
+      : "<response><returncode>SUCCESS</returncode><version>2.0</version></response>"
+  )) as typeof fetch;
+  try {
+    const h = await bbb.checkBbbHealth();
+    assert.equal(h.reachable, true);
+    assert.equal(h.secretValid, false);
+  } finally { globalThis.fetch = orig; }
+});
+
+test("server failures are reported, never thrown", async () => {
+  const orig = globalThis.fetch;
+  globalThis.fetch = (async () => { throw new Error("down"); }) as typeof fetch;
+  try {
+    const r = await bbb.createBbbMeeting({ meetingID: "m", name: "n", moderatorPW: "a", attendeePW: "b", maxParticipants: 5, record: false, durationMinutes: 10, tenantId: "t" });
+    assert.equal(r.ok, false);
+  } finally { globalThis.fetch = orig; }
+});

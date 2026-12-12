@@ -324,7 +324,7 @@ export default function AttendancePage() {
               value={reason}
               onChange={(e) => setReason(e.target.value)}
               placeholder="مثال: گواهی پزشکی ارائه شده یا قطعی اینترنت تأییدشده..."
-              className="w-full px-3.5 py-2.5 rounded-xl border border-line bg-white text-sm leading-7 resize-y focus:outline-none focus:border-primary focus:shadow-[0_0_0_3px_rgba(103,88,232,0.16)]"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-line bg-white text-sm leading-7 resize-y focus:outline-none focus:border-primary focus:shadow-[0_0_0_3px_rgba(30, 111, 241,0.16)]"
             />
           </Field>
           <div className="flex justify-end gap-2.5 pt-2">

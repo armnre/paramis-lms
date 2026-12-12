@@ -447,7 +447,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const role = me.activeMembership?.role ?? "student";
   const customPerms = me.activeMembership?.customPermissions ?? [];
   const kind = getWorkspaceKind(role);
-  const accent = tenant?.brandColor || "#6758E8";
+  const accent = tenant?.brandColor || "#1E6FF1";
 
   const navGroups = buildNavGroups(me, kind, role, customPerms);
   const activeItem = navGroups
@@ -676,7 +676,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 )}
                 title="پنل مدیر کل پلتفرم"
               >
-                <ShieldCheck className="w-4 h-4 text-[#A5B4FC]" aria-hidden="true" />
+                <ShieldCheck className="w-4 h-4 text-[#9CC3FF]" aria-hidden="true" />
                 {!collapsed && <span>پنل مدیر کل پلتفرم</span>}
               </Link>
             )}

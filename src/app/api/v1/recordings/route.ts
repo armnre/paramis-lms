@@ -49,6 +49,7 @@ export async function GET() {
       retryCount: recordings.retryCount,
       published: recordings.published,
       summaryText: recordings.summaryText,
+      playbackUrl: recordings.playbackUrl,
       createdAt: recordings.createdAt,
       updatedAt: recordings.updatedAt,
     })

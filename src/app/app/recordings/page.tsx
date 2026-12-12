@@ -19,6 +19,7 @@ interface RecordingItem {
   playbackFormat: string;
   retryCount: number;
   summaryText: string;
+  playbackUrl?: string | null;
   createdAt: string;
 }
 
@@ -120,7 +121,7 @@ export default function RecordingsPage() {
                       <button
                         disabled={syncingId === r.id}
                         onClick={() => handleSync(r.id)}
-                        className="px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                        className="px-3 py-1.5 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
                       >
                         <RefreshCw className={`w-3.5 h-3.5 ${syncingId === r.id ? "animate-spin" : ""}`} />
                         <span>همگام‌سازی و انتشار</span>
@@ -156,7 +157,18 @@ export default function RecordingsPage() {
       >
         {playing && (
           <div className="space-y-4">
-            <div className="rounded-2xl bg-slate-900 text-white p-8 flex flex-col justify-between min-h-[260px] relative overflow-hidden">
+            {playing.playbackUrl && (
+              <div className="rounded-2xl overflow-hidden bg-black aspect-video">
+                <iframe
+                  src={playing.playbackUrl}
+                  title={playing.title}
+                  allow="autoplay; fullscreen"
+                  allowFullScreen
+                  className="w-full h-full border-0"
+                />
+              </div>
+            )}
+            <div className={`${playing.playbackUrl ? "hidden" : ""} rounded-2xl bg-slate-900 text-white p-8 flex flex-col justify-between min-h-[260px] relative overflow-hidden`}>
               <div className="flex items-center justify-between text-xs text-slate-300">
                 <span className="px-2.5 py-1 rounded-full bg-white/10">بازپخش تعاملی BBB Presentation</span>
                 <span>{playing.courseTitle}</span>
@@ -172,7 +184,7 @@ export default function RecordingsPage() {
                   max={100}
                   value={playProgress}
                   onChange={(e) => setPlayProgress(Number(e.target.value))}
-                  className="w-full accent-indigo-500 cursor-pointer"
+                  className="w-full accent-blue-500 cursor-pointer"
                 />
                 <div className="flex items-center justify-between text-[11px] text-slate-400">
                   <span>

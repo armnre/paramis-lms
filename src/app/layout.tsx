@@ -42,13 +42,13 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#111B35",
+  themeColor: "#1E6FF1",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="fa" dir="rtl" className={`${vazirmatn.variable} ${jetbrainsMono.variable}`}>
-      <body className="font-sans bg-bg text-[#172033] antialiased selection:bg-indigo-100 selection:text-indigo-900">
+      <body className="font-sans bg-bg text-[#172033] antialiased ">
         {children}
         <PwaRegister />
       </body>

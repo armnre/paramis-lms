@@ -129,7 +129,7 @@ export default function ProfilePage() {
                 rows={3}
                 value={bio}
                 onChange={(e) => setBio(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8EAF2] bg-white text-sm leading-7 focus:outline-none focus:border-[#6758E8]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8EAF2] bg-white text-sm leading-7 focus:outline-none focus:border-[#1E6FF1]"
               />
             </Field>
             <div className="flex justify-end">

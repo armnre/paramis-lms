@@ -78,7 +78,7 @@ export function PwaRegister() {
       )}
 
       {updateAvailable && (
-        <div className="fixed bottom-4 inset-x-4 sm:inset-x-auto sm:start-4 z-50 flex items-center gap-3 px-4 py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-bold shadow-xl">
+        <div className="fixed bottom-4 inset-x-4 sm:inset-x-auto sm:start-4 z-50 flex items-center gap-3 px-4 py-2.5 rounded-xl bg-blue-600 text-white text-xs font-bold shadow-xl">
           <RefreshCw className="w-4 h-4" />
           <span>نسخه جدید پارامیس آماده است.</span>
           <button onClick={handleUpdate} className="px-2.5 py-1 rounded-lg bg-white/20 hover:bg-white/30 cursor-pointer">
@@ -89,7 +89,7 @@ export function PwaRegister() {
 
       {deferredPrompt && !dismissed && (
         <div className="fixed bottom-4 inset-x-4 sm:inset-x-auto sm:end-4 z-50 flex items-center gap-3 px-4 py-3 rounded-xl bg-white border border-slate-200 shadow-2xl text-xs">
-          <div className="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0">
+          <div className="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center shrink-0">
             <Download className="w-4 h-4" />
           </div>
           <div className="flex-1">
@@ -98,7 +98,7 @@ export function PwaRegister() {
           </div>
           <button
             onClick={handleInstall}
-            className="px-3 py-1.5 rounded-lg bg-indigo-600 text-white font-bold cursor-pointer"
+            className="px-3 py-1.5 rounded-lg bg-blue-600 text-white font-bold cursor-pointer"
           >
             نصب
           </button>

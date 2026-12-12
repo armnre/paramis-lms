@@ -169,7 +169,7 @@ export default function BillingPage() {
               <div
                 key={p.id}
                 className={`surface-card p-5 flex flex-col justify-between gap-4 ${
-                  isCurrent ? "tenant-border ring-1 ring-indigo-100" : ""
+                  isCurrent ? "tenant-border ring-1 ring-blue-100" : ""
                 }`}
               >
                 <div>

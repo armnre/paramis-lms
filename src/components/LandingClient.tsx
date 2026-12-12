@@ -150,19 +150,19 @@ export function LandingClient() {
           </Link>
 
           <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
-            <a href="#features" className="hover:text-indigo-600 transition whitespace-nowrap">
+            <a href="#features" className="hover:text-blue-600 transition whitespace-nowrap">
               امکانات
             </a>
-            <a href="#classroom" className="hover:text-indigo-600 transition whitespace-nowrap">
+            <a href="#classroom" className="hover:text-blue-600 transition whitespace-nowrap">
               کلاس آنلاین BBB
             </a>
-            <a href="#tenants" className="hover:text-indigo-600 transition whitespace-nowrap">
+            <a href="#tenants" className="hover:text-blue-600 transition whitespace-nowrap">
               معماری چندسازمانی
             </a>
-            <a href="#pricing" className="hover:text-indigo-600 transition whitespace-nowrap">
+            <a href="#pricing" className="hover:text-blue-600 transition whitespace-nowrap">
               پلن‌های اشتراک
             </a>
-            <Link href="/status" className="hover:text-indigo-600 transition whitespace-nowrap">
+            <Link href="/status" className="hover:text-blue-600 transition whitespace-nowrap">
               وضعیت سرویس
             </Link>
           </nav>
@@ -176,7 +176,7 @@ export function LandingClient() {
             </Link>
             <Link
               href="/register"
-              className="px-4 py-2 rounded-xl text-sm font-bold bg-indigo-600 text-white hover:bg-indigo-700 shadow-sm transition whitespace-nowrap"
+              className="px-4 py-2 rounded-xl text-sm font-bold bg-blue-600 text-white hover:bg-blue-700 shadow-sm transition whitespace-nowrap"
             >
               ثبت‌نام سازمان
             </Link>
@@ -189,13 +189,13 @@ export function LandingClient() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-700 text-xs font-bold">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-100 text-blue-700 text-xs font-bold">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                 <span>Multi-Tenant SaaS · BigBlueButton · AI Ready</span>
               </div>
 
               <h1 className="text-3xl sm:text-4xl lg:text-[44px] font-extrabold text-slate-900 leading-[1.28] tracking-tight">
-                زیرساخت ابری <span className="text-indigo-600">چندسازمانی</span> برای نسل جدید
+                زیرساخت ابری <span className="text-blue-600">چندسازمانی</span> برای نسل جدید
                 مدیریت آموزش آنلاین
               </h1>
 
@@ -208,7 +208,7 @@ export function LandingClient() {
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <Link
                   href="/register"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-indigo-600 text-white font-bold text-sm hover:bg-indigo-700 shadow-md shadow-indigo-600/20 transition"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-blue-600 text-white font-bold text-sm hover:bg-blue-700 shadow-md shadow-blue-600/20 transition"
                 >
                   <span>راه‌اندازی فضای کاری سازمان</span>
                   <ArrowLeft className="w-4 h-4" />
@@ -238,7 +238,7 @@ export function LandingClient() {
                   <p className="text-xs text-slate-500 mt-0.5">ظرفیت هدف هر اتاق زنده</p>
                 </div>
                 <div>
-                  <p className="text-2xl font-extrabold text-indigo-600">
+                  <p className="text-2xl font-extrabold text-blue-600">
                     {formatNumber(stats?.totalTheoreticalCapacity ?? 150)} نفر
                   </p>
                   <p className="text-xs text-slate-500 mt-0.5">ظرفیت نظری هم‌زمان · ۹۹.۵٪ SLA</p>
@@ -280,7 +280,7 @@ export function LandingClient() {
       {/* Live BBB & Features Section */}
       <section id="classroom" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
         <div className="text-center max-w-2xl mx-auto mb-12">
-          <span className="text-xs font-bold text-indigo-600 uppercase tracking-wider">
+          <span className="text-xs font-bold text-blue-600 uppercase tracking-wider">
             قلب تجربه محصول
           </span>
           <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">
@@ -298,9 +298,9 @@ export function LandingClient() {
             return (
               <div
                 key={item.title}
-                className="surface-card p-6 hover:border-indigo-200 transition-colors"
+                className="surface-card p-6 hover:border-blue-200 transition-colors"
               >
-                <div className="w-11 h-11 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-4">
+                <div className="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mb-4">
                   <Icon className="w-5 h-5" />
                 </div>
                 <h3 className="text-base font-bold text-slate-900">{item.title}</h3>
@@ -316,7 +316,7 @@ export function LandingClient() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <div>
-              <span className="text-xs font-bold text-indigo-600">سیستم RBAC چندلایه</span>
+              <span className="text-xs font-bold text-blue-600">سیستم RBAC چندلایه</span>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1.5">
                 چهار فضای کاربری مستقل و هدفمند
               </h2>
@@ -328,7 +328,7 @@ export function LandingClient() {
                   onClick={() => setActiveTab(tab.id)}
                   className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer ${
                     activeTab === tab.id
-                      ? "bg-white text-indigo-700 shadow-sm"
+                      ? "bg-white text-blue-700 shadow-sm"
                       : "text-slate-600 hover:text-slate-900"
                   }`}
                 >
@@ -340,7 +340,7 @@ export function LandingClient() {
 
           <div className="surface-card p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-gradient-to-br from-white to-slate-50/70">
             <div className="lg:col-span-6 space-y-4">
-              <span className="inline-block px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold">
+              <span className="inline-block px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold">
                 {selectedWorkspace.badge}
               </span>
               <h3 className="text-2xl font-extrabold text-slate-900">
@@ -352,7 +352,7 @@ export function LandingClient() {
               <div className="pt-2">
                 <Link
                   href="/login"
-                  className="inline-flex items-center gap-2 text-sm font-bold text-indigo-600 hover:text-indigo-800"
+                  className="inline-flex items-center gap-2 text-sm font-bold text-blue-600 hover:text-blue-800"
                 >
                   <span>مشاهده و تست زنده این پنل</span>
                   <ArrowLeft className="w-4 h-4" />
@@ -379,7 +379,7 @@ export function LandingClient() {
       <section id="tenants" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-5 space-y-4">
-            <span className="text-xs font-bold text-indigo-600">Multi-Tenancy & Isolation</span>
+            <span className="text-xs font-bold text-blue-600">Multi-Tenancy & Isolation</span>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
               جداسازی کامل داده‌ها و زیردامنه اختصاصی برای هر سازمان
             </h2>
@@ -390,15 +390,15 @@ export function LandingClient() {
             </p>
             <div className="space-y-2.5 pt-2 text-sm text-slate-700">
               <div className="flex items-center gap-2.5">
-                <Database className="w-4 h-4 text-indigo-600" />
+                <Database className="w-4 h-4 text-blue-600" />
                 <span>جداسازی اجباری در لایه Backend، دیتابیس و فایل‌ها</span>
               </div>
               <div className="flex items-center gap-2.5">
-                <Globe className="w-4 h-4 text-indigo-600" />
+                <Globe className="w-4 h-4 text-blue-600" />
                 <span>پشتیبانی از زیردامنه اختصاصی و دامنه سفارشی مشتری</span>
               </div>
               <div className="flex items-center gap-2.5">
-                <Layers className="w-4 h-4 text-indigo-600" />
+                <Layers className="w-4 h-4 text-blue-600" />
                 <span>تفکیک دوره آموزشی از کلاس‌های اجرایی و گروه‌های دانشجویی</span>
               </div>
             </div>
@@ -444,7 +444,7 @@ export function LandingClient() {
       <section id="pricing" className="bg-white border-t border-slate-200/70 py-16 lg:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-10">
-            <span className="text-xs font-bold text-indigo-600">سیستم مرکزی Entitlements</span>
+            <span className="text-xs font-bold text-blue-600">سیستم مرکزی Entitlements</span>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1.5">
               پلن‌های اشتراک شفاف و قابل ارتقا
             </h2>
@@ -465,7 +465,7 @@ export function LandingClient() {
               <button
                 onClick={() => setCycle("yearly")}
                 className={`px-4 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
-                  cycle === "yearly" ? "bg-white text-indigo-700 shadow-sm" : "text-slate-600"
+                  cycle === "yearly" ? "bg-white text-blue-700 shadow-sm" : "text-slate-600"
                 }`}
               >
                 پرداخت سالانه (۲ ماه رایگان)
@@ -489,7 +489,7 @@ export function LandingClient() {
                     <div className="flex items-center justify-between gap-2">
                       <h3 className="text-lg font-extrabold">{plan.nameFa}</h3>
                       {plan.isPopular && (
-                        <span className="px-2.5 py-1 rounded-full bg-indigo-500 text-white text-[10px] font-bold">
+                        <span className="px-2.5 py-1 rounded-full bg-blue-500 text-white text-[10px] font-bold">
                           پیشنهادی
                         </span>
                       )}
@@ -518,7 +518,7 @@ export function LandingClient() {
                         <li key={feat} className="flex items-start gap-2.5">
                           <Check
                             className={`w-4 h-4 shrink-0 mt-0.5 ${
-                              plan.isPopular ? "text-emerald-400" : "text-indigo-600"
+                              plan.isPopular ? "text-emerald-400" : "text-blue-600"
                             }`}
                           />
                           <span className={plan.isPopular ? "text-slate-200" : "text-slate-700"}>
@@ -533,7 +533,7 @@ export function LandingClient() {
                     href={`/register?plan=${plan.code}`}
                     className={`mt-8 w-full py-3 rounded-xl text-center text-sm font-bold transition block ${
                       plan.isPopular
-                        ? "bg-indigo-500 hover:bg-indigo-400 text-white"
+                        ? "bg-blue-500 hover:bg-blue-400 text-white"
                         : "bg-slate-900 hover:bg-slate-800 text-white"
                     }`}
                   >
@@ -558,7 +558,7 @@ export function LandingClient() {
           </div>
           <div className="flex flex-wrap items-center gap-6 text-xs text-slate-400">
             <div className="flex items-center gap-2">
-              <Users className="w-4 h-4 text-indigo-400" />
+              <Users className="w-4 h-4 text-blue-400" />
               <span>{formatNumber(stats?.tenantsCount ?? 3)} سازمان فعال</span>
             </div>
             <div className="flex items-center gap-2">
@@ -569,7 +569,7 @@ export function LandingClient() {
               <GraduationCap className="w-4 h-4 text-amber-400" />
               <span>{formatNumber(stats?.usersCount ?? 12)} کاربر ثبت‌شده</span>
             </div>
-            <Link href="/status" className="text-white hover:text-indigo-300 font-semibold">
+            <Link href="/status" className="text-white hover:text-blue-300 font-semibold">
               وضعیت سرویس و نقشه راه
             </Link>
           </div>

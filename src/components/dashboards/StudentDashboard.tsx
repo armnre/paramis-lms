@@ -94,15 +94,15 @@ export function StudentDashboard() {
           style={{
             background: isLive
               ? "linear-gradient(120deg, #E6F6F0 0%, #FFFFFF 62%)"
-              : "linear-gradient(120deg, #F0EDFF 0%, #FFFFFF 62%)",
-            borderColor: isLive ? "rgba(25,168,120,0.24)" : "rgba(103,88,232,0.18)",
+              : "linear-gradient(120deg, #EAF2FF 0%, #FFFFFF 62%)",
+            borderColor: isLive ? "rgba(25,168,120,0.24)" : "rgba(30, 111, 241,0.18)",
           }}
         >
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
             <div className="flex items-start gap-4 min-w-0">
               <div
                 className="w-12 h-12 rounded-2xl text-white flex items-center justify-center shrink-0 shadow-[var(--shadow-sm)]"
-                style={{ backgroundColor: isLive ? "#19A878" : "#6758E8" }}
+                style={{ backgroundColor: isLive ? "#19A878" : "#1E6FF1" }}
               >
                 {isLive ? (
                   <Radio className="w-6 h-6 animate-pulse" aria-hidden="true" />
@@ -210,8 +210,8 @@ export function StudentDashboard() {
             value: data.kpis.avgScore !== null ? `${toFaDigits(data.kpis.avgScore)} از ۲۰` : "—",
             hint: "بر اساس تکالیف و آزمون‌ها",
             icon: Award,
-            tone: "#6758E8",
-            bg: "#F0EDFF",
+            tone: "#1E6FF1",
+            bg: "#EAF2FF",
             href: "/app/grades",
           },
           {
@@ -219,8 +219,8 @@ export function StudentDashboard() {
             value: `${formatNumber(data.kpis.avgAttendance)}٪`,
             hint: `${formatNumber(data.kpis.enrolledClassesCount)} کلاس فعال`,
             icon: CheckCircle2,
-            tone: "#4799F5",
-            bg: "#EAF3FE",
+            tone: "#0EA5E9",
+            bg: "#E6F7FD",
             href: "/app/attendance",
           },
         ].map((stat) => (
@@ -269,7 +269,7 @@ export function StudentDashboard() {
                   <li key={task.id}>
                     <Link
                       href="/app/assignments"
-                      className="flex items-center justify-between gap-3 p-3.5 rounded-xl border border-line hover:border-[rgba(103,88,232,0.35)] hover:bg-surface-2 transition-colors"
+                      className="flex items-center justify-between gap-3 p-3.5 rounded-xl border border-line hover:border-[rgba(30, 111, 241,0.35)] hover:bg-surface-2 transition-colors"
                     >
                       <div className="min-w-0">
                         <p className="text-sm font-bold text-ink truncate">{task.title}</p>
@@ -317,7 +317,7 @@ export function StudentDashboard() {
                     <Link
                       key={course.id}
                       href="/app/courses"
-                      className="rounded-xl border border-line overflow-hidden bg-white hover:border-[rgba(103,88,232,0.3)] hover:shadow-[var(--shadow-sm)] transition-all group"
+                      className="rounded-xl border border-line overflow-hidden bg-white hover:border-[rgba(30, 111, 241,0.3)] hover:shadow-[var(--shadow-sm)] transition-all group"
                     >
                       <div className="relative h-28 overflow-hidden">
                         <img
@@ -445,7 +445,7 @@ export function StudentDashboard() {
           {/* AI quick entry */}
           <section
             className="rounded-2xl border p-5"
-            style={{ background: "linear-gradient(135deg,#F0EDFF 0%,#FFFFFF 70%)", borderColor: "rgba(103,88,232,0.18)" }}
+            style={{ background: "linear-gradient(135deg,#EAF2FF 0%,#FFFFFF 70%)", borderColor: "rgba(30, 111, 241,0.18)" }}
           >
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl bg-primary text-white flex items-center justify-center shrink-0">

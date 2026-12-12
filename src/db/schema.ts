@@ -374,6 +374,7 @@ export const recordings = pgTable(
     retryCount: integer("retry_count").notNull().default(0),
     published: boolean("published").notNull().default(true),
     summaryText: text("summary_text").notNull().default(""),
+    playbackUrl: text("playback_url"),
     createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
     updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
   },

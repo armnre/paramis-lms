@@ -13,16 +13,16 @@ export const palette = {
   background: "#F7F8FC",
   surface: "#FFFFFF",
   surfaceMuted: "#FBFBFE",
-  darkBackground: "#101426",
-  darkSurface: "#171C31",
+  darkBackground: "#0A1A30",
+  darkSurface: "#0F2442",
 
   // Brand
-  primary: "#6758E8",
-  primaryHover: "#5747D6",
-  primarySoft: "#F0EDFF",
-  secondary: "#8B7CF6",
-  accentBlue: "#4799F5",
-  accentBlueSoft: "#EAF3FE",
+  primary: "#1E6FF1",
+  primaryHover: "#1558C7",
+  primarySoft: "#EAF2FF",
+  secondary: "#12B3A8",
+  accentBlue: "#0EA5E9",
+  accentBlueSoft: "#E6F7FD",
 
   // Semantic
   success: "#19A878",
@@ -31,8 +31,8 @@ export const palette = {
   warningSoft: "#FEF4E7",
   danger: "#E45565",
   dangerSoft: "#FDECEF",
-  info: "#4799F5",
-  infoSoft: "#EAF3FE",
+  info: "#0EA5E9",
+  infoSoft: "#E6F7FD",
 
   // Text
   text: "#171A2B",
@@ -103,7 +103,7 @@ export const shadows = {
   md: "0 2px 6px rgba(23, 26, 43, 0.06), 0 12px 28px -12px rgba(23, 26, 43, 0.12)",
   lg: "0 8px 32px -8px rgba(23, 26, 43, 0.16)",
   xl: "0 20px 48px -16px rgba(23, 26, 43, 0.22)",
-  focus: "0 0 0 3px rgba(103, 88, 232, 0.32)",
+  focus: "0 0 0 3px rgba(30, 111, 241, 0.32)",
 } as const;
 
 export const motion = {
@@ -168,7 +168,7 @@ export const statusTokens = {
   brand: {
     text: palette.primary,
     bg: palette.primarySoft,
-    border: "rgba(103, 88, 232, 0.22)",
+    border: "rgba(30, 111, 241, 0.22)",
   },
 } as const;
 

@@ -120,7 +120,7 @@ export default function NotificationsPage() {
               <div
                 key={n.id}
                 className={`surface-card p-4 flex items-start justify-between gap-3 ${
-                  !n.isRead ? "border-indigo-200 bg-indigo-50/30" : ""
+                  !n.isRead ? "border-blue-200 bg-blue-50/30" : ""
                 }`}
               >
                 <div className="space-y-1">

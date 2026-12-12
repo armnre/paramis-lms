@@ -18,6 +18,7 @@ import {
   Users,
 } from "lucide-react";
 import { ParamisLogo } from "@/components/ParamisLogo";
+import { BbbHealthCard } from "@/components/BbbHealthCard";
 import { KpiCard, LoadingGrid, Modal, ToastBanner } from "@/components/ui";
 import { formatJalaliDate, formatNumber, formatStorage, formatToman } from "@/lib/format";
 
@@ -268,7 +269,7 @@ export default function PlatformAdminPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <ParamisLogo dark subtitle="پنل مستقل مدیر کل پلتفرم (Super Admin)" />
-            <span className="hidden md:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-300 text-[10px] font-bold">
+            <span className="hidden md:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-300 text-[10px] font-bold">
               <ShieldCheck className="w-3 h-3" />
               Global SaaS Infrastructure
             </span>
@@ -301,7 +302,7 @@ export default function PlatformAdminPage() {
               onClick={() => setTab(t.id as typeof tab)}
               className={`px-4 py-2.5 text-xs font-bold border-b-2 transition whitespace-nowrap cursor-pointer ${
                 tab === t.id
-                  ? "border-indigo-400 text-white"
+                  ? "border-blue-400 text-white"
                   : "border-transparent text-slate-400 hover:text-slate-200"
               }`}
             >
@@ -312,6 +313,7 @@ export default function PlatformAdminPage() {
       </header>
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+        <BbbHealthCard />
         <ToastBanner message={toast?.msg ?? null} type={toast?.type} onClose={() => setToast(null)} />
 
         {loading || !data ? (
@@ -326,7 +328,7 @@ export default function PlatformAdminPage() {
                     value={`${formatNumber(data.kpis.activeTenants)} از ${formatNumber(data.kpis.totalTenants)}`}
                     hint={`${formatNumber(data.kpis.suspendedTenants)} معلق · جداسازی کامل داده`}
                     icon={Building2}
-                    accentClass="bg-indigo-50 text-indigo-600"
+                    accentClass="bg-blue-50 text-blue-600"
                   />
                   <KpiCard
                     label="جلسات زنده هم‌زمان (BBB)"
@@ -496,7 +498,7 @@ export default function PlatformAdminPage() {
                   </h2>
                   <button
                     onClick={() => setOpenCreateTenant(true)}
-                    className="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                    className="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 cursor-pointer"
                   >
                     <Plus className="w-4 h-4" />
                     <span>ثبت و راه‌اندازی سازمان جدید</span>
@@ -584,7 +586,7 @@ export default function PlatformAdminPage() {
                 {data.plans.map((p) => (
                   <div key={p.id} className="surface-card p-6 space-y-4">
                     <div>
-                      <span className="text-[11px] font-mono font-bold text-indigo-600 uppercase">{p.code}</span>
+                      <span className="text-[11px] font-mono font-bold text-blue-600 uppercase">{p.code}</span>
                       <h3 className="text-base font-extrabold text-slate-900 mt-0.5">{p.nameFa}</h3>
                       <p className="text-sm font-bold text-slate-600 mt-1">
                         {formatToman(p.priceMonthlyToman)} / ماه
@@ -678,7 +680,7 @@ export default function PlatformAdminPage() {
                             className={`px-2 py-0.5 rounded text-[10px] font-bold ${
                               l.scope === "platform"
                                 ? "bg-slate-900 text-white"
-                                : "bg-indigo-50 text-indigo-700"
+                                : "bg-blue-50 text-blue-700"
                             }`}
                           >
                             {l.scope === "platform" ? "پلتفرم" : "سازمان"}
@@ -703,7 +705,7 @@ export default function PlatformAdminPage() {
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
                   <div>
                     <h2 className="text-base font-extrabold text-slate-900 flex items-center gap-2">
-                      <ClipboardCheck className="w-5 h-5 text-indigo-600" />
+                      <ClipboardCheck className="w-5 h-5 text-blue-600" />
                       <span>چک‌لیست معیارهای پذیرش MVP (Definition of Done)</span>
                     </h2>
                     <p className="text-xs text-slate-500 mt-1">
@@ -721,7 +723,7 @@ export default function PlatformAdminPage() {
                 </div>
 
                 <div className="h-2.5 rounded-full bg-slate-100 overflow-hidden">
-                  <div className="h-full bg-indigo-600 transition-all" style={{ width: `${checkPct}%` }} />
+                  <div className="h-full bg-blue-600 transition-all" style={{ width: `${checkPct}%` }} />
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -817,7 +819,7 @@ export default function PlatformAdminPage() {
           </div>
           <div className="flex justify-end gap-2 pt-2">
             <button type="button" onClick={() => setOpenCreateTenant(false)} className="px-4 py-2 rounded-xl bg-slate-100 text-sm font-bold cursor-pointer">انصراف</button>
-            <button type="submit" className="bg-indigo-600 text-white px-5 py-2 rounded-xl text-sm font-bold cursor-pointer">ایجاد سازمان</button>
+            <button type="submit" className="bg-blue-600 text-white px-5 py-2 rounded-xl text-sm font-bold cursor-pointer">ایجاد سازمان</button>
           </div>
         </form>
       </Modal>

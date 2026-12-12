@@ -84,7 +84,7 @@ export default function RegisterTenantPage() {
           <Link href="/">
             <ParamisLogo accent={brandColor} subtitle="راه‌اندازی فضای کاری SaaS" />
           </Link>
-          <Link href="/login" className="text-xs font-bold text-slate-600 hover:text-indigo-600">
+          <Link href="/login" className="text-xs font-bold text-slate-600 hover:text-blue-600">
             قبلاً ثبت‌نام کرده‌اید؟ ورود
           </Link>
         </div>
@@ -116,7 +116,7 @@ export default function RegisterTenantPage() {
                   value={organizationName}
                   onChange={(e) => setOrganizationName(e.target.value)}
                   placeholder="مثلاً: آکادمی نوآوری سپهر"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:border-indigo-500 focus:outline-none"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:border-blue-500 focus:outline-none"
                 />
               </div>
               <div>
@@ -142,7 +142,7 @@ export default function RegisterTenantPage() {
                 <select
                   value={planCode}
                   onChange={(e) => setPlanCode(e.target.value as "starter" | "professional" | "enterprise")}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:border-indigo-500"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:border-blue-500"
                 >
                   <option value="starter">پلن شروع (Starter) — تا ۸۰ کاربر، ۱ اتاق</option>
                   <option value="professional">پلن حرفه‌ای (Professional) — تا ۳۵۰ کاربر، ۲ اتاق + AI</option>
@@ -154,7 +154,7 @@ export default function RegisterTenantPage() {
                 <select
                   value={billingCycle}
                   onChange={(e) => setBillingCycle(e.target.value as "monthly" | "yearly")}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:border-indigo-500"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:border-blue-500"
                 >
                   <option value="monthly">ماهانه (شامل دوره آزمایشی)</option>
                   <option value="yearly">سالانه (۲ ماه تخفیف ویژه)</option>
@@ -192,7 +192,7 @@ export default function RegisterTenantPage() {
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="زمینه فعالیت آموزشی سازمان شما..."
-                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-indigo-500"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-blue-500"
               />
             </div>
 
@@ -206,7 +206,7 @@ export default function RegisterTenantPage() {
                     value={ownerFullName}
                     onChange={(e) => setOwnerFullName(e.target.value)}
                     placeholder="مثلاً: دکتر رضا علوی"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-indigo-500"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-blue-500"
                   />
                 </div>
                 <div>
@@ -216,7 +216,7 @@ export default function RegisterTenantPage() {
                     value={ownerPhone}
                     onChange={(e) => setOwnerPhone(e.target.value)}
                     placeholder="09121234567"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-left focus:outline-none focus:border-indigo-500"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-left focus:outline-none focus:border-blue-500"
                   />
                 </div>
                 <div>
@@ -228,7 +228,7 @@ export default function RegisterTenantPage() {
                     value={ownerEmail}
                     onChange={(e) => setOwnerEmail(e.target.value)}
                     placeholder="admin@sepehr.ir"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-left focus:outline-none focus:border-indigo-500"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-left focus:outline-none focus:border-blue-500"
                   />
                 </div>
                 <div>
@@ -241,7 +241,7 @@ export default function RegisterTenantPage() {
                     value={ownerPassword}
                     onChange={(e) => setOwnerPassword(e.target.value)}
                     placeholder="••••••••"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-left focus:outline-none focus:border-indigo-500"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-left focus:outline-none focus:border-blue-500"
                   />
                 </div>
               </div>

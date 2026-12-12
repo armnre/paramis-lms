@@ -19,7 +19,7 @@ export default function OfflinePage() {
         </p>
         <Link
           href="/"
-          className="inline-block px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-bold"
+          className="inline-block px-5 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-bold"
         >
           بازگشت به صفحه اصلی
         </Link>

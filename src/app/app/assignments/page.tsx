@@ -360,7 +360,7 @@ export default function AssignmentsPage() {
               type="file"
               accept=".pdf,.pptx,.docx,.zip,.png,.jpg,.jpeg,.webp"
               onChange={(e) => setSubmitFile(e.target.files?.[0] ?? null)}
-              className="block w-full text-xs text-slate-600 file:me-3 file:px-3 file:h-9 file:rounded-lg file:border-0 file:bg-indigo-50 file:text-indigo-700 file:font-bold file:cursor-pointer"
+              className="block w-full text-xs text-slate-600 file:me-3 file:px-3 file:h-9 file:rounded-lg file:border-0 file:bg-blue-50 file:text-blue-700 file:font-bold file:cursor-pointer"
             />
             {submitFile && <p className="text-[11px] text-slate-500 mt-1.5">{submitFile.name}</p>}
           </div>

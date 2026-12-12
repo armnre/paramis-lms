@@ -60,14 +60,14 @@ export default function ForgotPasswordPage() {
                 value={identifier}
                 onChange={(e) => setIdentifier(e.target.value)}
                 placeholder="you@example.ir"
-                className="w-full ps-10 pe-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white focus:border-indigo-500 focus:outline-none text-sm text-left"
+                className="w-full ps-10 pe-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white focus:border-blue-500 focus:outline-none text-sm text-left"
               />
             </div>
           </div>
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-60 text-white font-bold text-sm transition flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white font-bold text-sm transition flex items-center justify-center gap-2 cursor-pointer"
           >
             <span>{loading ? "در حال ارسال..." : "ارسال لینک بازیابی"}</span>
             <ArrowLeft className="w-4 h-4" />
@@ -75,7 +75,7 @@ export default function ForgotPasswordPage() {
         </form>
 
         <div className="mt-6 pt-6 border-t border-slate-100 text-center text-xs text-slate-600">
-          <Link href="/login" className="text-indigo-600 font-bold hover:underline">
+          <Link href="/login" className="text-blue-600 font-bold hover:underline">
             بازگشت به صفحه ورود
           </Link>
         </div>

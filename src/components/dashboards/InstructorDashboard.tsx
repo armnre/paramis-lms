@@ -90,8 +90,8 @@ export function InstructorDashboard() {
             value: data.kpis.classesCount,
             hint: `در ${formatNumber(data.kpis.coursesCount)} دوره آموزشی`,
             icon: GraduationCap,
-            tone: "#6758E8",
-            bg: "#F0EDFF",
+            tone: "#1E6FF1",
+            bg: "#EAF2FF",
             href: "/app/classes",
           },
           {
@@ -117,8 +117,8 @@ export function InstructorDashboard() {
             value: `${formatNumber(data.kpis.avgAttendance)}٪`,
             hint: `${formatNumber(data.kpis.recordingsCount)} ضبط در آرشیو`,
             icon: UserCheck,
-            tone: "#4799F5",
-            bg: "#EAF3FE",
+            tone: "#0EA5E9",
+            bg: "#E6F7FD",
             href: "/app/attendance",
           },
         ].map((stat) => (
@@ -149,15 +149,15 @@ export function InstructorDashboard() {
         />
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
           {[
-            { label: "زمان‌بندی جلسه جدید", href: "/app/sessions", icon: Radio, tone: "#6758E8" },
+            { label: "زمان‌بندی جلسه جدید", href: "/app/sessions", icon: Radio, tone: "#1E6FF1" },
             { label: "تعریف تکلیف", href: "/app/assignments", icon: FileText, tone: "#F3A640" },
-            { label: "ساخت آزمون", href: "/app/exams", icon: CheckSquare, tone: "#4799F5" },
+            { label: "ساخت آزمون", href: "/app/exams", icon: CheckSquare, tone: "#0EA5E9" },
             { label: "ارسال اطلاعیه", href: "/app/notifications", icon: Megaphone, tone: "#19A878" },
           ].map((action) => (
             <Link
               key={action.label}
               href={action.href}
-              className="flex flex-col items-center gap-2.5 p-4 rounded-xl border border-line bg-white hover:border-[rgba(103,88,232,0.32)] hover:bg-surface-2 hover:-translate-y-0.5 transition-all cursor-pointer"
+              className="flex flex-col items-center gap-2.5 p-4 rounded-xl border border-line bg-white hover:border-[rgba(30, 111, 241,0.32)] hover:bg-surface-2 hover:-translate-y-0.5 transition-all cursor-pointer"
             >
               <div
                 className="w-11 h-11 rounded-2xl flex items-center justify-center"
@@ -370,7 +370,7 @@ export function InstructorDashboard() {
 
           <section
             className="rounded-2xl border p-5"
-            style={{ background: "linear-gradient(135deg,#EAF3FE 0%,#FFFFFF 70%)", borderColor: "rgba(71,153,245,0.2)" }}
+            style={{ background: "linear-gradient(135deg,#E6F7FD 0%,#FFFFFF 70%)", borderColor: "rgba(71,153,245,0.2)" }}
           >
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl bg-accent text-white flex items-center justify-center shrink-0">

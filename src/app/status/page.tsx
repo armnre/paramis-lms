@@ -66,7 +66,7 @@ export default function StatusPage() {
           </Link>
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-600 hover:text-indigo-600"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-600 hover:text-blue-600"
           >
             <ArrowRight className="w-4 h-4" />
             <span>بازگشت به صفحه اصلی</span>
@@ -103,7 +103,7 @@ export default function StatusPage() {
             return (
               <div key={s.name} className="surface-card p-5 flex items-center justify-between gap-4">
                 <div className="flex items-center gap-3.5">
-                  <div className="w-10 h-10 rounded-xl bg-slate-100 text-indigo-600 flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-xl bg-slate-100 text-blue-600 flex items-center justify-center shrink-0">
                     <Icon className="w-5 h-5" />
                   </div>
                   <div>
@@ -123,7 +123,7 @@ export default function StatusPage() {
         <div className="surface-card p-6 space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Activity className="w-5 h-5 text-indigo-600" />
+              <Activity className="w-5 h-5 text-blue-600" />
               <h2 className="text-base font-bold text-slate-900">ظرفیت لحظه‌ای کلاس‌های آنلاین هم‌زمان</h2>
             </div>
             <span className="text-sm font-bold text-slate-800">
@@ -133,7 +133,7 @@ export default function StatusPage() {
           </div>
           <div className="h-3 rounded-full bg-slate-100 overflow-hidden">
             <div
-              className="h-full bg-indigo-600 rounded-full transition-all"
+              className="h-full bg-blue-600 rounded-full transition-all"
               style={{
                 width: `${Math.min(
                   100,
@@ -158,8 +158,8 @@ export default function StatusPage() {
             {ROADMAP.map((r) => (
               <div key={r.phase} className="surface-card p-5 space-y-2.5">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-mono font-bold text-indigo-600 ltr-num">{r.phase}</span>
-                  <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700">
+                  <span className="text-xs font-mono font-bold text-blue-600 ltr-num">{r.phase}</span>
+                  <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700">
                     {r.status}
                   </span>
                 </div>
