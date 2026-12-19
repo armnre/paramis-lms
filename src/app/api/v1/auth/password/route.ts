@@ -1,3 +1,4 @@
+import { friendlyZodError } from "@/lib/validation";
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { and, eq, isNull, ne } from "drizzle-orm";
@@ -35,7 +36,7 @@ export async function POST(req: NextRequest) {
 
   const parsed = schema.safeParse(await req.json().catch(() => null));
   if (!parsed.success) {
-    return NextResponse.json({ error: parsed.error.issues[0]?.message ?? "اطلاعات نامعتبر است." }, { status: 400 });
+    return NextResponse.json({ error: friendlyZodError(parsed.error, "اطلاعات نامعتبر است.") }, { status: 400 });
   }
 
   const policyError = validatePasswordPolicy(parsed.data.newPassword);

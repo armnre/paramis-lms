@@ -1,3 +1,4 @@
+import { friendlyZodError } from "@/lib/validation";
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { and, eq } from "drizzle-orm";
@@ -35,7 +36,7 @@ export async function POST(req: NextRequest) {
   const body = await req.json().catch(() => null);
   const parsed = aiSchema.safeParse(body);
   if (!parsed.success) {
-    return NextResponse.json({ error: "درخواست هوش مصنوعی نامعتبر است." }, { status: 400 });
+    return NextResponse.json({ error: friendlyZodError(parsed.error, "درخواست هوش مصنوعی نامعتبر است.") }, { status: 400 });
   }
 
   const { mode, courseId, prompt } = parsed.data;

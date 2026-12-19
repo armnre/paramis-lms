@@ -82,11 +82,11 @@ export default function RegisterTenantPage() {
     <div className="min-h-dvh bg-bg py-8 sm:py-12 px-4 relative overflow-hidden">
       <div className="absolute inset-x-0 top-0 h-[340px] hero-mesh opacity-95 [mask-image:linear-gradient(to_bottom,black_40%,transparent)]" aria-hidden="true" />
       <div className="max-w-3xl mx-auto relative">
-        <div className="flex items-center justify-between mb-6">
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
           <Link href="/">
-            <ParamisLogo accent={brandColor} subtitle="راه‌اندازی فضای کاری SaaS" />
+            <ParamisLogo accent={brandColor} dark subtitle="راه‌اندازی فضای کاری آموزشی" />
           </Link>
-          <Link href="/login" className="text-xs font-bold text-white/90 hover:text-white bg-white/10 ring-1 ring-white/20 rounded-full px-3.5 py-2 backdrop-blur">
+          <Link href="/login" className="text-xs font-bold text-white/90 hover:text-white bg-white/10 ring-1 ring-white/20 rounded-full px-3.5 py-2 backdrop-blur whitespace-nowrap">
             قبلاً ثبت‌نام کرده‌اید؟ ورود
           </Link>
         </div>
@@ -249,7 +249,7 @@ export default function RegisterTenantPage() {
 
             <button
               type="submit"
-              disabled={loading}
+              disabled={loading} aria-busy={(loading) || undefined}
               style={{ backgroundColor: brandColor }}
               className="w-full py-3.5 rounded-xl text-white font-bold text-sm shadow-md hover:opacity-95 disabled:opacity-60 transition flex items-center justify-center gap-2 cursor-pointer"
             >

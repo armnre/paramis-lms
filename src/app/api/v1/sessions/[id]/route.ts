@@ -1,3 +1,4 @@
+import { friendlyZodError } from "@/lib/validation";
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { and, eq, inArray, ne } from "drizzle-orm";
@@ -137,7 +138,7 @@ export async function PATCH(req: NextRequest, context: { params: Promise<{ id: s
 
   const parsed = patchSchema.safeParse(await req.json().catch(() => ({})));
   if (!parsed.success) {
-    return NextResponse.json({ error: parsed.error.issues[0]?.message ?? "مقادیر نامعتبر است." }, { status: 400 });
+    return NextResponse.json({ error: friendlyZodError(parsed.error, "مقادیر نامعتبر است.") }, { status: 400 });
   }
   const body = parsed.data;
 

@@ -1,3 +1,4 @@
+import "@/lib/validation";
 import crypto from "crypto";
 import bcrypt from "bcryptjs";
 import { cookies } from "next/headers";

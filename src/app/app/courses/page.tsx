@@ -277,7 +277,7 @@ export default function CoursesPage() {
             </button>
             <button
               type="submit"
-              disabled={saving}
+              disabled={saving} aria-busy={(saving) || undefined}
               className="tenant-bg text-white px-5 py-2 rounded-xl text-sm font-bold disabled:opacity-60 cursor-pointer"
             >
               {saving ? "در حال ذخیره..." : "ثبت و انتشار دوره"}

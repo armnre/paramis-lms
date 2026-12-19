@@ -66,7 +66,7 @@ export default function ForgotPasswordPage() {
           </div>
           <button
             type="submit"
-            disabled={loading}
+            disabled={loading} aria-busy={(loading) || undefined}
             className="w-full py-3 rounded-xl bg-primary hover:bg-primary-hover disabled:opacity-60 text-white font-bold text-sm transition flex items-center justify-center gap-2 cursor-pointer"
           >
             <span>{loading ? "در حال ارسال..." : "ارسال لینک بازیابی"}</span>

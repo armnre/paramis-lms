@@ -1,3 +1,4 @@
+import { friendlyZodError } from "@/lib/validation";
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { and, eq } from "drizzle-orm";
@@ -26,7 +27,7 @@ export async function POST(
   const body = await req.json().catch(() => null);
   const parsed = enterSchema.safeParse(body);
   if (!parsed.success) {
-    return NextResponse.json({ error: "توکن ورود امنیتی الزامی است." }, { status: 400 });
+    return NextResponse.json({ error: friendlyZodError(parsed.error, "توکن ورود امنیتی الزامی است.") }, { status: 400 });
   }
 
   const tokenHash = hashToken(parsed.data.token);

@@ -1,3 +1,4 @@
+import { friendlyZodError } from "@/lib/validation";
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { eq } from "drizzle-orm";
@@ -19,7 +20,7 @@ export async function PATCH(req: NextRequest) {
   const body = await req.json().catch(() => null);
   const parsed = profileSchema.safeParse(body);
   if (!parsed.success) {
-    return NextResponse.json({ error: "اطلاعات پروفایل نامعتبر است." }, { status: 400 });
+    return NextResponse.json({ error: friendlyZodError(parsed.error, "اطلاعات پروفایل نامعتبر است.") }, { status: 400 });
   }
 
   const [updated] = await db

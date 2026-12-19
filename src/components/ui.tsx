@@ -88,12 +88,14 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         type={type}
         disabled={disabled || loading}
         aria-busy={loading || undefined}
+        data-ui-button=""
         className={cn(
           "inline-flex items-center justify-center font-bold whitespace-nowrap cursor-pointer select-none",
           "transition-[transform,box-shadow,background-color,border-color,color] duration-[180ms] ease-[cubic-bezier(0.4,0,0.2,1)]",
           "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)]",
           "disabled:opacity-50 disabled:pointer-events-none disabled:shadow-none disabled:translate-y-0",
           block && "w-full",
+          loading && "!opacity-85 cursor-progress",
           buttonVariants[variant],
           primaryColors,
           buttonSizes[size],
@@ -791,25 +793,36 @@ export function Modal({
   maxWidth?: string;
 }) {
   const panelRef = useRef<HTMLDivElement>(null);
+  // Keep the latest onClose in a ref so parents passing an inline arrow
+  // don't re-run this effect (and steal focus) on every keystroke.
+  const onCloseRef = useRef(onClose);
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  });
 
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") onCloseRef.current();
     };
     window.addEventListener("keydown", onKey);
-    const t = setTimeout(
-      () =>
-        panelRef.current
-          ?.querySelector<HTMLElement>("button, input, select, textarea, [tabindex]")
-          ?.focus(),
-      40
-    );
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    // Focus once on open: prefer the first form field, never the close button.
+    const t = setTimeout(() => {
+      const panel = panelRef.current;
+      if (!panel || panel.contains(document.activeElement)) return;
+      const field = panel.querySelector<HTMLElement>(
+        "[data-modal-body] input:not([type=hidden]):not([disabled]), [data-modal-body] textarea, [data-modal-body] select"
+      );
+      (field ?? panel).focus({ preventScroll: true });
+    }, 60);
     return () => {
       window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prevOverflow;
       clearTimeout(t);
     };
-  }, [open, onClose]);
+  }, [open]);
 
   if (!open) return null;
 
@@ -829,15 +842,16 @@ export function Modal({
         role="dialog"
         aria-modal="true"
         aria-label={title}
+        tabIndex={-1}
       >
-        <div className="flex items-start justify-between gap-3 px-6 py-5 border-b border-divider">
+        <div className="flex items-start justify-between gap-3 px-4 sm:px-6 py-4 sm:py-5 border-b border-divider shrink-0">
           <div className="min-w-0">
             <h2 className="text-base font-extrabold text-ink tracking-tight">{title}</h2>
             {subtitle && <p className="text-xs text-ink-2 mt-1 leading-6">{subtitle}</p>}
           </div>
           <IconButton icon={X} label="بستن" onClick={onClose} size="sm" />
         </div>
-        <div className="p-6 overflow-y-auto">{children}</div>
+        <div data-modal-body className="p-4 sm:p-6 overflow-y-auto overscroll-contain min-h-0 flex-1">{children}</div>
       </div>
     </div>
   );
@@ -854,14 +868,18 @@ export function Drawer({
   title: string;
   children: React.ReactNode;
 }) {
+  const onCloseRef = useRef(onClose);
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  });
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") onCloseRef.current();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [open, onClose]);
+  }, [open]);
 
   if (!open) return null;
 
@@ -933,11 +951,15 @@ export function ToastBanner({
   type?: "success" | "error" | "info" | "warning";
   onClose: () => void;
 }) {
+  const onCloseRef = useRef(onClose);
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  });
   useEffect(() => {
     if (!message) return;
-    const t = setTimeout(() => onClose(), 6500);
+    const t = setTimeout(() => onCloseRef.current(), 6500);
     return () => clearTimeout(t);
-  }, [message, onClose]);
+  }, [message]);
 
   if (!message) return null;
   const config = toastConfig[type];

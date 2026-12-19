@@ -21,6 +21,34 @@ export interface TenantPolicies {
   allowStudentDownload: boolean;
 }
 
+export interface TenantBranding {
+  tagline?: string;
+  welcomeMessage?: string;
+  website?: string;
+  supportEmail?: string;
+  supportPhone?: string;
+  secondaryColor?: string;
+  coverImageUrl?: string;
+  publicPortalEnabled?: boolean;
+  showUpcomingSessions?: boolean;
+  showPoweredBy?: boolean;
+  embedButtonText?: string;
+  embedButtonStyle?: "solid" | "outline" | "pill";
+  allowedEmbedOrigins?: string[];
+  instagram?: string;
+  telegram?: string;
+}
+
+export type SessionAccessMode = "enrolled" | "guest" | "both";
+
+export interface GuestField {
+  key: string;
+  label: string;
+  type: "text" | "phone" | "email" | "number" | "select";
+  required: boolean;
+  options?: string[];
+}
+
 export interface SyllabusModule {
   order: number;
   title: string;
@@ -100,6 +128,7 @@ export const tenants = pgTable(
         waitingRoomDefault: false,
         allowStudentDownload: true,
       }),
+    brandingJson: jsonb("branding_json").$type<TenantBranding>().notNull().default({}),
     createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
     updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
     deletedAt: timestamp("deleted_at", { withTimezone: true }),
@@ -319,6 +348,10 @@ export const classSessions = pgTable(
     bbbModeratorSecret: text("bbb_moderator_secret").notNull(),
     bbbAttendeeSecret: text("bbb_attendee_secret").notNull(),
     bbbNode: text("bbb_node").notNull().default("bbb-node-01.paramistech.ir"),
+    accessMode: text("access_mode").$type<SessionAccessMode>().notNull().default("enrolled"),
+    publicCode: text("public_code").unique(),
+    guestFields: jsonb("guest_fields").$type<GuestField[]>().notNull().default([]),
+    guestPasscode: text("guest_passcode"),
     actualStartAt: timestamp("actual_start_at", { withTimezone: true }),
     actualEndAt: timestamp("actual_end_at", { withTimezone: true }),
     createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
@@ -350,6 +383,25 @@ export const sessionJoinTokens = pgTable(
     createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
   },
   (table) => [index("join_tokens_session_idx").on(table.sessionId)]
+);
+
+/** People who joined a session through its public guest link (no account). */
+export const sessionGuests = pgTable(
+  "session_guests",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id")
+      .notNull()
+      .references(() => tenants.id, { onDelete: "cascade" }),
+    sessionId: uuid("session_id")
+      .notNull()
+      .references(() => classSessions.id, { onDelete: "cascade" }),
+    fullName: text("full_name").notNull(),
+    dataJson: jsonb("data_json").$type<Record<string, string>>().notNull().default({}),
+    ipAddress: text("ip_address"),
+    joinedAt: timestamp("joined_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (table) => [index("session_guests_session_idx").on(table.sessionId)]
 );
 
 export const recordings = pgTable(

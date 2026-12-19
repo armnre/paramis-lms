@@ -176,7 +176,7 @@ export default function NotificationsPage() {
               className="w-full px-3 py-2 rounded-xl border border-line text-sm"
             />
           </div>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="block text-xs font-bold text-ink-2 mb-1">مخاطبان</label>
               <select value={targetRole} onChange={(e) => setTargetRole(e.target.value)} className="w-full px-3 py-2 rounded-xl border border-line text-sm bg-surface">

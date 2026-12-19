@@ -5,7 +5,26 @@ interface ParamisLogoProps {
   accent?: string;
   showText?: boolean;
   subtitle?: string;
+  /** Force light text (for use on dark/colored backgrounds). */
   dark?: boolean;
+}
+
+/** The Paramis "P." mark — the same glyph as the PWA icon and favicon. */
+export function ParamisMark({ size = 34, accent = "#2F5BEA" }: { size?: number; accent?: string }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" className="shrink-0 drop-shadow-sm">
+      <rect width="24" height="24" rx="5.6" fill={accent} />
+      <path
+        d="M8.6 17.4V7.1h3.9a3.35 3.35 0 0 1 0 6.7H8.6"
+        fill="none"
+        stroke="white"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <circle cx="16.4" cy="16.9" r="1.45" fill="white" fillOpacity="0.88" />
+    </svg>
+  );
 }
 
 export function ParamisLogo({
@@ -16,39 +35,21 @@ export function ParamisLogo({
   dark = false,
 }: ParamisLogoProps) {
   return (
-    <div className="inline-flex items-center gap-2.5 select-none">
-      <div
-        className="flex items-center justify-center rounded-xl shadow-sm shrink-0"
-        style={{
-          width: size,
-          height: size,
-          background: `linear-gradient(135deg, ${accent} 0%, #0f172a 140%)`,
-        }}
-      >
-        <svg
-          width={Math.round(size * 0.62)}
-          height={Math.round(size * 0.62)}
-          viewBox="0 0 24 24"
-          fill="none"
-          aria-hidden="true"
-        >
-          <rect x="3" y="4" width="7.5" height="7.5" rx="2" fill="white" fillOpacity="0.95" />
-          <rect x="13.5" y="4" width="7.5" height="7.5" rx="2" fill="white" fillOpacity="0.65" />
-          <rect x="3" y="13.5" width="7.5" height="6.5" rx="2" fill="white" fillOpacity="0.45" />
-          <circle cx="17.25" cy="16.75" r="3.25" fill="#34D399" />
-        </svg>
-      </div>
+    <div className="inline-flex items-center gap-2.5 select-none min-w-0" dir="ltr">
+      <ParamisMark size={size} accent={accent} />
       {showText && (
-        <div className="flex flex-col leading-tight">
+        <div className="flex flex-col leading-tight min-w-0" dir="rtl">
           <span
-            className={`font-extrabold tracking-tight text-sm sm:text-[15px] ${
+            className={`font-extrabold tracking-tight text-sm sm:text-[15px] whitespace-nowrap ${
               dark ? "text-white" : "text-ink"
             }`}
+            dir="ltr"
           >
-            PARAMIS <span style={{ color: dark ? "#818CF8" : accent }}>LMS</span>
+            Paramis<span className={dark ? "text-white/70" : "text-ink-3"}>.</span>
+            <span className={`ms-1 font-bold ${dark ? "text-white/75" : "text-primary"}`}>LMS</span>
           </span>
           {subtitle && (
-            <span className={`text-[11px] font-medium ${dark ? "text-ink-3" : "text-ink-3"}`}>
+            <span className={`text-[11px] font-medium truncate ${dark ? "text-white/65" : "text-ink-3"}`}>
               {subtitle}
             </span>
           )}

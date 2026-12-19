@@ -137,7 +137,7 @@ export default function ParamisAiPage() {
 
               <button
                 type="submit"
-                disabled={loading}
+                disabled={loading} aria-busy={(loading) || undefined}
                 className="w-full tenant-bg text-white py-3 rounded-xl text-sm font-bold inline-flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer"
               >
                 <Send className="w-4 h-4" />

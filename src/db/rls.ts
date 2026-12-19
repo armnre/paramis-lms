@@ -9,6 +9,7 @@ export const TENANT_SCOPED_TABLES = [
   "enrollments",
   "class_sessions",
   "session_join_tokens",
+  "session_guests",
   "recordings",
   "attendance_records",
   "materials",

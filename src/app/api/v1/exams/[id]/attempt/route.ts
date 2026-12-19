@@ -1,3 +1,4 @@
+import { friendlyZodError } from "@/lib/validation";
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { and, eq } from "drizzle-orm";
@@ -21,7 +22,7 @@ export async function PATCH(req: NextRequest, context: { params: Promise<{ id: s
   if (!isValidUuid(id)) return NextResponse.json({ error: "آزمون یافت نشد." }, { status: 404 });
 
   const parsed = answersSchema.safeParse(await req.json().catch(() => null));
-  if (!parsed.success) return NextResponse.json({ error: "پاسخ‌های ارسالی نامعتبر است." }, { status: 400 });
+  if (!parsed.success) return NextResponse.json({ error: friendlyZodError(parsed.error, "پاسخ‌های ارسالی نامعتبر است.") }, { status: 400 });
 
   const { tenantId, user } = auth.ctx;
   const [exam] = await db
@@ -73,7 +74,7 @@ export async function POST(req: NextRequest, context: { params: Promise<{ id: st
   if (!isValidUuid(id)) return NextResponse.json({ error: "آزمون یافت نشد." }, { status: 404 });
 
   const parsed = answersSchema.safeParse(await req.json().catch(() => ({})));
-  if (!parsed.success) return NextResponse.json({ error: "پاسخ‌نامه ارسال‌شده نامعتبر است." }, { status: 400 });
+  if (!parsed.success) return NextResponse.json({ error: friendlyZodError(parsed.error, "پاسخ‌نامه ارسال‌شده نامعتبر است.") }, { status: 400 });
 
   const { tenantId, user } = auth.ctx;
   const [exam] = await db

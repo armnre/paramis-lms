@@ -1,3 +1,4 @@
+import { friendlyZodError } from "@/lib/validation";
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { and, desc, eq } from "drizzle-orm";
@@ -117,14 +118,14 @@ export async function POST(req: NextRequest) {
   if (isBulk) {
     const parsed = bulkSchema.safeParse(body);
     if (!parsed.success) {
-      return NextResponse.json({ error: "فرمت ورود گروهی کاربران نامعتبر است." }, { status: 400 });
+      return NextResponse.json({ error: friendlyZodError(parsed.error, "فرمت ورود گروهی کاربران نامعتبر است.") }, { status: 400 });
     }
     items.push(...parsed.data.bulk);
   } else {
     const parsed = createUserSchema.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json(
-        { error: parsed.error.issues[0]?.message ?? "اطلاعات کاربر نامعتبر است." },
+        { error: friendlyZodError(parsed.error, "اطلاعات کاربر نامعتبر است.") },
         { status: 400 }
       );
     }

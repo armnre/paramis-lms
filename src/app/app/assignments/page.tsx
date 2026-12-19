@@ -1,4 +1,5 @@
 "use client";
+import { JalaliDateTimePicker } from "@/components/JalaliDateTimePicker";
 
 import React, { useCallback, useEffect, useState } from "react";
 import { CheckCircle2, Clock, FileText, Plus, Send } from "lucide-react";
@@ -332,16 +333,10 @@ export default function AssignmentsPage() {
               className="w-full px-3 py-2 rounded-xl border border-line text-sm"
             />
           </div>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="block text-xs font-bold text-ink-2 mb-1">مهلت ارسال</label>
-              <input
-                type="datetime-local"
-                dir="ltr"
-                value={dueAt}
-                onChange={(e) => setDueAt(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl border border-line text-xs"
-              />
+<JalaliDateTimePicker value={dueAt} onChange={setDueAt} />
             </div>
             <div>
               <label className="block text-xs font-bold text-ink-2 mb-1">حداکثر نمره</label>

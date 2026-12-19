@@ -1,4 +1,5 @@
 "use client";
+import { JalaliDateTimePicker } from "@/components/JalaliDateTimePicker";
 
 import React, { useEffect, useState } from "react";
 import { Save } from "lucide-react";
@@ -120,7 +121,7 @@ export function TenantEditModal({
             <Input id="te-domain" dir="ltr" value={form.customDomain} onChange={set("customDomain")} placeholder="lms.example.ir" className="text-left" />
           </Field>
           <Field label="تمدید اشتراک تا" htmlFor="te-ends" hint="خالی بگذارید تا تغییر نکند">
-            <Input id="te-ends" type="date" dir="ltr" value={form.subscriptionEndsAt} onChange={set("subscriptionEndsAt")} />
+            <JalaliDateTimePicker id="te-ends" value={form.subscriptionEndsAt} onChange={(v: string) => setForm((f) => ({ ...f, subscriptionEndsAt: v }))} withTime={false} />
           </Field>
         </div>
         <Field label="توضیحات" htmlFor="te-desc" hint="خالی بگذارید تا توضیحات فعلی بماند">

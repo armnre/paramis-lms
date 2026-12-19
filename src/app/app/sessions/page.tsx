@@ -1,4 +1,5 @@
 "use client";
+import { JalaliDateTimePicker } from "@/components/JalaliDateTimePicker";
 
 import React, { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -31,6 +32,8 @@ import {
   ToastBanner,
 } from "@/components/ui";
 import { useWorkspace } from "@/components/AppShell";
+import { SessionAccessEditor, cleanGuestFields, type AccessValue } from "@/components/sessions/SessionAccessEditor";
+import { SessionShareModal } from "@/components/sessions/SessionShareModal";
 import { formatJalaliDate, formatNumber } from "@/lib/format";
 import { hasPermission } from "@/lib/rbac";
 
@@ -52,6 +55,10 @@ interface SessionItem {
   waitingRoomEnabled: boolean;
   bbbMeetingId: string;
   bbbNode: string;
+  accessMode: "enrolled" | "guest" | "both";
+  publicCode: string | null;
+  guestFields: AccessValue["guestFields"];
+  hasPasscode: boolean;
 }
 
 interface CapacityInfo {
@@ -100,6 +107,8 @@ export default function SessionsPage() {
     const d = new Date(Date.now() + 3600 * 1000);
     return d.toISOString().slice(0, 16);
   });
+  const [access, setAccess] = useState<AccessValue>({ accessMode: "enrolled", guestFields: [], guestPasscode: "" });
+  const [shareTarget, setShareTarget] = useState<SessionItem | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
@@ -152,6 +161,9 @@ export default function SessionsPage() {
           maxParticipants: Number(maxParticipants),
           recordingEnabled,
           waitingRoomEnabled,
+          accessMode: access.accessMode,
+          guestFields: cleanGuestFields(access.guestFields),
+          guestPasscode: access.guestPasscode,
         }),
       });
       const d = await res.json();
@@ -159,11 +171,13 @@ export default function SessionsPage() {
         setFormError(d.error ?? "خطا در زمان‌بندی جلسه");
         return;
       }
-      setToast({ msg: "جلسه جدید با شناسه امن BigBlueButton زمان‌بندی شد.", type: "success" });
+      setToast({ msg: access.accessMode === "enrolled" ? "جلسه جدید زمان‌بندی شد و به دانشجویان کلاس اطلاع داده شد." : "جلسه ثبت شد. لینک ورود مهمان آماده است.", type: "success" });
       setOpenCreate(false);
       setTitle("");
       setDescription("");
-      load();
+      setAccess({ accessMode: "enrolled", guestFields: [], guestPasscode: "" });
+      await load();
+      if (d.session && d.session.accessMode !== "enrolled") setShareTarget({ ...d.session, classTitle: "", courseTitle: "", instructorName: null, totalParticipants: 0, hasPasscode: Boolean(d.session.guestPasscode) });
     } catch {
       setFormError("خطا در برقراری ارتباط با سرور");
     } finally {
@@ -409,14 +423,7 @@ export default function SessionsPage() {
               <li
                 key={s.id}
                 className="surface-card p-5 transition-colors"
-                style={
-                  isLive
-                    ? {
-                        borderColor: "rgba(25,168,120,0.32)",
-                        background: "linear-gradient(115deg,#E6F6F0 0%,#FFFFFF 52%)",
-                      }
-                    : undefined
-                }
+                style={isLive ? { borderColor: "rgba(25,168,120,0.4)", background: "linear-gradient(115deg,var(--color-success-soft) 0%,var(--color-surface) 55%)" } : undefined}
               >
                 <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                   <div className="space-y-2 min-w-0">
@@ -433,7 +440,9 @@ export default function SessionsPage() {
                           اتاق انتظار
                         </Badge>
                       )}
-                      <span className="text-[11px] font-mono text-ink-3 ltr-num">{s.bbbMeetingId}</span>
+                      <Badge variant={s.accessMode === "enrolled" ? "neutral" : "info"} size="sm">
+                        {s.accessMode === "enrolled" ? "خصوصی" : s.accessMode === "guest" ? "ورود مهمان" : "کاربران + مهمان"}
+                      </Badge>
                     </div>
 
                     <h3 className="text-base font-extrabold text-ink">{s.title}</h3>
@@ -497,6 +506,12 @@ export default function SessionsPage() {
                       </>
                     )}
 
+                    {canModerate && s.status !== "ended" && s.status !== "cancelled" && (
+                      <Button variant="outline" icon={Users} onClick={() => setShareTarget(s)}>
+                        دسترسی و لینک
+                      </Button>
+                    )}
+
                     {s.status === "ended" && (
                       <Button variant="outline" onClick={() => (window.location.href = "/app/recordings")}>
                         مشاهده ضبط‌ها
@@ -515,6 +530,7 @@ export default function SessionsPage() {
         open={openCreate}
         onClose={() => setOpenCreate(false)}
         title="زمان‌بندی جلسه آنلاین جدید"
+        maxWidth="max-w-2xl"
         subtitle="شناسه غیرقابل حدس و رمزهای Moderator/Attendee به‌صورت امن در سرور ساخته می‌شوند."
       >
         <form onSubmit={handleCreate} className="space-y-4">
@@ -551,15 +567,7 @@ export default function SessionsPage() {
           </Field>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <Field label="تاریخ و ساعت شروع" required htmlFor="session-start">
-              <Input
-                id="session-start"
-                required
-                type="datetime-local"
-                dir="ltr"
-                value={scheduledStartAt}
-                onChange={(e) => setScheduledStartAt(e.target.value)}
-                className="text-xs"
-              />
+<JalaliDateTimePicker id="session-start" value={scheduledStartAt} onChange={setScheduledStartAt} />
             </Field>
             <Field label="مدت (دقیقه)" htmlFor="session-duration">
               <Input
@@ -584,7 +592,8 @@ export default function SessionsPage() {
               />
             </Field>
           </div>
-          <div className="flex flex-wrap items-center gap-6 pt-1">
+          <SessionAccessEditor value={access} onChange={setAccess} />
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3 pt-1">
             <Checkbox
               checked={recordingEnabled}
               onChange={(e) => setRecordingEnabled(e.target.checked)}
@@ -621,7 +630,7 @@ export default function SessionsPage() {
           )}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Field label="زمان جدید شروع" required htmlFor="resch-start">
-              <Input id="resch-start" type="datetime-local" dir="ltr" required value={newStartLocal} onChange={(e) => setNewStartLocal(e.target.value)} className="text-xs" />
+              <JalaliDateTimePicker id="resch-start" value={newStartLocal} onChange={setNewStartLocal} />
             </Field>
             <Field label="مدت (دقیقه)" htmlFor="resch-dur">
               <Input id="resch-dur" type="number" min={15} max={300} value={newDuration} onChange={(e) => setNewDuration(Number(e.target.value))} className="tabular-nums" />
@@ -633,6 +642,15 @@ export default function SessionsPage() {
           </div>
         </form>
       </Modal>
+
+      <SessionShareModal
+        session={shareTarget}
+        onClose={() => setShareTarget(null)}
+        onSaved={(msg) => {
+          setToast({ msg, type: "success" });
+          void load();
+        }}
+      />
 
       <ConfirmDialog
         open={Boolean(cancelTarget)}

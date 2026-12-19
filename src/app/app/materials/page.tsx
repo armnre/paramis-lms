@@ -355,7 +355,7 @@ export default function MaterialsPage() {
           <Field label="عنوان منبع" required htmlFor="mat-title">
             <Input id="mat-title" required minLength={3} value={title} onChange={(e) => setTitle(e.target.value)} placeholder="مثال: جزوه جلسه ۷" />
           </Field>
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Field label="نوع محتوا" htmlFor="mat-cat">
               <Select id="mat-cat" value={category} onChange={(e) => setCategory(e.target.value)}>
                 <option value="pdf">فایل PDF / جزوه</option>

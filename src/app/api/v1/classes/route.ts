@@ -1,3 +1,4 @@
+import { friendlyZodError } from "@/lib/validation";
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { and, desc, eq, isNull } from "drizzle-orm";
@@ -113,7 +114,7 @@ export async function POST(req: NextRequest) {
   const parsed = createClassSchema.safeParse(body);
   if (!parsed.success) {
     return NextResponse.json(
-      { error: parsed.error.issues[0]?.message ?? "اطلاعات کلاس نامعتبر است." },
+      { error: friendlyZodError(parsed.error, "اطلاعات کلاس نامعتبر است.") },
       { status: 400 }
     );
   }

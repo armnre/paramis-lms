@@ -6,8 +6,10 @@ import {
   ArrowLeft, BarChart3, BellRing, BookOpen, CalendarClock, Check, ClipboardCheck, FileText,
   GraduationCap, Hand, Menu, MessageSquare, Mic, MonitorPlay, ShieldCheck, Smartphone, Sparkles,
   UserCheck, Users, Video, X,
+  Building2, Presentation, CheckCircle2,
 } from "lucide-react";
 import { ParamisLogo } from "./ParamisLogo";
+import { ThemeToggle } from "./ThemeToggle";
 import { formatNumber, formatToman } from "@/lib/format";
 
 interface PublicPlan {
@@ -60,8 +62,9 @@ function Header() {
           ))}
         </nav>
         <div className="flex items-center gap-2">
+          <ThemeToggle />
           <Link href="/login" className="hidden sm:inline-flex h-9 items-center px-3.5 rounded-lg text-sm font-medium text-ink hover:bg-fill transition">ورود</Link>
-          <Link href="/register" className="inline-flex h-9 items-center gap-1.5 px-4 rounded-lg text-sm font-semibold bg-ink text-white hover:opacity-90 transition">
+          <Link href="/register" className="inline-flex h-9 items-center gap-1.5 px-4 rounded-lg text-sm font-semibold bg-primary text-white hover:bg-primary-hover shadow-sm transition">
             شروع رایگان <ArrowLeft className="w-4 h-4" />
           </Link>
           <button onClick={() => setOpen(!open)} className="lg:hidden w-9 h-9 grid place-items-center rounded-lg hover:bg-fill" aria-label="منو">
@@ -206,7 +209,7 @@ function Classroom() {
     { icon: Hand, l: "دست‌بالا", v: "۳ بار" },
   ];
   return (
-    <section id="classroom" className="bg-dark text-white">
+    <section id="classroom" className="bg-dark text-white dark:bg-[#0E1A33] dark:border-y dark:border-line">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-20 lg:py-28 grid lg:grid-cols-2 gap-12 items-center">
         <div>
           <p className="text-sm font-semibold text-accent">کلاس آنلاین اختصاصی</p>
@@ -255,22 +258,48 @@ function Classroom() {
 }
 
 const ROLES = [
-  { icon: ShieldCheck, t: "مدیر آموزشگاه", d: "کاربران، دوره‌ها، کلاس‌ها و گزارش‌ها را از یک داشبورد خلوت مدیریت کنید.", img: "/images/campus.jpg" },
-  { icon: GraduationCap, t: "استاد", d: "جلسه را شروع کنید، آزمون بسازید و تکالیف را سریع تصحیح کنید.", img: "/images/instructor.jpg" },
-  { icon: BookOpen, t: "دانشجو", d: "کلاس امروز، کارهای مانده و پیشرفت — همه در اولین نگاه، حتی روی موبایل.", img: "/images/mobile.jpg" },
+  {
+    icon: Building2, t: "مدیر آموزشگاه", tag: "پنل مدیریت",
+    d: "ثبت‌نام و تعریف دانشجو، ساخت دوره خصوصی یا کلاس با لینک مهمان، گزارش حضور و مصرف — مناسب آموزشگاه‌ها و مؤسسات ایرانی.",
+    points: ["تعریف دانشجو و استاد در چند ثانیه", "لینک ورود برای سایت خودتان", "گزارش حضور قابل دریافت با اکسل"],
+    img: "/images/roles/manager.jpg",
+  },
+  {
+    icon: Presentation, t: "استاد", tag: "پنل تدریس",
+    d: "شروع کلاس با یک دکمه، تخته سفید، اشتراک صفحه، تکلیف و آزمون — بدون نصب هیچ برنامه‌ای.",
+    points: ["تقویم شمسی جلسات", "ضبط خودکار کلاس", "تصحیح تکالیف و نمره‌دهی"],
+    img: "/images/roles/teacher.jpg",
+  },
+  {
+    icon: BookOpen, t: "دانشجو", tag: "پنل یادگیری",
+    d: "کلاس امروز، کارهای مانده و نمره‌ها در اولین نگاه؛ روی موبایل مثل یک اپ نصب می‌شود.",
+    points: ["ورود به کلاس با یک لمس", "دیدن جلسات ضبط‌شده", "یادآور مهلت تکالیف"],
+    img: "/images/roles/student.jpg",
+  },
 ];
 
 function Roles() {
   return (
     <section id="roles" className="max-w-6xl mx-auto px-4 sm:px-6 py-20 lg:py-28">
-      <SectionHead eyebrow="برای همه" title="برای هر نقش، یک پنل اختصاصی" desc="هر کس فقط چیزی را می‌بیند که به کارش می‌آید. ساده برای دانشجو، کامل برای مدیر." />
+      <SectionHead eyebrow="برای همه" title="برای هر نقش، یک پنل اختصاصی" desc="هر کس فقط چیزی را می‌بیند که به کارش می‌آید. طراحی‌شده برای آموزش در ایران: تقویم شمسی، فارسی کامل و کار روی اینترنت ضعیف." />
       <div className="mt-12 grid md:grid-cols-3 gap-5">
         {ROLES.map((r) => (
-          <article key={r.t} className="group rounded-2xl border border-line bg-surface overflow-hidden hover:shadow-[var(--shadow-md)] transition">
-            <div className="aspect-[4/3] overflow-hidden"><img src={r.img} alt={r.t} className="w-full h-full object-cover group-hover:scale-[1.03] transition duration-500" /></div>
-            <div className="p-5">
-              <div className="flex items-center gap-2"><r.icon className="w-4 h-4 text-primary" /><h3 className="font-bold">{r.t}</h3></div>
+          <article key={r.t} className="group rounded-3xl border border-line bg-surface overflow-hidden hover:shadow-[var(--shadow-lg)] hover:-translate-y-1 transition duration-300 flex flex-col">
+            <div className="relative aspect-[4/3] overflow-hidden">
+              <img src={r.img} alt={r.t} loading="lazy" className="w-full h-full object-cover group-hover:scale-[1.04] transition duration-700" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
+              <span className="absolute bottom-3 start-3 inline-flex items-center gap-1.5 rounded-full bg-white/90 text-[#0B1221] text-[11px] font-bold px-2.5 py-1 backdrop-blur">
+                <r.icon className="w-3.5 h-3.5" /> {r.tag}
+              </span>
+            </div>
+            <div className="p-5 flex-1 flex flex-col">
+              <h3 className="font-extrabold text-lg text-ink">{r.t}</h3>
               <p className="mt-2 text-sm text-ink-2 leading-7">{r.d}</p>
+              <ul className="mt-4 space-y-2 text-[13px] text-ink">
+                {r.points.map((x) => (
+                  <li key={x} className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-success shrink-0" />{x}</li>
+                ))}
+              </ul>
             </div>
           </article>
         ))}
@@ -278,12 +307,12 @@ function Roles() {
       <div className="mt-5 grid sm:grid-cols-3 gap-5">
         {[
           { icon: Smartphone, t: "نصب روی گوشی", d: "پارامیس مثل یک اپ روی صفحه اصلی گوشی نصب می‌شود." },
-          { icon: CalendarClock, t: "برنامه هفتگی", d: "تقویم کلاس‌ها و مهلت‌ها همیشه جلوی چشم است." },
+          { icon: CalendarClock, t: "تقویم شمسی", d: "همه تاریخ‌ها و ساعت‌ها به شمسی و وقت تهران." },
           { icon: Users, t: "چند آموزشگاه، یک حساب", d: "استادها با یک حساب در چند آموزشگاه تدریس می‌کنند." },
         ].map((x) => (
           <div key={x.t} className="flex gap-3 rounded-2xl border border-line bg-surface p-5">
             <x.icon className="w-5 h-5 text-primary shrink-0 mt-0.5" />
-            <div><p className="font-semibold text-sm">{x.t}</p><p className="mt-1 text-sm text-ink-2 leading-6">{x.d}</p></div>
+            <div><p className="font-semibold text-sm text-ink">{x.t}</p><p className="mt-1 text-sm text-ink-2 leading-6">{x.d}</p></div>
           </div>
         ))}
       </div>
@@ -307,7 +336,7 @@ function Pricing({ plans }: { plans: PublicPlan[] }) {
           {plans.length === 0
             ? [0, 1, 2].map((i) => <div key={i} className="h-[420px] rounded-2xl border border-line bg-fill animate-pulse" />)
             : plans.map((p) => (
-                <div key={p.id} className={`relative rounded-2xl p-6 sm:p-7 flex flex-col ${p.isPopular ? "bg-ink text-white shadow-[var(--shadow-xl)]" : "border border-line bg-bg"}`}>
+                <div key={p.id} className={`relative rounded-2xl p-6 sm:p-7 flex flex-col ${p.isPopular ? "bg-dark text-white shadow-[var(--shadow-xl)] ring-1 ring-primary/50 dark:bg-[#0A1A3A]" : "border border-line bg-bg"}`}>
                   {p.isPopular && <span className="absolute -top-3 right-6 h-6 px-3 rounded-full bg-primary text-white text-xs font-semibold grid place-items-center">محبوب‌ترین</span>}
                   <h3 className="font-bold text-lg">{p.nameFa.replace(/\s*\(.*\)/, "")}</h3>
                   <p className={`mt-1 text-sm ${p.isPopular ? "text-white/60" : "text-ink-2"}`}>{p.subtitleFa}</p>
@@ -320,7 +349,7 @@ function Pricing({ plans }: { plans: PublicPlan[] }) {
                       <li key={f} className="flex gap-2.5"><Check className={`w-4 h-4 mt-1 shrink-0 ${p.isPopular ? "text-accent" : "text-success"}`} /><span className="leading-7">{f}</span></li>
                     ))}
                   </ul>
-                  <Link href={`/register?plan=${p.code}`} className={`mt-8 h-11 rounded-xl grid place-items-center font-semibold transition ${p.isPopular ? "bg-surface text-ink hover:bg-white/90" : "bg-ink text-white hover:opacity-90"}`}>
+                  <Link href={`/register?plan=${p.code}`} className={`mt-8 h-11 rounded-xl grid place-items-center font-semibold transition ${p.isPopular ? "bg-primary text-white hover:bg-primary-hover" : "bg-fill-strong text-ink hover:bg-primary hover:text-white"}`}>
                     شروع با این پلن
                   </Link>
                 </div>

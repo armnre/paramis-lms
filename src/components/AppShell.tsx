@@ -31,6 +31,7 @@ import {
   X,
 } from "lucide-react";
 import { ParamisLogo } from "./ParamisLogo";
+import { NotificationBell } from "./NotificationBell";
 import { CommandPalette } from "./CommandPalette";
 import { ThemeToggle } from "./ThemeToggle";
 import { Avatar, IconButton, SearchField } from "./ui";
@@ -82,6 +83,7 @@ export interface MePayload {
       waitingRoomDefault: boolean;
       allowStudentDownload: boolean;
     };
+    brandingJson?: import("@/db/schema").TenantBranding;
     plan: {
       id: string;
       code: string;
@@ -748,7 +750,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         {/* Main column */}
         <div className="flex-1 min-w-0 flex flex-col">
           {/* Topbar */}
-          <header className="h-16 glass border-b border-line sticky top-0 z-30 px-4 sm:px-6 flex items-center justify-between gap-3">
+          <header className="h-16 glass border-b border-line sticky top-0 z-30 px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-3">
             <div className="flex items-center gap-2.5 min-w-0">
               <IconButton icon={Menu} label="باز کردن منو" onClick={() => setMobileOpen(true)} className="lg:hidden" />
               <IconButton
@@ -762,22 +764,24 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   {activeItem?.label ?? "فضای کاری"}
                 </h1>
                 {tenant && (
-                  <p className="text-[11px] text-ink-3 truncate font-mono ltr-num hidden sm:block">
-                    {tenant.slug}.lms.paramistech.ir
+                  <p className="text-[11px] text-ink-3 truncate hidden sm:block">
+                    {kind === "student" ? `پنل دانشجو · ${tenant.name}` : kind === "instructor" ? `پنل استاد · ${tenant.name}` : <span className="font-mono ltr-num">{tenant.slug}.lms.paramistech.ir</span>}
                   </p>
                 )}
               </div>
             </div>
 
-            <div className="flex items-center gap-1.5 shrink-0">
+            <div className="flex items-center gap-0.5 sm:gap-1.5 shrink-0">
+              {kind !== "student" && (
+                <>
               {/* Live capacity pill */}
               <Link
                 href="/app/sessions"
                 className={cn(
-                  "inline-flex items-center gap-2 px-3 h-9 rounded-full text-[11px] font-bold border transition-colors whitespace-nowrap",
+                  "hidden sm:inline-flex items-center gap-2 px-3 h-9 rounded-full text-[11px] font-bold border transition-colors whitespace-nowrap",
                   me.platformCapacity.remainingRooms === 0
                     ? "bg-danger-soft text-danger-deep border-[rgba(228,85,101,0.22)]"
-                    : "bg-success-soft text-success-deep border-[rgba(25,168,120,0.22)] hover:bg-[#D8F0E6]"
+                    : "bg-success-soft text-success-deep border-[rgba(25,168,120,0.22)] hover:brightness-95"
                 )}
                 title="ظرفیت کلاس‌های آنلاین هم‌زمان در کل پلتفرم"
               >
@@ -794,6 +798,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   {formatNumber(me.platformCapacity.maxConcurrentRooms)}
                 </span>
               </Link>
+                </>
+              )}
 
               <button
                 type="button"
@@ -807,18 +813,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <IconButton icon={Search} label="جست‌وجو" className="md:hidden" onClick={() => setPaletteOpen(true)} />
 
               <ThemeToggle />
-              <Link
-                href="/app/notifications"
-                className="relative w-10 h-10 inline-flex items-center justify-center rounded-lg text-ink-2 hover:bg-fill hover:text-ink transition-colors"
-                aria-label={`اعلان‌ها${me.unreadNotifications > 0 ? ` (${formatNumber(me.unreadNotifications)} خوانده‌نشده)` : ""}`}
-              >
-                <Bell className="w-[18px] h-[18px]" aria-hidden="true" />
-                {me.unreadNotifications > 0 && (
-                  <span className="absolute top-1.5 end-1.5 min-w-[16px] h-4 px-1 rounded-full bg-danger text-white text-[9px] font-bold flex items-center justify-center">
-                    {formatNumber(Math.min(9, me.unreadNotifications))}
-                  </span>
-                )}
-              </Link>
+              <NotificationBell unread={me.unreadNotifications} onChanged={refreshMe} />
 
               {/* Profile menu */}
               <div className="relative">

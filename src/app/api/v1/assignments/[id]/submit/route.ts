@@ -1,3 +1,4 @@
+import { friendlyZodError } from "@/lib/validation";
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { and, eq, isNull } from "drizzle-orm";
@@ -30,7 +31,7 @@ export async function POST(req: NextRequest, context: { params: Promise<{ id: st
   const parsed = submitSchema.safeParse(await req.json().catch(() => null));
   if (!parsed.success) {
     return NextResponse.json(
-      { error: parsed.error.issues[0]?.message ?? "اطلاعات پاسخ نامعتبر است." },
+      { error: friendlyZodError(parsed.error, "اطلاعات پاسخ نامعتبر است.") },
       { status: 400 }
     );
   }

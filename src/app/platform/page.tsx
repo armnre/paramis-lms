@@ -18,6 +18,7 @@ import {
   Users,
 } from "lucide-react";
 import { ParamisLogo } from "@/components/ParamisLogo";
+import { PlanEditorModal, type PlanRow } from "@/components/platform/PlanEditorModal";
 import { BbbHealthCard } from "@/components/BbbHealthCard";
 import { TenantEditModal, type EditableTenant } from "@/components/platform/TenantEditModal";
 import { KpiCard, LoadingGrid, Modal, ToastBanner } from "@/components/ui";
@@ -77,19 +78,7 @@ interface PlatformOverview {
     liveRoomsCount: number;
     maxConcurrentRooms: number;
   }>;
-  plans: Array<{
-    id: string;
-    code: string;
-    nameFa: string;
-    priceMonthlyToman: number;
-    maxUsers: number;
-    maxClasses: number;
-    maxConcurrentRooms: number;
-    storageLimitGb: number;
-    aiGatewayEnabled: boolean;
-    customBranding: boolean;
-    customDomain: boolean;
-  }>;
+  plans: PlanRow[];
   auditLogs: Array<{
     id: string;
     actorName: string;
@@ -248,6 +237,8 @@ export default function PlatformAdminPage() {
     navigator.clipboard?.writeText(text);
     setToast({ msg: "چک‌لیست آماده‌سازی MVP در کلیپ‌بورد کپی شد.", type: "success" });
   };
+
+  const [planEdit, setPlanEdit] = useState<{ open: boolean; plan: PlanRow | null }>({ open: false, plan: null });
 
   const handleUpdatePlanLimit = async (planId: string, field: string, value: number | boolean) => {
     const res = await fetch(`/api/v1/platform/plans/${planId}`, {
@@ -593,15 +584,22 @@ export default function PlatformAdminPage() {
             )}
 
             {tab === "plans" && (
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+              <div className="space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <p className="text-sm text-ink-2">قیمت، سهمیه و امکانات هر پلن را ویرایش کنید؛ صفحه تعرفه سایت و سقف مصرف سازمان‌ها فوراً به‌روز می‌شود.</p>
+                <button onClick={() => setPlanEdit({ open: true, plan: null })} className="h-10 px-4 rounded-xl bg-primary text-white text-sm font-bold">+ پلن جدید</button>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
                 {data.plans.map((p) => (
-                  <div key={p.id} className="surface-card p-6 space-y-4">
-                    <div>
-                      <span className="text-[11px] font-mono font-bold text-primary uppercase">{p.code}</span>
-                      <h3 className="text-base font-extrabold text-ink mt-0.5">{p.nameFa}</h3>
-                      <p className="text-sm font-bold text-ink-2 mt-1">
-                        {formatToman(p.priceMonthlyToman)} / ماه
-                      </p>
+                  <div key={p.id} className={`surface-card p-6 space-y-4 ${p.isActive === false ? "opacity-60" : ""}`}>
+                    <div className="flex items-start justify-between gap-2">
+                      <div>
+                        <span className="text-[11px] font-mono font-bold text-primary uppercase">{p.code}</span>
+                        <h3 className="text-base font-extrabold text-ink mt-0.5">{p.nameFa} {p.isPopular && <span className="text-[10px] align-middle bg-primary-soft text-primary rounded-full px-2 py-0.5">محبوب</span>}</h3>
+                        <p className="text-sm font-bold text-ink-2 mt-1">{formatToman(p.priceMonthlyToman)} / ماه</p>
+                        {p.priceYearlyToman ? <p className="text-[11px] text-ink-3">{formatToman(p.priceYearlyToman)} / سال</p> : null}
+                      </div>
+                      <button onClick={() => setPlanEdit({ open: true, plan: p })} className="h-9 px-3 rounded-xl border border-line text-xs font-bold text-ink-2 hover:text-primary hover:border-primary shrink-0">ویرایش کامل</button>
                     </div>
                     <div className="space-y-3 text-xs pt-3 border-t border-line">
                       <div className="flex items-center justify-between">
@@ -647,6 +645,7 @@ export default function PlatformAdminPage() {
                     </div>
                   </div>
                 ))}
+              </div>
               </div>
             )}
 
@@ -802,7 +801,7 @@ export default function PlatformAdminPage() {
               />
             </div>
           </div>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="block text-xs font-bold text-ink-2 mb-1">پلن اشتراک</label>
               <select value={tPlan} onChange={(e) => setTPlan(e.target.value)} className="w-full px-3 py-2 rounded-xl border border-line text-sm bg-surface">
@@ -844,6 +843,15 @@ export default function PlatformAdminPage() {
           </div>
         </form>
       </Modal>
+      <PlanEditorModal
+        open={planEdit.open}
+        plan={planEdit.plan}
+        onClose={() => setPlanEdit({ open: false, plan: null })}
+        onSaved={(msg) => {
+          setToast({ msg, type: "success" });
+          load();
+        }}
+      />
     </div>
   );
 }

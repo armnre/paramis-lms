@@ -1,3 +1,4 @@
+import { friendlyZodError } from "@/lib/validation";
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { eq } from "drizzle-orm";
@@ -27,6 +28,25 @@ const updateSchema = z.object({
   logoUrl: z.string().trim().max(300).nullable().optional(),
   customDomain: z.string().trim().max(120).nullable().optional(),
   timezone: z.string().trim().min(3).max(60).optional(),
+  brandingJson: z
+    .object({
+      tagline: z.string().trim().max(120).optional(),
+      welcomeMessage: z.string().trim().max(500).optional(),
+      website: z.union([z.literal(""), z.string().trim().url("آدرس وب‌سایت باید با https:// شروع شود.").max(200)]).optional(),
+      supportEmail: z.union([z.literal(""), z.string().trim().email("ایمیل پشتیبانی معتبر نیست.")]).optional(),
+      supportPhone: z.string().trim().max(25).optional(),
+      secondaryColor: z.union([z.literal(""), z.string().regex(/^#[0-9a-fA-F]{6}$/)]).optional(),
+      coverImageUrl: z.union([z.literal(""), z.string().trim().url().max(400)]).optional(),
+      publicPortalEnabled: z.boolean().optional(),
+      showUpcomingSessions: z.boolean().optional(),
+      showPoweredBy: z.boolean().optional(),
+      embedButtonText: z.string().trim().max(40).optional(),
+      embedButtonStyle: z.enum(["solid", "outline", "pill"]).optional(),
+      allowedEmbedOrigins: z.array(z.string().trim().max(200)).max(20).optional(),
+      instagram: z.string().trim().max(60).optional(),
+      telegram: z.string().trim().max(60).optional(),
+    })
+    .optional(),
   policiesJson: z
     .object({
       minAttendancePercent: z.number().min(0).max(100),
@@ -46,7 +66,7 @@ export async function PATCH(req: NextRequest) {
   const body = await req.json().catch(() => null);
   const parsed = updateSchema.safeParse(body);
   if (!parsed.success) {
-    return NextResponse.json({ error: "مقادیر تنظیمات سازمان نامعتبر است." }, { status: 400 });
+    return NextResponse.json({ error: friendlyZodError(parsed.error, "مقادیر تنظیمات سازمان نامعتبر است.") }, { status: 400 });
   }
 
   const ent = await getTenantEntitlements(auth.ctx.tenantId);
@@ -67,6 +87,9 @@ export async function PATCH(req: NextRequest) {
   if (parsed.data.customDomain !== undefined) updateValues.customDomain = parsed.data.customDomain || null;
   if (parsed.data.timezone !== undefined) updateValues.timezone = parsed.data.timezone;
   if (parsed.data.policiesJson !== undefined) updateValues.policiesJson = parsed.data.policiesJson;
+  if (parsed.data.brandingJson !== undefined) {
+    updateValues.brandingJson = { ...(auth.ctx.activeTenant.brandingJson ?? {}), ...parsed.data.brandingJson };
+  }
 
   const [updated] = await db
     .update(tenants)

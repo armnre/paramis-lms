@@ -1,4 +1,5 @@
 "use client";
+import { JalaliDateTimePicker } from "@/components/JalaliDateTimePicker";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { AlarmClock, CheckCircle2, CheckSquare, Clock, Plus, Trash2, WifiOff } from "lucide-react";
@@ -664,10 +665,10 @@ export default function ExamsPage() {
               <Input id="ex-title" required minLength={3} value={title} onChange={(e) => setTitle(e.target.value)} />
             </Field>
             <Field label="شروع بازه برگزاری" required htmlFor="ex-start">
-              <Input id="ex-start" type="datetime-local" dir="ltr" required value={startsAt} onChange={(e) => setStartsAt(e.target.value)} className="text-xs" />
+              <JalaliDateTimePicker id="ex-start" value={startsAt} onChange={setStartsAt} />
             </Field>
             <Field label="پایان بازه برگزاری" required htmlFor="ex-end">
-              <Input id="ex-end" type="datetime-local" dir="ltr" required value={endsAt} onChange={(e) => setEndsAt(e.target.value)} className="text-xs" />
+              <JalaliDateTimePicker id="ex-end" value={endsAt} onChange={setEndsAt} />
             </Field>
             <Field label="مدت آزمون (دقیقه)" htmlFor="ex-dur">
               <Input id="ex-dur" type="number" min={5} max={240} value={durationMinutes} onChange={(e) => setDurationMinutes(Number(e.target.value))} className="tabular-nums" />

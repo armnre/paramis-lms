@@ -1,21 +1,13 @@
+import { friendlyZodError } from "@/lib/validation";
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { eq } from "drizzle-orm";
 import { db } from "@/db";
 import { plans } from "@/db/schema";
+import { planFieldsSchema } from "@/lib/plan-schema";
 import { getClientIp, isValidUuid, requirePlatformAuth, writeAuditLog } from "@/lib/auth";
 
-const patchPlanSchema = z.object({
-  priceMonthlyToman: z.number().min(0).optional(),
-  priceYearlyToman: z.number().min(0).optional(),
-  maxUsers: z.number().int().min(1).max(100000).optional(),
-  maxClasses: z.number().int().min(1).max(10000).optional(),
-  maxConcurrentRooms: z.number().int().min(1).max(50).optional(),
-  storageLimitGb: z.number().int().min(1).max(50000).optional(),
-  aiGatewayEnabled: z.boolean().optional(),
-  customBranding: z.boolean().optional(),
-  customDomain: z.boolean().optional(),
-});
+const patchPlanSchema = planFieldsSchema;
 
 export async function PATCH(
   req: NextRequest,
@@ -32,7 +24,7 @@ export async function PATCH(
   const body = await req.json().catch(() => null);
   const parsed = patchPlanSchema.safeParse(body);
   if (!parsed.success) {
-    return NextResponse.json({ error: "مقادیر پلن نامعتبر است." }, { status: 400 });
+    return NextResponse.json({ error: friendlyZodError(parsed.error, "مقادیر پلن نامعتبر است.") }, { status: 400 });
   }
 
   const [updated] = await db

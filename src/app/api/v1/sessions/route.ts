@@ -1,6 +1,8 @@
+import { friendlyZodError } from "@/lib/validation";
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { and, desc, eq, inArray } from "drizzle-orm";
+import { generatePublicCode, guestFieldsSchema } from "@/lib/guest-access";
+import { and, desc, eq, inArray, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { classes, classSessions, courses, enrollments, notifications, users } from "@/db/schema";
 import { getClientIp, requireTenantAuth, writeAuditLog } from "@/lib/auth";
@@ -58,6 +60,10 @@ export async function GET() {
             waitingRoomEnabled: classSessions.waitingRoomEnabled,
             bbbMeetingId: classSessions.bbbMeetingId,
             bbbNode: classSessions.bbbNode,
+            accessMode: classSessions.accessMode,
+            publicCode: classSessions.publicCode,
+            guestFields: classSessions.guestFields,
+            hasPasscode: sql<boolean>`${classSessions.guestPasscode} is not null`,
             actualStartAt: classSessions.actualStartAt,
             actualEndAt: classSessions.actualEndAt,
             createdAt: classSessions.createdAt,
@@ -106,6 +112,9 @@ const createSessionSchema = z.object({
   maxParticipants: z.number().int().min(2).max(50).default(50),
   recordingEnabled: z.boolean().default(true),
   waitingRoomEnabled: z.boolean().default(false),
+  accessMode: z.enum(["enrolled", "guest", "both"]).default("enrolled"),
+  guestFields: guestFieldsSchema.default([]),
+  guestPasscode: z.string().trim().max(32).optional().default(""),
 });
 
 export async function POST(req: NextRequest) {
@@ -116,7 +125,7 @@ export async function POST(req: NextRequest) {
   const parsed = createSessionSchema.safeParse(body);
   if (!parsed.success) {
     return NextResponse.json(
-      { error: parsed.error.issues[0]?.message ?? "اطلاعات زمان‌بندی جلسه نامعتبر است." },
+      { error: friendlyZodError(parsed.error, "اطلاعات زمان‌بندی جلسه نامعتبر است.") },
       { status: 400 }
     );
   }
@@ -189,6 +198,10 @@ export async function POST(req: NextRequest) {
       bbbModeratorSecret: generateBbbPassword("mod"),
       bbbAttendeeSecret: generateBbbPassword("att"),
       bbbNode: capConfig.bbbNodeHost,
+      accessMode: d.accessMode,
+      publicCode: d.accessMode === "enrolled" ? null : generatePublicCode(),
+      guestFields: d.guestFields,
+      guestPasscode: d.guestPasscode ? d.guestPasscode : null,
     })
     .returning();
 
@@ -233,6 +246,11 @@ export async function POST(req: NextRequest) {
         bbbMeetingId: created.bbbMeetingId,
         maxParticipants: created.maxParticipants,
         scheduledStartAt: created.scheduledStartAt,
+        durationMinutes: created.durationMinutes,
+        accessMode: created.accessMode,
+        publicCode: created.publicCode,
+        guestFields: created.guestFields,
+        guestPasscode: created.guestPasscode,
       },
     },
     { status: 201 }

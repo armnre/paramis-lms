@@ -68,7 +68,7 @@ function ResetInner() {
           </div>
           <button
             type="submit"
-            disabled={loading}
+            disabled={loading} aria-busy={(loading) || undefined}
             className="w-full py-3 rounded-xl bg-primary hover:bg-primary-hover disabled:opacity-60 text-white font-bold text-sm transition cursor-pointer"
           >
             {loading ? "در حال ذخیره..." : "تغییر رمز عبور"}
