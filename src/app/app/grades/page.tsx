@@ -50,7 +50,7 @@ export default function GradesPage() {
         actions={
           <button
             onClick={() => window.print()}
-            className="no-print bg-white border border-line hover:bg-fill text-ink px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer"
+            className="no-print bg-surface border border-line hover:bg-fill text-ink px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer"
           >
             <Printer className="w-4 h-4" />
             <span>چاپ / خروجی PDF کارنامه</span>

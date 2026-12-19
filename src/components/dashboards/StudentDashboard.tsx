@@ -317,7 +317,7 @@ export function StudentDashboard() {
                     <Link
                       key={course.id}
                       href="/app/courses"
-                      className="rounded-xl border border-line overflow-hidden bg-white hover:border-[rgba(30, 111, 241,0.3)] hover:shadow-[var(--shadow-sm)] transition-all group"
+                      className="rounded-xl border border-line overflow-hidden bg-surface hover:border-[rgba(30, 111, 241,0.3)] hover:shadow-[var(--shadow-sm)] transition-all group"
                     >
                       <div className="relative h-28 overflow-hidden">
                         <img

@@ -377,7 +377,7 @@ export default function PlatformAdminPage() {
                           key={idx}
                           className={`p-5 rounded-2xl border ${
                             slot
-                              ? "bg-white border-emerald-200 shadow-sm"
+                              ? "bg-surface border-emerald-200 shadow-sm"
                               : "bg-fill border-dashed border-slate-300 flex flex-col items-center justify-center text-center min-h-[140px]"
                           }`}
                         >
@@ -472,7 +472,7 @@ export default function PlatformAdminPage() {
                       <select
                         value={bbbStatus}
                         onChange={(e) => setBbbStatus(e.target.value as typeof bbbStatus)}
-                        className="w-full px-3 py-2 rounded-xl border border-line text-sm bg-white"
+                        className="w-full px-3 py-2 rounded-xl border border-line text-sm bg-surface"
                       >
                         <option value="healthy">سالم و پایدار (Healthy)</option>
                         <option value="degraded">تحت فشار (Degraded)</option>
@@ -733,7 +733,7 @@ export default function PlatformAdminPage() {
                       className={`p-3.5 rounded-xl border flex items-start gap-3 cursor-pointer transition ${
                         item.isCompleted
                           ? "bg-emerald-50/40 border-emerald-200"
-                          : "bg-white border-line hover:bg-fill"
+                          : "bg-surface border-line hover:bg-fill"
                       }`}
                     >
                       <input
@@ -784,7 +784,7 @@ export default function PlatformAdminPage() {
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label className="block text-xs font-bold text-ink-2 mb-1">پلن اشتراک</label>
-              <select value={tPlan} onChange={(e) => setTPlan(e.target.value)} className="w-full px-3 py-2 rounded-xl border border-line text-sm bg-white">
+              <select value={tPlan} onChange={(e) => setTPlan(e.target.value)} className="w-full px-3 py-2 rounded-xl border border-line text-sm bg-surface">
                 <option value="starter">Starter</option>
                 <option value="professional">Professional</option>
                 <option value="enterprise">Enterprise</option>

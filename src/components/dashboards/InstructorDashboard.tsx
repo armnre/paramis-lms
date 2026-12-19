@@ -157,7 +157,7 @@ export function InstructorDashboard() {
             <Link
               key={action.label}
               href={action.href}
-              className="flex flex-col items-center gap-2.5 p-4 rounded-xl border border-line bg-white hover:border-[rgba(30, 111, 241,0.32)] hover:bg-surface-2 hover:-translate-y-0.5 transition-all cursor-pointer"
+              className="flex flex-col items-center gap-2.5 p-4 rounded-xl border border-line bg-surface hover:border-[rgba(30, 111, 241,0.32)] hover:bg-surface-2 hover:-translate-y-0.5 transition-all cursor-pointer"
             >
               <div
                 className="w-11 h-11 rounded-2xl flex items-center justify-center"

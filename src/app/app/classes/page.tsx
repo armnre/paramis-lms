@@ -229,7 +229,7 @@ export default function ClassesPage() {
               required
               value={courseId}
               onChange={(e) => setCourseId(e.target.value)}
-              className="w-full px-3 py-2 rounded-xl border border-line text-sm bg-white"
+              className="w-full px-3 py-2 rounded-xl border border-line text-sm bg-surface"
             >
               {coursesList.map((c) => (
                 <option key={c.id} value={c.id}>
@@ -267,7 +267,7 @@ export default function ClassesPage() {
               <select
                 value={instructorId}
                 onChange={(e) => setInstructorId(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl border border-line text-sm bg-white"
+                className="w-full px-3 py-2 rounded-xl border border-line text-sm bg-surface"
               >
                 <option value="">انتخاب خودکار</option>
                 {members
@@ -328,7 +328,7 @@ export default function ClassesPage() {
               <select
                 value={enrollUserId}
                 onChange={(e) => setEnrollUserId(e.target.value)}
-                className="flex-1 px-3 py-2 rounded-xl border border-line text-sm bg-white"
+                className="flex-1 px-3 py-2 rounded-xl border border-line text-sm bg-surface"
               >
                 <option value="">انتخاب کاربر از اعضای سازمان...</option>
                 {members.map((m) => (
@@ -350,7 +350,7 @@ export default function ClassesPage() {
                 <p className="p-4 text-xs text-ink-3 text-center">هنوز کاربری ثبت‌نام نشده است.</p>
               ) : (
                 rosterClass.roster.map((r) => (
-                  <div key={r.id} className="p-3 flex items-center justify-between text-xs bg-white">
+                  <div key={r.id} className="p-3 flex items-center justify-between text-xs bg-surface">
                     <div>
                       <p className="font-bold text-ink">{r.fullName}</p>
                       <p className="text-ink-3 font-mono ltr-num text-end">{r.email}</p>

@@ -49,10 +49,10 @@ const buttonVariants: Record<ButtonVariant, string> = {
   primary:
     "text-white shadow-[var(--shadow-xs)] hover:shadow-[var(--shadow-md)] hover:-translate-y-px active:translate-y-0",
   secondary: "bg-fill text-body hover:bg-fill-hover active:bg-fill-strong",
-  outline: "bg-white text-body border border-line-strong hover:bg-bg hover:border-[#B8BFD1]",
+  outline: "bg-surface text-body border border-line-strong hover:bg-bg hover:border-ink-3",
   ghost: "text-body-2 hover:bg-fill hover:text-ink",
-  danger: "bg-danger text-white shadow-[var(--shadow-xs)] hover:bg-[#D84253] hover:shadow-[var(--shadow-md)]",
-  soft: "bg-primary-soft text-primary hover:bg-[#E4DFFF]",
+  danger: "bg-danger text-white shadow-[var(--shadow-xs)] hover:bg-danger-deep hover:shadow-[var(--shadow-md)]",
+  soft: "bg-primary-soft text-primary hover:bg-primary-soft/70",
 };
 
 const buttonSizes: Record<ButtonSize, string> = {
@@ -133,9 +133,9 @@ export function IconButton({
     variant === "danger"
       ? "text-danger hover:bg-danger-soft"
       : variant === "outline"
-      ? "border border-line-strong bg-white text-body-2 hover:bg-bg"
+      ? "border border-line-strong bg-surface text-body-2 hover:bg-bg"
       : variant === "soft"
-      ? "bg-primary-soft text-primary hover:bg-[#E4DFFF]"
+      ? "bg-primary-soft text-primary hover:bg-primary-soft/70"
       : "text-ink-2 hover:bg-fill hover:text-ink";
 
   return (
@@ -203,9 +203,9 @@ export function Field({
 }
 
 const controlBase =
-  "w-full rounded-xl border bg-white text-sm text-ink placeholder:text-ink-3 " +
+  "w-full rounded-xl border bg-surface text-sm text-ink placeholder:text-ink-3 " +
   "transition-[border-color,box-shadow,background-color] duration-[150ms] " +
-  "focus:outline-none focus:border-[var(--color-primary)] focus:shadow-[0_0_0_3px_rgba(30, 111, 241,0.16)] " +
+  "focus:outline-none focus:border-[var(--color-primary)] focus:shadow-[0_0_0_3px_rgba(35,71,232,0.16)] " +
   "disabled:bg-bg disabled:text-ink-3 disabled:cursor-not-allowed";
 
 function controlState(error?: boolean) {
@@ -353,7 +353,7 @@ export function Switch({
       >
         <span
           className={cn(
-            "absolute top-[3px] w-[18px] h-[18px] rounded-full bg-white shadow-sm transition-transform duration-[180ms] ease-[cubic-bezier(0.16,1,0.3,1)]",
+            "absolute top-[3px] w-[18px] h-[18px] rounded-full bg-surface shadow-sm transition-transform duration-[180ms] ease-[cubic-bezier(0.16,1,0.3,1)]",
             checked ? "translate-x-[3px] start-auto end-[3px]" : "start-[3px]"
           )}
           style={{ transform: checked ? "translateX(-21px)" : "none" }}
@@ -517,7 +517,7 @@ export function Tabs({
               "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold whitespace-nowrap cursor-pointer",
               "transition-[background-color,color,box-shadow] duration-[160ms] focus-visible:outline-2 focus-visible:outline-offset-2",
               isActive
-                ? "bg-white text-ink shadow-[var(--shadow-xs)]"
+                ? "bg-surface text-ink shadow-[var(--shadow-xs)]"
                 : "text-ink-2 hover:text-body hover:bg-white/60"
             )}
           >
@@ -527,7 +527,7 @@ export function Tabs({
               <span
                 className={cn(
                   "px-1.5 py-0.5 rounded-md text-[10px] font-bold",
-                  isActive ? "bg-primary-soft text-primary" : "bg-[#E4E7F0] text-ink-2"
+                  isActive ? "bg-primary-soft text-primary" : "bg-fill-strong text-ink-2"
                 )}
               >
                 {formatNumber(tab.count)}
@@ -548,7 +548,7 @@ const alertConfig = {
   success: { icon: CheckCircle2, cls: "bg-success-soft border-[rgba(25,168,120,0.22)] text-success-deep" },
   warning: { icon: AlertTriangle, cls: "bg-warning-soft border-[rgba(243,166,64,0.28)] text-warning-deep" },
   danger: { icon: AlertCircle, cls: "bg-danger-soft border-[rgba(228,85,101,0.22)] text-danger-deep" },
-  info: { icon: Info, cls: "bg-accent-soft border-[rgba(71,153,245,0.22)] text-[#2E7BC8]" },
+  info: { icon: Info, cls: "bg-accent-soft border-[rgba(71,153,245,0.22)] text-primary" },
 };
 
 export function Alert({
@@ -728,8 +728,11 @@ export function EmptyState({
         size === "sm" ? "px-6 py-10" : "px-8 py-16"
       )}
     >
-      <div className="w-14 h-14 rounded-2xl bg-primary-soft text-primary flex items-center justify-center mb-4">
-        <Icon className="w-7 h-7" aria-hidden="true" />
+      <div className="relative mb-5">
+        <div className="absolute inset-0 -m-3 rounded-[1.75rem] bg-primary-soft/60 rotate-6" aria-hidden="true" />
+        <div className="relative w-16 h-16 rounded-2xl bg-surface border border-line shadow-[var(--shadow-md)] text-primary flex items-center justify-center">
+          <Icon className="w-7 h-7" aria-hidden="true" />
+        </div>
       </div>
       <h3 className="text-base font-extrabold text-ink">{title}</h3>
       <p className="text-sm text-ink-2 mt-2 max-w-md leading-7">{description}</p>
@@ -811,7 +814,7 @@ export function Modal({
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-[70] flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center p-0 sm:p-4">
       <div
         className="absolute inset-0 bg-dark/55 backdrop-blur-[3px] anim-fade"
         onClick={onClose}
@@ -820,7 +823,7 @@ export function Modal({
       <div
         ref={panelRef}
         className={cn(
-          "relative w-full bg-white rounded-2xl border border-line shadow-[var(--shadow-xl)] overflow-hidden max-h-[90vh] flex flex-col anim-scale",
+          "relative w-full bg-surface rounded-t-3xl sm:rounded-2xl border border-line shadow-[var(--shadow-xl)] overflow-hidden max-h-[92dvh] sm:max-h-[90vh] flex flex-col anim-slide-up pb-[env(safe-area-inset-bottom)]",
           maxWidth
         )}
         role="dialog"
@@ -866,7 +869,7 @@ export function Drawer({
     <div className="fixed inset-0 z-[70]">
       <div className="absolute inset-0 bg-dark/55 anim-fade" onClick={onClose} aria-hidden="true" />
       <div
-        className="absolute inset-y-0 start-0 w-full max-w-md bg-white shadow-[var(--shadow-xl)] flex flex-col anim-slide-in"
+        className="absolute inset-y-0 start-0 w-full max-w-md bg-surface shadow-[var(--shadow-xl)] flex flex-col anim-slide-in"
         role="dialog"
         aria-modal="true"
         aria-label={title}
@@ -917,7 +920,7 @@ type ToastType = "success" | "error" | "info" | "warning";
 const toastConfig: Record<ToastType, { icon: React.ComponentType<{ className?: string }>; cls: string }> = {
   success: { icon: CheckCircle2, cls: "bg-success-soft border-[rgba(25,168,120,0.22)] text-success-deep" },
   error: { icon: AlertCircle, cls: "bg-danger-soft border-[rgba(228,85,101,0.22)] text-danger-deep" },
-  info: { icon: Info, cls: "bg-accent-soft border-[rgba(71,153,245,0.22)] text-[#2E7BC8]" },
+  info: { icon: Info, cls: "bg-accent-soft border-[rgba(71,153,245,0.22)] text-primary" },
   warning: { icon: AlertTriangle, cls: "bg-warning-soft border-[rgba(243,166,64,0.28)] text-warning-deep" },
 };
 
@@ -1086,7 +1089,7 @@ export function Pagination({
                 "min-w-[36px] h-9 px-2 rounded-lg text-xs font-bold cursor-pointer transition-colors",
                 p === page
                   ? "bg-primary text-white shadow-[var(--shadow-xs)]"
-                  : "bg-white border border-line text-body-2 hover:bg-bg"
+                  : "bg-surface border border-line text-body-2 hover:bg-bg"
               )}
             >
               {formatNumber(p)}
@@ -1184,7 +1187,7 @@ export function DataTable<T>({
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#F0F2F8]">
+          <tbody className="divide-y divide-divider">
             {rows.map((row) => (
               <tr
                 key={rowKey(row)}
@@ -1209,7 +1212,7 @@ export function DataTable<T>({
       </div>
 
       {/* Mobile card list — tables must remain usable, not just shrunk */}
-      <div className="md:hidden divide-y divide-[#F0F2F8]">
+      <div className="md:hidden divide-y divide-divider">
         {rows.map((row) => (
           <div key={rowKey(row)} className={cn("p-4", compact && "p-3")}>
             <div className="space-y-2.5">
@@ -1247,11 +1250,16 @@ export function PageHeader({
   eyebrow?: string;
 }) {
   return (
-    <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+    <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7 pb-5 border-b border-divider">
       <div className="min-w-0">
-        {eyebrow && <p className="text-eyebrow mb-1">{eyebrow}</p>}
+        {eyebrow && (
+          <p className="inline-flex items-center gap-1.5 text-[11px] font-bold text-primary bg-primary-soft rounded-full px-2.5 py-1 mb-2.5">
+            <span className="w-1.5 h-1.5 rounded-full bg-primary" aria-hidden="true" />
+            {eyebrow}
+          </p>
+        )}
         <h1 className="text-title">{title}</h1>
-        {subtitle && <p className="text-sm text-ink-2 mt-1.5 leading-7 max-w-2xl">{subtitle}</p>}
+        {subtitle && <p className="text-sm text-ink-2 mt-2 leading-7 max-w-2xl">{subtitle}</p>}
       </div>
       {actions && <div className="flex items-center gap-2.5 flex-wrap shrink-0">{actions}</div>}
     </div>
@@ -1303,10 +1311,11 @@ export function KpiCard({
   trend?: { direction: "up" | "down" | "flat"; label: string };
 }) {
   return (
-    <div className="surface-card p-5 flex items-start justify-between gap-4">
-      <div className="min-w-0">
+    <div className="surface-card relative overflow-hidden p-5 flex items-start justify-between gap-4 group">
+      <div className="absolute -top-12 -end-12 w-32 h-32 rounded-full bg-primary/5 blur-2xl transition-transform duration-500 group-hover:scale-125" aria-hidden="true" />
+      <div className="min-w-0 relative">
         <p className="text-xs font-bold text-ink-2">{label}</p>
-        <p className="text-[26px] leading-tight font-extrabold text-ink mt-2 tabular-nums tracking-tight">
+        <p className="text-[28px] leading-tight font-black text-ink mt-2.5 tabular-nums tracking-tight">
           {typeof value === "number" ? formatNumber(value) : value}
         </p>
         {hint && <p className="text-[11px] text-ink-3 mt-1.5 leading-5">{hint}</p>}
@@ -1327,7 +1336,7 @@ export function KpiCard({
       </div>
       <div
         className={cn(
-          "w-11 h-11 rounded-2xl flex items-center justify-center shrink-0",
+          "relative w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 ring-hairline",
           accentClass
         )}
       >

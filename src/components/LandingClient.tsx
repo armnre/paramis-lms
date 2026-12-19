@@ -320,7 +320,7 @@ function Pricing({ plans }: { plans: PublicPlan[] }) {
                       <li key={f} className="flex gap-2.5"><Check className={`w-4 h-4 mt-1 shrink-0 ${p.isPopular ? "text-accent" : "text-success"}`} /><span className="leading-7">{f}</span></li>
                     ))}
                   </ul>
-                  <Link href={`/register?plan=${p.code}`} className={`mt-8 h-11 rounded-xl grid place-items-center font-semibold transition ${p.isPopular ? "bg-white text-ink hover:bg-white/90" : "bg-ink text-white hover:opacity-90"}`}>
+                  <Link href={`/register?plan=${p.code}`} className={`mt-8 h-11 rounded-xl grid place-items-center font-semibold transition ${p.isPopular ? "bg-surface text-ink hover:bg-white/90" : "bg-ink text-white hover:opacity-90"}`}>
                     شروع با این پلن
                   </Link>
                 </div>
@@ -379,7 +379,7 @@ function FinalCta() {
             <p className="mt-3 text-white/80">ثبت‌نام آموزشگاه کمتر از دو دقیقه طول می‌کشد.</p>
           </div>
           <div className="flex flex-col sm:flex-row gap-3 shrink-0">
-            <Link href="/register" className="h-12 px-6 rounded-xl bg-white text-ink font-semibold inline-flex items-center justify-center gap-2 hover:bg-white/90 transition"><Sparkles className="w-4 h-4" />ساخت آموزشگاه</Link>
+            <Link href="/register" className="h-12 px-6 rounded-xl bg-surface text-ink font-semibold inline-flex items-center justify-center gap-2 hover:bg-white/90 transition"><Sparkles className="w-4 h-4" />ساخت آموزشگاه</Link>
             <Link href="/login" className="h-12 px-6 rounded-xl border border-white/30 font-semibold inline-flex items-center justify-center hover:bg-white/10 transition">ورود به حساب</Link>
           </div>
         </div>

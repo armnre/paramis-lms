@@ -60,7 +60,7 @@ export default function ForgotPasswordPage() {
                 value={identifier}
                 onChange={(e) => setIdentifier(e.target.value)}
                 placeholder="you@example.ir"
-                className="w-full ps-10 pe-4 py-2.5 rounded-xl border border-line bg-fill/60 focus:bg-white focus:border-blue-500 focus:outline-none text-sm text-left"
+                className="w-full ps-10 pe-4 py-2.5 rounded-xl border border-line bg-fill/60 focus:bg-surface focus:border-blue-500 focus:outline-none text-sm text-left"
               />
             </div>
           </div>

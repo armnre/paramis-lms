@@ -101,7 +101,7 @@ export default function ParamisAiPage() {
                       className={`px-3 py-2.5 rounded-xl text-xs font-bold border transition cursor-pointer ${
                         mode === m.id
                           ? "tenant-soft tenant-border"
-                          : "bg-white border-line text-ink-2 hover:bg-fill"
+                          : "bg-surface border-line text-ink-2 hover:bg-fill"
                       }`}
                     >
                       {m.label}
@@ -115,7 +115,7 @@ export default function ParamisAiPage() {
                 <select
                   value={courseId}
                   onChange={(e) => setCourseId(e.target.value)}
-                  className="w-full px-3 py-2.5 rounded-xl border border-line text-sm bg-white"
+                  className="w-full px-3 py-2.5 rounded-xl border border-line text-sm bg-surface"
                 >
                   {courses.map((c) => (
                     <option key={c.id} value={c.id}>{c.title}</option>

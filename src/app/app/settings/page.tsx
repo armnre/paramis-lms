@@ -153,7 +153,7 @@ export default function SettingsPage() {
             <select
               value={timezone}
               onChange={(e) => setTimezone(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-line text-sm bg-white"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-line text-sm bg-surface"
             >
               <option value="Asia/Tehran">Asia/Tehran (ایران)</option>
               <option value="Asia/Dubai">Asia/Dubai</option>

@@ -307,7 +307,7 @@ export default function AssignmentsPage() {
               required
               value={classId}
               onChange={(e) => setClassId(e.target.value)}
-              className="w-full px-3 py-2 rounded-xl border border-line text-sm bg-white"
+              className="w-full px-3 py-2 rounded-xl border border-line text-sm bg-surface"
             >
               {classesList.map((c) => (
                 <option key={c.id} value={c.id}>{c.title}</option>
@@ -421,7 +421,7 @@ export default function AssignmentsPage() {
                       {sub.attachmentName ? `فایل: ${sub.attachmentName}` : "پاسخ متنی"}
                     </span>
                   </div>
-                  <p className="text-xs text-ink-2 bg-white p-3 rounded-lg border border-line leading-relaxed">
+                  <p className="text-xs text-ink-2 bg-surface p-3 rounded-lg border border-line leading-relaxed">
                     {sub.answerText}
                   </p>
                   <div className="grid grid-cols-1 sm:grid-cols-4 gap-2">
@@ -433,13 +433,13 @@ export default function AssignmentsPage() {
                       value={gradeScores[sub.id] ?? (sub.score !== null ? String(sub.score) : "")}
                       onChange={(e) => setGradeScores((p) => ({ ...p, [sub.id]: e.target.value }))}
                       placeholder={`نمره از ${gradingFor.maxScore}`}
-                      className="px-3 py-2 rounded-lg border border-line bg-white text-xs"
+                      className="px-3 py-2 rounded-lg border border-line bg-surface text-xs"
                     />
                     <input
                       value={gradeFeedbacks[sub.id] ?? sub.feedback}
                       onChange={(e) => setGradeFeedbacks((p) => ({ ...p, [sub.id]: e.target.value }))}
                       placeholder="بازخورد استاد..."
-                      className="sm:col-span-2 px-3 py-2 rounded-lg border border-line bg-white text-xs"
+                      className="sm:col-span-2 px-3 py-2 rounded-lg border border-line bg-surface text-xs"
                     />
                     <button
                       onClick={() => handleGrade(gradingFor.id, sub)}

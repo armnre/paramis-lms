@@ -87,7 +87,7 @@ export default function LoginPage() {
               }}
             >
               <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/10 text-white/80 text-[11px] font-bold mb-6">
-                <Sparkles className="w-3.5 h-3.5 text-[#9CC3FF]" aria-hidden="true" />
+                <Sparkles className="w-3.5 h-3.5 text-accent" aria-hidden="true" />
                 پلتفرم ابری چندسازمانی آموزش
               </div>
 
@@ -109,7 +109,7 @@ export default function LoginPage() {
                   "داشبورد اختصاصی دانشجو، استاد و مدیر سازمان",
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-3">
-                    <div className="w-6 h-6 rounded-full bg-primary/25 text-[#9CC3FF] flex items-center justify-center shrink-0 mt-0.5">
+                    <div className="w-6 h-6 rounded-full bg-primary/25 text-accent flex items-center justify-center shrink-0 mt-0.5">
                       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                         <path
                           d="M20 6L9 17l-5-5"

@@ -59,7 +59,7 @@ export default function StatusPage() {
 
   return (
     <div className="min-h-screen bg-fill">
-      <header className="bg-white border-b border-line/80">
+      <header className="bg-surface border-b border-line/80">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           <Link href="/">
             <ParamisLogo subtitle="وضعیت سرویس و نقشه راه" />

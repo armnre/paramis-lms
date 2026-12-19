@@ -513,7 +513,7 @@ export default function UsersPage() {
               value={bulkText}
               onChange={(e) => setBulkText(e.target.value)}
               placeholder={`زهرا صادقی, zahra@example.ir, student\nدکتر مهدی باقری, bagheri@example.ir, instructor`}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-line bg-white text-xs leading-7 focus:outline-none focus:border-primary focus:shadow-[0_0_0_3px_rgba(30, 111, 241,0.16)]"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-line bg-surface text-xs leading-7 focus:outline-none focus:border-primary focus:shadow-[0_0_0_3px_rgba(35,71,232,0.16)]"
             />
           </Field>
           <div className="flex justify-end gap-2.5">

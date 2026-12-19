@@ -45,7 +45,7 @@ export function BbbHealthCard() {
   ];
 
   return (
-    <section className="surface-card bg-white border border-line p-5 sm:p-6" aria-live="polite">
+    <section className="surface-card bg-surface border border-line p-5 sm:p-6" aria-live="polite">
       <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
         <div className="flex items-center gap-3 min-w-0">
           <div className={`w-11 h-11 rounded-2xl flex items-center justify-center ${healthy ? "bg-success-soft text-success" : "bg-warning-soft text-warning-deep"}`}>

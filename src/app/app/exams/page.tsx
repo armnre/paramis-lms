@@ -471,7 +471,7 @@ export default function ExamsPage() {
                       <label
                         key={opt}
                         className={`flex items-center gap-3 p-3.5 min-h-[48px] rounded-xl border cursor-pointer transition-colors ${
-                          checked ? "border-primary bg-primary-soft" : "border-line bg-white hover:border-line-strong"
+                          checked ? "border-primary bg-primary-soft" : "border-line bg-surface hover:border-line-strong"
                         }`}
                       >
                         <input
@@ -494,7 +494,7 @@ export default function ExamsPage() {
                   value={answers[q.id] ?? ""}
                   onChange={(e) => setAnswer(q.id, e.target.value.slice(0, 2000))}
                   placeholder="پاسخ خود را با جزئیات بنویسید..."
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-line bg-white text-sm leading-7 focus:outline-none focus:border-primary"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-line bg-surface text-sm leading-7 focus:outline-none focus:border-primary"
                 />
               ) : (
                 <Input

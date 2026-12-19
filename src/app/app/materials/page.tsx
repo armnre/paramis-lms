@@ -392,7 +392,7 @@ export default function MaterialsPage() {
               rows={4}
               value={contentBody}
               onChange={(e) => setContentBody(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-line bg-white text-sm leading-7 focus:outline-none focus:border-primary"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-line bg-surface text-sm leading-7 focus:outline-none focus:border-primary"
             />
           </Field>
           <label className="flex items-center gap-2 text-xs font-medium text-body cursor-pointer">

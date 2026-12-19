@@ -148,13 +148,13 @@ export default function BillingPage() {
           <div className="inline-flex p-1 rounded-xl bg-slate-200/70 text-xs font-bold">
             <button
               onClick={() => setCycle("monthly")}
-              className={`px-3 py-1.5 rounded-lg cursor-pointer ${cycle === "monthly" ? "bg-white text-ink shadow-sm" : "text-ink-2"}`}
+              className={`px-3 py-1.5 rounded-lg cursor-pointer ${cycle === "monthly" ? "bg-surface text-ink shadow-sm" : "text-ink-2"}`}
             >
               ماهانه
             </button>
             <button
               onClick={() => setCycle("yearly")}
-              className={`px-3 py-1.5 rounded-lg cursor-pointer ${cycle === "yearly" ? "bg-white text-ink shadow-sm" : "text-ink-2"}`}
+              className={`px-3 py-1.5 rounded-lg cursor-pointer ${cycle === "yearly" ? "bg-surface text-ink shadow-sm" : "text-ink-2"}`}
             >
               سالانه
             </button>

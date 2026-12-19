@@ -171,7 +171,7 @@ export default function CoursesPage() {
                     {m.topics.map((tp) => (
                       <span
                         key={tp}
-                        className="text-[11px] px-2 py-0.5 rounded-md bg-white border border-line text-ink-2"
+                        className="text-[11px] px-2 py-0.5 rounded-md bg-surface border border-line text-ink-2"
                       >
                         {tp}
                       </span>
@@ -233,7 +233,7 @@ export default function CoursesPage() {
               <select
                 value={leadInstructorId}
                 onChange={(e) => setLeadInstructorId(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl border border-line text-sm bg-white"
+                className="w-full px-3 py-2 rounded-xl border border-line text-sm bg-surface"
               >
                 <option value="">انتخاب خودکار (خودم)</option>
                 {instructors.map((i) => (
@@ -248,7 +248,7 @@ export default function CoursesPage() {
               <select
                 value={coverImage}
                 onChange={(e) => setCoverImage(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl border border-line text-sm bg-white"
+                className="w-full px-3 py-2 rounded-xl border border-line text-sm bg-surface"
               >
                 <option value="/images/course-ai.jpg">کاور هوش مصنوعی و داده</option>
                 <option value="/images/course-web.jpg">کاور مهندسی نرم‌افزار و وب</option>

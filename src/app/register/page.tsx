@@ -143,7 +143,7 @@ export default function RegisterTenantPage() {
                 <select
                   value={planCode}
                   onChange={(e) => setPlanCode(e.target.value as "starter" | "professional" | "enterprise")}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-line text-sm bg-white focus:outline-none focus:border-blue-500"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-line text-sm bg-surface focus:outline-none focus:border-blue-500"
                 >
                   <option value="starter">پلن شروع (Starter) — تا ۸۰ کاربر، ۱ اتاق</option>
                   <option value="professional">پلن حرفه‌ای (Professional) — تا ۳۵۰ کاربر، ۲ اتاق + AI</option>
@@ -155,7 +155,7 @@ export default function RegisterTenantPage() {
                 <select
                   value={billingCycle}
                   onChange={(e) => setBillingCycle(e.target.value as "monthly" | "yearly")}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-line text-sm bg-white focus:outline-none focus:border-blue-500"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-line text-sm bg-surface focus:outline-none focus:border-blue-500"
                 >
                   <option value="monthly">ماهانه (شامل دوره آزمایشی)</option>
                   <option value="yearly">سالانه (۲ ماه تخفیف ویژه)</option>

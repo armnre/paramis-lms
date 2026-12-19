@@ -293,7 +293,7 @@ function ClassroomInner() {
     return (
       <div className="min-h-screen bg-dark text-white flex items-center justify-center p-4">
         <div className="text-center space-y-5 anim-fade">
-          <div className="w-14 h-14 rounded-2xl bg-primary/20 text-[#9CC3FF] flex items-center justify-center mx-auto">
+          <div className="w-14 h-14 rounded-2xl bg-primary/20 text-accent flex items-center justify-center mx-auto">
             <Loader2 className="w-7 h-7 animate-spin" aria-hidden="true" />
           </div>
           <div>
@@ -517,7 +517,7 @@ function ClassroomInner() {
             <h1 className="text-xs sm:text-sm font-bold truncate">{session?.title}</h1>
             <p className="text-[10px] text-white/45 truncate">
               {session?.classTitle} · نقش:{" "}
-              <span className="text-[#9CC3FF] font-bold">
+              <span className="text-accent font-bold">
                 {roomRole === "moderator" ? "مدیر جلسه (Moderator)" : "شرکت‌کننده (Attendee)"}
               </span>
               {checksum && <span className="hidden md:inline font-mono ms-2">· sig:{checksum}</span>}
@@ -548,7 +548,7 @@ function ClassroomInner() {
             <button
               onClick={() => setSideTab("chat")}
               className={`py-3 flex items-center justify-center gap-1.5 cursor-pointer transition-colors ${
-                sideTab === "chat" ? "text-[#9CC3FF] border-b-2 border-primary bg-white/[0.04]" : "text-white/45 hover:text-white/70"
+                sideTab === "chat" ? "text-accent border-b-2 border-primary bg-white/[0.04]" : "text-white/45 hover:text-white/70"
               }`}
             >
               <MessageSquare className="w-3.5 h-3.5" aria-hidden="true" />
@@ -557,7 +557,7 @@ function ClassroomInner() {
             <button
               onClick={() => setSideTab("users")}
               className={`py-3 flex items-center justify-center gap-1.5 cursor-pointer transition-colors ${
-                sideTab === "users" ? "text-[#9CC3FF] border-b-2 border-primary bg-white/[0.04]" : "text-white/45 hover:text-white/70"
+                sideTab === "users" ? "text-accent border-b-2 border-primary bg-white/[0.04]" : "text-white/45 hover:text-white/70"
               }`}
             >
               <Users className="w-3.5 h-3.5" aria-hidden="true" />
@@ -654,7 +654,7 @@ function ClassroomInner() {
           )}
 
           {/* Presentation canvas (Smart Room mode) */}
-          <div className={`${externalUrl ? "hidden" : "flex"} flex-1 rounded-2xl bg-white text-ink p-5 sm:p-12 flex-col justify-between shadow-[var(--shadow-xl)] min-h-[320px]`}>
+          <div className={`${externalUrl ? "hidden" : "flex"} flex-1 rounded-2xl bg-surface text-ink p-5 sm:p-12 flex-col justify-between shadow-[var(--shadow-xl)] min-h-[320px]`}>
             <div className="flex items-center justify-between text-xs text-ink-2 border-b border-divider pb-4">
               <span className="font-bold text-primary">{session?.courseTitle}</span>
               <span>
@@ -758,7 +758,7 @@ function ClassroomInner() {
               {roomRole === "moderator" && (
                 <button
                   onClick={handleEndSession}
-                  className="px-4 h-10 rounded-xl bg-danger hover:bg-[#D84253] text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+                  className="px-4 h-10 rounded-xl bg-danger hover:bg-danger-deep text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors"
                 >
                   <Square className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
                   <span className="hidden sm:inline">پایان جلسه و ذخیره ضبط</span>

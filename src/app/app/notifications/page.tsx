@@ -90,7 +90,7 @@ export default function NotificationsPage() {
           <>
             <button
               onClick={markAllRead}
-              className="bg-white border border-line px-3.5 py-2.5 rounded-xl text-xs font-bold text-ink-2 inline-flex items-center gap-1.5 cursor-pointer"
+              className="bg-surface border border-line px-3.5 py-2.5 rounded-xl text-xs font-bold text-ink-2 inline-flex items-center gap-1.5 cursor-pointer"
             >
               <CheckCheck className="w-4 h-4" />
               <span>خواندن همه</span>
@@ -179,7 +179,7 @@ export default function NotificationsPage() {
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label className="block text-xs font-bold text-ink-2 mb-1">مخاطبان</label>
-              <select value={targetRole} onChange={(e) => setTargetRole(e.target.value)} className="w-full px-3 py-2 rounded-xl border border-line text-sm bg-white">
+              <select value={targetRole} onChange={(e) => setTargetRole(e.target.value)} className="w-full px-3 py-2 rounded-xl border border-line text-sm bg-surface">
                 <option value="all">همه اعضای سازمان</option>
                 <option value="student">فقط دانشجویان</option>
                 <option value="instructor">فقط اساتید</option>
@@ -187,7 +187,7 @@ export default function NotificationsPage() {
             </div>
             <div>
               <label className="block text-xs font-bold text-ink-2 mb-1">کانال ارسال</label>
-              <select value={channel} onChange={(e) => setChannel(e.target.value)} className="w-full px-3 py-2 rounded-xl border border-line text-sm bg-white">
+              <select value={channel} onChange={(e) => setChannel(e.target.value)} className="w-full px-3 py-2 rounded-xl border border-line text-sm bg-surface">
                 <option value="in_app">اعلان داخل سامانه</option>
                 <option value="email">ایمیل + سامانه</option>
                 <option value="sms">پیامک + سامانه</option>

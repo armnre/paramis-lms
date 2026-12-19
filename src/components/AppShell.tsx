@@ -516,7 +516,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     "transition-colors duration-[140ms]",
                     "px-2.5 py-2",
                     isActive
-                      ? "bg-surface text-ink font-semibold shadow-[var(--shadow-xs)] ring-1 ring-line"
+                      ? "bg-surface text-ink font-bold shadow-[var(--shadow-sm)] ring-1 ring-line before:absolute before:inset-y-2 before:-start-2.5 before:w-[3px] before:rounded-full before:bg-[var(--tenant-accent)]"
                       : "text-body-2 hover:bg-fill-hover hover:text-ink"
                   )}
                 >
@@ -561,7 +561,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         {/* Desktop sidebar (RTL start) */}
         <aside
           className={cn(
-            "hidden lg:flex flex-col shrink-0 sticky top-0 h-screen z-20 bg-fill border-e border-line transition-[width] duration-[220ms] ease-[cubic-bezier(0.16,1,0.3,1)]",
+            "hidden lg:flex flex-col shrink-0 sticky top-0 h-screen z-20 bg-surface-2/80 backdrop-blur-xl border-e border-line transition-[width] duration-[220ms] ease-[cubic-bezier(0.16,1,0.3,1)]",
             collapsed ? "w-[76px]" : "w-[268px]"
           )}
         >
@@ -624,7 +624,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               {tenantMenuOpen && me.memberships.length > 1 && (
                 <div
                   role="menu"
-                  className="absolute inset-x-3 top-[calc(100%-4px)] z-50 bg-white border border-line rounded-xl shadow-[var(--shadow-lg)] p-1.5 space-y-1 anim-scale"
+                  className="absolute inset-x-3 top-[calc(100%-4px)] z-50 bg-surface border border-line rounded-xl shadow-[var(--shadow-lg)] p-1.5 space-y-1 anim-scale"
                 >
                   <p className="px-2.5 py-1.5 text-[10px] font-bold text-ink-3">
                     تغییر سازمان فعال ({formatNumber(me.memberships.length)} عضویت)
@@ -683,7 +683,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 )}
                 title="پنل مدیر کل پلتفرم"
               >
-                <ShieldCheck className="w-4 h-4 text-[#9CC3FF]" aria-hidden="true" />
+                <ShieldCheck className="w-4 h-4 text-accent" aria-hidden="true" />
                 {!collapsed && <span>پنل مدیر کل پلتفرم</span>}
               </Link>
             )}
@@ -710,7 +710,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               onClick={() => setMobileOpen(false)}
               aria-hidden="true"
             />
-            <div className="absolute inset-y-0 end-0 w-[288px] max-w-[86vw] bg-white shadow-[var(--shadow-xl)] flex flex-col anim-slide-in">
+            <div className="absolute inset-y-0 end-0 w-[288px] max-w-[86vw] bg-surface shadow-[var(--shadow-xl)] flex flex-col anim-slide-in">
               <div className="h-16 px-4 flex items-center justify-between border-b border-divider">
                 <ParamisLogo size={32} accent={accent} subtitle={tenant?.slug} />
                 <IconButton icon={X} label="بستن منو" size="sm" onClick={() => setMobileOpen(false)} />
@@ -735,7 +735,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <div className="p-3 border-t border-divider">
                 <button
                   onClick={handleLogout}
-                  className="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-danger-soft text-danger text-xs font-bold hover:bg-[#FBDCDF] transition-colors cursor-pointer"
+                  className="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-danger-soft text-danger text-xs font-bold hover:bg-danger-soft/70 transition-colors cursor-pointer"
                 >
                   <LogOut className="w-4 h-4" aria-hidden="true" />
                   <span>خروج از حساب</span>
@@ -748,7 +748,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         {/* Main column */}
         <div className="flex-1 min-w-0 flex flex-col">
           {/* Topbar */}
-          <header className="h-14 bg-bg/80 backdrop-blur-xl border-b border-line sticky top-0 z-30 px-4 sm:px-6 flex items-center justify-between gap-3">
+          <header className="h-16 glass border-b border-line sticky top-0 z-30 px-4 sm:px-6 flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 min-w-0">
               <IconButton icon={Menu} label="باز کردن منو" onClick={() => setMobileOpen(true)} className="lg:hidden" />
               <IconButton
@@ -843,7 +843,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 {profileMenuOpen && (
                   <div
                     role="menu"
-                    className="absolute top-full mt-2 end-0 w-[min(15rem,calc(100vw-2rem))] bg-white border border-line rounded-xl shadow-[var(--shadow-lg)] p-1.5 z-50 anim-scale"
+                    className="absolute top-full mt-2 end-0 w-[min(15rem,calc(100vw-2rem))] bg-surface border border-line rounded-xl shadow-[var(--shadow-lg)] p-1.5 z-50 anim-scale"
                   >
                     <div className="px-3 py-2.5 border-b border-divider mb-1">
                       <p className="text-xs font-bold text-ink truncate">{me.user.fullName}</p>
@@ -910,7 +910,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
         {/* Mobile bottom nav */}
         <nav
-          className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-surface/90 backdrop-blur-xl border-t border-line px-2 pt-1.5 pb-[calc(0.375rem+env(safe-area-inset-bottom))] grid grid-flow-col auto-cols-fr"
+          className="lg:hidden fixed bottom-3 inset-x-3 z-40 glass rounded-[1.75rem] border border-line shadow-[var(--shadow-lg)] px-2 pt-1.5 pb-1.5 mb-[env(safe-area-inset-bottom)] grid grid-flow-col auto-cols-fr"
           aria-label="ناوبری سریع موبایل"
         >
           {bottomNavItems.map((item) => {
@@ -927,7 +927,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   isActive ? "text-ink" : "text-ink-3 hover:text-ink-2"
                 )}
               >
-                <span className={cn("grid place-items-center w-11 h-7 rounded-full transition-colors", isActive && "bg-primary-soft text-primary")}>
+                <span className={cn("grid place-items-center w-11 h-7 rounded-full transition-colors", isActive && "bg-primary text-white shadow-[var(--shadow-md)]")}>
                   <Icon className="w-[20px] h-[20px]" aria-hidden="true" />
                 </span>
                 <span className="truncate max-w-full px-1">{item.label.split(" ")[0]}</span>

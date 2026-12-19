@@ -94,7 +94,7 @@ export function PwaRegister() {
         <div className="pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-2xl bg-ink text-white text-sm shadow-[var(--shadow-xl)]">
           <RefreshCw className="w-4 h-4 shrink-0" />
           <span className="flex-1">نسخه جدید پارامیس آماده است.</span>
-          <button onClick={() => waiting.postMessage("SKIP_WAITING")} className="px-3 h-8 rounded-lg bg-white text-ink font-semibold">به‌روزرسانی</button>
+          <button onClick={() => waiting.postMessage("SKIP_WAITING")} className="px-3 h-8 rounded-lg bg-surface text-ink font-semibold">به‌روزرسانی</button>
         </div>
       )}
       {showInstall && (
