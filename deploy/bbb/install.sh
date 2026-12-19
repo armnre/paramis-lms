@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
+# NOTE: for a DEDICATED BBB server only. On the shared Paramis server use deploy/bbb-docker/install-bbb-docker.sh
 # Paramis × BigBlueButton 3.0 — one-shot server setup.
 # Usage (as root on a clean Ubuntu 22.04 server with a domain pointed at it):
 #   sudo bash install.sh bbb.example.com admin@example.com
 set -euo pipefail
 DOMAIN="${1:?domain required, e.g. bbb.example.com}"
-EMAIL="${2:?email required for Let's Encrypt}"
+EMAIL="${2:?email required for Lets Encrypt}"
 
 echo "==> Pre-flight checks"
 . /etc/os-release

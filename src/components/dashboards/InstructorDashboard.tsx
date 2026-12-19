@@ -90,7 +90,7 @@ export function InstructorDashboard() {
             value: data.kpis.classesCount,
             hint: `در ${formatNumber(data.kpis.coursesCount)} دوره آموزشی`,
             icon: GraduationCap,
-            tone: "#1E6FF1",
+            tone: "#2F5BEA",
             bg: "#EAF2FF",
             href: "/app/classes",
           },
@@ -149,7 +149,7 @@ export function InstructorDashboard() {
         />
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
           {[
-            { label: "زمان‌بندی جلسه جدید", href: "/app/sessions", icon: Radio, tone: "#1E6FF1" },
+            { label: "زمان‌بندی جلسه جدید", href: "/app/sessions", icon: Radio, tone: "#2F5BEA" },
             { label: "تعریف تکلیف", href: "/app/assignments", icon: FileText, tone: "#F3A640" },
             { label: "ساخت آزمون", href: "/app/exams", icon: CheckSquare, tone: "#0EA5E9" },
             { label: "ارسال اطلاعیه", href: "/app/notifications", icon: Megaphone, tone: "#19A878" },

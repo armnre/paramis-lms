@@ -450,7 +450,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const role = me.activeMembership?.role ?? "student";
   const customPerms = me.activeMembership?.customPermissions ?? [];
   const kind = getWorkspaceKind(role);
-  const accent = tenant?.brandColor || "#1E6FF1";
+  const accent = tenant?.brandColor || "#2F5BEA";
 
   const navGroups = buildNavGroups(me, kind, role, customPerms);
   const activeItem = navGroups

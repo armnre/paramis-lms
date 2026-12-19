@@ -38,7 +38,7 @@ const DEMO_ACCOUNTS = [
     email: "owner-a@paramistech.ir",
     badge: "academy-a",
     icon: Building2,
-    tint: "#1E6FF1",
+    tint: "#2F5BEA",
   },
   {
     label: "مالک آموزشگاه آتیه",
@@ -54,7 +54,7 @@ const DEMO_ACCOUNTS = [
     email: "instructor@paramistech.ir",
     badge: "Instructor",
     icon: UserCheck,
-    tint: "#12B3A8",
+    tint: "#0F9F8F",
   },
   {
     label: "دانشجوی دوره",

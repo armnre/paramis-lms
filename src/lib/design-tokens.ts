@@ -17,7 +17,7 @@ export const palette = {
   darkSurface: "#0F2442",
 
   // Brand
-  primary: "#1E6FF1",
+  primary: "#2F5BEA",
   primaryHover: "#1558C7",
   primarySoft: "#EAF2FF",
   secondary: "#12B3A8",

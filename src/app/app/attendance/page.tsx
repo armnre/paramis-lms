@@ -35,6 +35,12 @@ interface AttRow {
   joinCount: number;
   lateMinutes: number;
   absenceReason: string;
+  chatCount?: number;
+  talkSeconds?: number;
+  raiseHandCount?: number;
+  pollVotes?: number;
+  participationScore?: number;
+  source?: string;
 }
 
 const PAGE_SIZE = 12;
@@ -210,6 +216,26 @@ export default function AttendancePage() {
             </p>
           </div>
         ),
+      },
+      {
+        key: "participation",
+        header: "مشارکت",
+        render: (r) =>
+          r.source === "bbb" ? (
+            <div className="min-w-[120px]">
+              <div className="flex items-center gap-2">
+                <div className="h-1.5 flex-1 rounded-full bg-track overflow-hidden">
+                  <div className="h-full bg-primary rounded-full" style={{ width: `${r.participationScore ?? 0}%` }} />
+                </div>
+                <span className="text-xs font-bold text-ink tabular-nums">{formatNumber(r.participationScore ?? 0)}</span>
+              </div>
+              <p className="text-[10px] text-ink-3 mt-1">
+                {formatNumber(r.chatCount ?? 0)} چت · {formatNumber(Math.round((r.talkSeconds ?? 0) / 60))} دقیقه صحبت · {formatNumber(r.raiseHandCount ?? 0)} دست‌بالا
+              </p>
+            </div>
+          ) : (
+            <span className="text-[11px] text-ink-3">پس از پایان کلاس</span>
+          ),
       },
       {
         key: "actions",

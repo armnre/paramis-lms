@@ -80,7 +80,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ) => {
     const primaryColors =
       variant === "primary"
-        ? "bg-[var(--tenant-accent,#1E6FF1)] hover:bg-primary-hover"
+        ? "bg-primary hover:bg-primary-hover"
         : "";
     return (
       <button
@@ -348,7 +348,7 @@ export function Switch({
         className={cn(
           "relative w-11 h-6 rounded-full transition-colors duration-[180ms] cursor-pointer shrink-0",
           "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)]",
-          checked ? "bg-[var(--tenant-accent,#1E6FF1)]" : "bg-line-strong"
+          checked ? "bg-primary" : "bg-line-strong"
         )}
       >
         <span
@@ -696,7 +696,7 @@ export function IndeterminateBar({ label }: { label?: string }) {
       {label && <p className="text-xs text-ink-2 mb-2">{label}</p>}
       <div className="h-1.5 w-full rounded-full bg-track overflow-hidden">
         <div
-          className="h-full rounded-full bg-[var(--tenant-accent,#1E6FF1)]"
+          className="h-full rounded-full bg-primary"
           style={{ animation: "px-indeterminate 1.2s ease-in-out infinite" }}
         />
       </div>
@@ -1085,7 +1085,7 @@ export function Pagination({
               className={cn(
                 "min-w-[36px] h-9 px-2 rounded-lg text-xs font-bold cursor-pointer transition-colors",
                 p === page
-                  ? "bg-[var(--tenant-accent,#1E6FF1)] text-white shadow-[var(--shadow-xs)]"
+                  ? "bg-primary text-white shadow-[var(--shadow-xs)]"
                   : "bg-white border border-line text-body-2 hover:bg-bg"
               )}
             >

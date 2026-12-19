@@ -408,6 +408,13 @@ export const attendanceRecords = pgTable(
     lateMinutes: integer("late_minutes").notNull().default(0),
     earlyLeaveMinutes: integer("early_leave_minutes").notNull().default(0),
     absenceReason: text("absence_reason").notNull().default(""),
+    // Participation, filled from BigBlueButton's learning-analytics callback
+    chatCount: integer("chat_count").notNull().default(0),
+    talkSeconds: integer("talk_seconds").notNull().default(0),
+    raiseHandCount: integer("raise_hand_count").notNull().default(0),
+    pollVotes: integer("poll_votes").notNull().default(0),
+    participationScore: integer("participation_score").notNull().default(0),
+    source: text("source").notNull().default("platform"), // platform | bbb
     adjustedBy: uuid("adjusted_by").references(() => users.id, { onDelete: "set null" }),
     updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
   },

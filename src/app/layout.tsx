@@ -1,22 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { Vazirmatn, JetBrains_Mono } from "next/font/google";
+import "@fontsource-variable/vazirmatn";
 import { PwaRegister } from "@/components/PwaRegister";
 import "./globals.css";
 
-const vazirmatn = Vazirmatn({
-  subsets: ["arabic", "latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-vazirmatn",
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-mono",
-  display: "swap",
-});
+const vazirmatn = { variable: "" };
+const jetbrainsMono = { variable: "" };
 
 export const metadata: Metadata = {
   title: "PARAMIS LMS | پلتفرم ابری چندسازمانی مدیریت آموزش",
@@ -42,7 +31,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#1E6FF1",
+  themeColor: "#2F5BEA",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

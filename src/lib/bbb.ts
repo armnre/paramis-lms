@@ -122,7 +122,7 @@ export async function createBbbMeeting(params: {
     guestPolicy: params.guestPolicy ?? "ALWAYS_ACCEPT",
     welcome: `به کلاس «${params.name}» در پارامیس خوش آمدید 👋`,
     bannerText: "Paramis LMS — کلاس آنلاین",
-    bannerColor: "#1E6FF1",
+    bannerColor: "#2F5BEA",
     logo: base ? `${base}/icons/icon-192.png` : undefined,
     logoutURL: base ? `${base}/app/sessions${params.sessionId ? `?ended=${params.sessionId}` : ""}` : undefined,
     muteOnStart: true,
@@ -131,6 +131,8 @@ export async function createBbbMeeting(params: {
     "meta_tenant-id": params.tenantId,
     "meta_bbb-origin": "Paramis",
     "meta_bbb-origin-server-name": "paramis-lms",
+    "meta_analytics-callback-url": base ? `${base}/api/v1/bbb/analytics` : undefined,
+    learningDashboardEnabled: true,
   });
   return { ok: r.ok, checksum: r.checksum, mode: r.mode };
 }
@@ -177,9 +179,9 @@ function paramisClientSettings(role: "moderator" | "attendee"): Record<string, s
     "userdata-bbb_preferred_camera_profile": "low",
     "userdata-bbb_mirror_own_webcam": "true",
     "userdata-bbb_custom_style": [
-      ":root{--color-primary:#1E6FF1;--color-brand:#1E6FF1}",
+      ":root{--color-primary:#2F5BEA;--color-brand:#2F5BEA}",
       "body{font-family:Vazirmatn,Tahoma,sans-serif}",
-      "button[class*='primary']{background:#1E6FF1!important;border-color:#1E6FF1!important}",
+      "button[class*='primary']{background:#2F5BEA!important;border-color:#2F5BEA!important}",
     ].join(""),
   };
 }

@@ -9,17 +9,17 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
-  --font-sans: var(--font-vazirmatn), "Vazirmatn", "Tahoma", system-ui, sans-serif;
-  --font-mono: var(--font-mono), "JetBrains Mono", ui-monospace, monospace;
+  --font-sans: "Vazirmatn Variable", "Vazirmatn", "Tahoma", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
 @theme {
 
   /* Brand */
-  --color-primary: #1E6FF1;
-  --color-primary-hover: #1558C7;
-  --color-primary-soft: #EAF2FF;
-  --color-secondary: #12B3A8;
+  --color-primary: #2F5BEA;
+  --color-primary-hover: #2449C4;
+  --color-primary-soft: #EEF2FD;
+  --color-secondary: #0F9F8F;
   --color-accent: #0EA5E9;
 
   /* Semantic */
@@ -28,17 +28,17 @@
   --color-danger: #e45565;
 
   /* Neutrals */
-  --color-bg: #F5F8FC;
+  --color-bg: #FAFAF9;
   --color-surface: #ffffff;
-  --color-ink: #171a2b;
-  --color-ink-2: #697087;
-  --color-ink-3: #9aa1b4;
-  --color-border: #e8eaf2;
-  --color-dark: #0A1A30;
+  --color-ink: #1C1C1E;
+  --color-ink-2: #6B6B73;
+  --color-ink-3: #A1A1AA;
+  --color-border: #EBEBEA;
+  --color-dark: #141416;
 
   /* Extended semantic scale (see src/lib/design-tokens.ts) */
-  --color-primary-hover: #1558C7;
-  --color-primary-soft: #EAF2FF;
+  --color-primary-hover: #2449C4;
+  --color-primary-soft: #EEF2FD;
   --color-success: #19a878;
   --color-success-soft: #e6f6f0;
   --color-success-deep: #0f7a58;
@@ -52,38 +52,38 @@
   --color-accent-soft: #E6F7FD;
 
   /* Surface / line scale */
-  --color-surface-2: #fbfbfe;
-  --color-fill: #f2f4f9;
-  --color-fill-hover: #e8ebf3;
+  --color-surface-2: #FCFCFB;
+  --color-fill: #F4F4F3;
+  --color-fill-hover: #ECECEA;
   --color-fill-strong: #dde1ec;
-  --color-line: #e8eaf2;
-  --color-line-strong: #d6dae6;
-  --color-divider: #f0f2f8;
+  --color-line: #EBEBEA;
+  --color-line-strong: #DCDCDA;
+  --color-divider: #F1F1EF;
   --color-track: #edeff6;
 
   /* Text scale */
-  --color-body: #333a4f;
-  --color-body-2: #525b75;
+  --color-body: #2E2E33;
+  --color-body-2: #55555D;
   --color-body-3: #8a92a6;
   --color-body-4: #c3c9d6;
 }
 
 :root {
-  --tenant-accent: #1E6FF1;
+  --tenant-accent: #2F5BEA;
 
   /* Elevation */
   --shadow-xs: 0 1px 2px rgba(23, 26, 43, 0.05);
-  --shadow-sm: 0 1px 3px rgba(23, 26, 43, 0.06), 0 4px 12px -6px rgba(23, 26, 43, 0.06);
-  --shadow-md: 0 2px 6px rgba(23, 26, 43, 0.06), 0 12px 28px -12px rgba(23, 26, 43, 0.12);
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.04), 0 0 0 1px rgba(0,0,0,0.03);
+  --shadow-md: 0 1px 3px rgba(0,0,0,0.05), 0 6px 16px -8px rgba(0,0,0,0.08);
   --shadow-lg: 0 8px 32px -8px rgba(23, 26, 43, 0.16);
   --shadow-xl: 0 20px 48px -16px rgba(23, 26, 43, 0.22);
 
   /* Radius */
   --radius-xs: 0.375rem;
   --radius-sm: 0.5rem;
-  --radius-md: 0.875rem;
-  --radius-lg: 1.25rem;
-  --radius-xl: 1.25rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1rem;
   --radius-pill: 9999px;
 
   /* Motion */
@@ -381,8 +381,8 @@ body { background:
   var(--color-bg); background-attachment: fixed; }
 .surface-card { border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); transition: box-shadow .2s ease, transform .2s ease; }
 .surface-card:hover { box-shadow: var(--shadow-md); }
-.brand-gradient { background-image: linear-gradient(135deg, #1E6FF1 0%, #0EA5E9 55%, #12B3A8 100%); }
-.text-gradient { background-image: linear-gradient(135deg, #1E6FF1, #12B3A8); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.brand-gradient { background-image: linear-gradient(135deg, #2F5BEA 0%, #0EA5E9 55%, #0F9F8F 100%); }
+.text-gradient { background-image: linear-gradient(135deg, #2F5BEA, #0F9F8F); -webkit-background-clip: text; background-clip: text; color: transparent; }
 ::selection { background: rgba(30,111,241,0.16); color: #0A1A30; }
 
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
@@ -439,8 +439,8 @@ body { background:
   --color-slate-700: #C3CCDF;
   --color-slate-800: #DCE3F0;
   --color-slate-900: #E8EDF7;
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
-  --shadow-md: 0 8px 24px -10px rgba(0, 0, 0, 0.6);
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.04), 0 0 0 1px rgba(0,0,0,0.03);
+  --shadow-md: 0 1px 3px rgba(0,0,0,0.05), 0 6px 16px -8px rgba(0,0,0,0.08);
   --shadow-lg: 0 16px 40px -12px rgba(0, 0, 0, 0.7);
   --shadow-xl: 0 24px 56px -16px rgba(0, 0, 0, 0.8);
 }

@@ -102,7 +102,7 @@ export function StudentDashboard() {
             <div className="flex items-start gap-4 min-w-0">
               <div
                 className="w-12 h-12 rounded-2xl text-white flex items-center justify-center shrink-0 shadow-[var(--shadow-sm)]"
-                style={{ backgroundColor: isLive ? "#19A878" : "#1E6FF1" }}
+                style={{ backgroundColor: isLive ? "#19A878" : "#2F5BEA" }}
               >
                 {isLive ? (
                   <Radio className="w-6 h-6 animate-pulse" aria-hidden="true" />
@@ -210,7 +210,7 @@ export function StudentDashboard() {
             value: data.kpis.avgScore !== null ? `${toFaDigits(data.kpis.avgScore)} از ۲۰` : "—",
             hint: "بر اساس تکالیف و آزمون‌ها",
             icon: Award,
-            tone: "#1E6FF1",
+            tone: "#2F5BEA",
             bg: "#EAF2FF",
             href: "/app/grades",
           },

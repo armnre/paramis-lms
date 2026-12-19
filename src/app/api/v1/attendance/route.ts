@@ -36,6 +36,12 @@ export async function GET(req: NextRequest) {
       isCurrentlyInRoom: attendanceRecords.isCurrentlyInRoom,
       lateMinutes: attendanceRecords.lateMinutes,
       absenceReason: attendanceRecords.absenceReason,
+      chatCount: attendanceRecords.chatCount,
+      talkSeconds: attendanceRecords.talkSeconds,
+      raiseHandCount: attendanceRecords.raiseHandCount,
+      pollVotes: attendanceRecords.pollVotes,
+      participationScore: attendanceRecords.participationScore,
+      source: attendanceRecords.source,
       updatedAt: attendanceRecords.updatedAt,
     })
     .from(attendanceRecords)
@@ -59,6 +65,11 @@ export async function GET(req: NextRequest) {
       "درصد حضور",
       "تأخیر (دقیقه)",
       "تعداد اتصال",
+      "پیام چت",
+      "زمان صحبت (ثانیه)",
+      "دست‌بالا",
+      "رأی نظرسنجی",
+      "نمره مشارکت",
       "توضیحات / علت غیبت",
     ]
       .map(csvEscape)
@@ -74,6 +85,11 @@ export async function GET(req: NextRequest) {
         `${r.attendancePercent}%`,
         r.lateMinutes,
         r.joinCount,
+        r.chatCount,
+        r.talkSeconds,
+        r.raiseHandCount,
+        r.pollVotes,
+        r.participationScore,
         r.absenceReason,
       ]
         .map(csvEscape)

@@ -305,7 +305,7 @@ export default function MaterialsPage() {
             {viewing.fileId && viewing.allowDownload && (
               <a
                 href={`/api/v1/files/${viewing.fileId}`}
-                className="inline-flex items-center gap-2 px-4 h-10 rounded-xl bg-[var(--tenant-accent,#1E6FF1)] text-white text-sm font-bold"
+                className="inline-flex items-center gap-2 px-4 h-10 rounded-xl bg-primary text-white text-sm font-bold"
               >
                 <Download className="w-4 h-4" aria-hidden="true" />
                 دانلود فایل
@@ -375,7 +375,7 @@ export default function MaterialsPage() {
               type="file"
               accept=".pdf,.pptx,.docx,.png,.jpg,.jpeg,.webp,application/pdf,image/png,image/jpeg,image/webp"
               onChange={(e) => setFile(e.target.files?.[0] ?? null)}
-              className="block w-full text-xs text-body-2 file:me-3 file:px-3 file:h-9 file:rounded-lg file:border-0 file:bg-[#EAF2FF] file:text-[#1E6FF1] file:font-bold file:cursor-pointer"
+              className="block w-full text-xs text-body-2 file:me-3 file:px-3 file:h-9 file:rounded-lg file:border-0 file:bg-primary-soft file:text-primary file:font-bold file:cursor-pointer"
             />
             {file && (
               <p className="text-[11px] text-ink-2 mt-1.5">
@@ -392,11 +392,11 @@ export default function MaterialsPage() {
               rows={4}
               value={contentBody}
               onChange={(e) => setContentBody(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-line bg-white text-sm leading-7 focus:outline-none focus:border-[#1E6FF1]"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-line bg-white text-sm leading-7 focus:outline-none focus:border-primary"
             />
           </Field>
           <label className="flex items-center gap-2 text-xs font-medium text-body cursor-pointer">
-            <input type="checkbox" checked={allowDownload} onChange={(e) => setAllowDownload(e.target.checked)} className="w-4 h-4 accent-[#1E6FF1]" />
+            <input type="checkbox" checked={allowDownload} onChange={(e) => setAllowDownload(e.target.checked)} className="w-4 h-4 accent-primary" />
             اجازه دانلود فایل برای دانشجویان
           </label>
           <div className="flex justify-end gap-2.5 pt-2">
