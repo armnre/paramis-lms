@@ -3,8 +3,8 @@ import type { MetadataRoute } from "next";
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: "/app",
-    name: "پارامیس — آموزش آنلاین",
-    short_name: "پارامیس",
+    name: "پارامیس LMS — آموزش آنلاین",
+    short_name: "پارامیس LMS",
     description: "کلاس آنلاین، دوره‌ها، تکالیف، آزمون و حضور و غیاب خودکار در یک پلتفرم",
     start_url: "/app?source=pwa",
     scope: "/",

@@ -5,7 +5,7 @@
  * On logout / tenant switch the client unregisters nothing but the cache
  * contains no private data, so no leakage is possible.
  */
-const CACHE_NAME = "paramis-static-v2";
+const CACHE_NAME = "paramis-static-v3";
 const OFFLINE_URL = "/offline";
 
 const STATIC_ASSETS = [

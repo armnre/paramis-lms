@@ -43,10 +43,9 @@ export function ParamisLogo({
             className={`font-extrabold tracking-tight text-sm sm:text-[15px] whitespace-nowrap ${
               dark ? "text-white" : "text-ink"
             }`}
-            dir="ltr"
           >
-            Paramis<span className={dark ? "text-white/70" : "text-ink-3"}>.</span>
-            <span className={`ms-1 font-bold ${dark ? "text-white/75" : "text-primary"}`}>LMS</span>
+            پارامیس
+            <span dir="ltr" className={`ms-1 font-bold ${dark ? "text-white/75" : "text-primary"}`}>LMS</span>
           </span>
           {subtitle && (
             <span className={`text-[11px] font-medium truncate ${dark ? "text-white/65" : "text-ink-3"}`}>

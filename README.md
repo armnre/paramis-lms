@@ -1,4 +1,4 @@
-# Paramis LMS
+# پارامیس LMS (Paramis LMS)
 
 پلتفرم ابری چندسازمانی مدیریت آموزش با کلاس آنلاین اختصاصی BigBlueButton.
 
