@@ -10,7 +10,7 @@ interface ParamisLogoProps {
 
 export function ParamisLogo({
   size = 34,
-  accent = "#4F46E5",
+  accent = "#2F5BEA",
   showText = true,
   subtitle,
   dark = false,
@@ -42,13 +42,13 @@ export function ParamisLogo({
         <div className="flex flex-col leading-tight">
           <span
             className={`font-extrabold tracking-tight text-sm sm:text-[15px] ${
-              dark ? "text-white" : "text-slate-900"
+              dark ? "text-white" : "text-ink"
             }`}
           >
             PARAMIS <span style={{ color: dark ? "#818CF8" : accent }}>LMS</span>
           </span>
           {subtitle && (
-            <span className={`text-[11px] font-medium ${dark ? "text-slate-400" : "text-slate-500"}`}>
+            <span className={`text-[11px] font-medium ${dark ? "text-ink-3" : "text-ink-3"}`}>
               {subtitle}
             </span>
           )}

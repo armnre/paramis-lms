@@ -5,28 +5,22 @@
  * On logout / tenant switch the client unregisters nothing but the cache
  * contains no private data, so no leakage is possible.
  */
-const CACHE_NAME = "paramis-static-v1";
+const CACHE_NAME = "paramis-static-v2";
 const OFFLINE_URL = "/offline";
 
 const STATIC_ASSETS = [
-  "/",
-  "/login",
-  "/register",
-  "/status",
   "/offline",
   "/icons/icon-192.png",
   "/icons/icon-512.png",
-  "/images/hero-lms.png",
-  "/images/course-ai.jpg",
-  "/images/course-web.jpg",
-  "/images/course-business.jpg",
+  "/icons/maskable-512.png",
+  "/images/hero-student.jpg",
 ];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches
       .open(CACHE_NAME)
-      .then((cache) => cache.addAll(STATIC_ASSETS))
+      .then((cache) => Promise.allSettled(STATIC_ASSETS.map((u) => cache.add(u))))
       .then(() => self.skipWaiting())
   );
 });
@@ -64,11 +58,13 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(
       fetch(request)
         .then((res) => {
-          const clone = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
+          if (res.ok && (url.pathname === "/" || url.pathname === "/offline")) {
+            const clone = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
+          }
           return res;
         })
-        .catch(() => caches.match(OFFLINE_URL))
+        .catch(() => caches.match(request).then((c) => c || caches.match(OFFLINE_URL)))
     );
     return;
   }

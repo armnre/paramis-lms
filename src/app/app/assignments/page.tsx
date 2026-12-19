@@ -237,17 +237,17 @@ export default function AssignmentsPage() {
             <div key={a.id} className="animate-rise surface-card p-5 transition-shadow hover:shadow-[var(--shadow-md)] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
               <div className="space-y-1.5">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-lg bg-slate-100 text-slate-700">
+                  <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-lg bg-fill text-ink-2">
                     {a.classTitle}
                   </span>
                   <span className="text-[11px] font-bold tenant-text">
                     نمره کل: {formatNumber(a.maxScore)} (وزن {formatNumber(a.weightPercent)}٪)
                   </span>
                 </div>
-                <h3 className="text-base font-extrabold text-slate-900">{a.title}</h3>
-                <p className="text-xs text-slate-600 leading-relaxed">{a.description}</p>
-                <p className="text-xs text-slate-500 inline-flex items-center gap-1 pt-1">
-                  <Clock className="w-3.5 h-3.5 text-slate-400" />
+                <h3 className="text-base font-extrabold text-ink">{a.title}</h3>
+                <p className="text-xs text-ink-2 leading-relaxed">{a.description}</p>
+                <p className="text-xs text-ink-3 inline-flex items-center gap-1 pt-1">
+                  <Clock className="w-3.5 h-3.5 text-ink-3" />
                   مهلت ارسال: {formatJalaliDate(a.dueAt, { withTime: true })}
                   <span className="ms-2"><DeadlineChip dueAt={a.dueAt} now={now} /></span>
                 </p>
@@ -302,12 +302,12 @@ export default function AssignmentsPage() {
       <Modal open={openCreate} onClose={() => setOpenCreate(false)} title="تعریف تکلیف جدید">
         <form onSubmit={handleCreate} className="space-y-4">
           <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">کلاس *</label>
+            <label className="block text-xs font-bold text-ink-2 mb-1">کلاس *</label>
             <select
               required
               value={classId}
               onChange={(e) => setClassId(e.target.value)}
-              className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white"
+              className="w-full px-3 py-2 rounded-xl border border-line text-sm bg-white"
             >
               {classesList.map((c) => (
                 <option key={c.id} value={c.id}>{c.title}</option>
@@ -315,48 +315,48 @@ export default function AssignmentsPage() {
             </select>
           </div>
           <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">عنوان تکلیف *</label>
+            <label className="block text-xs font-bold text-ink-2 mb-1">عنوان تکلیف *</label>
             <input
               required
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm"
+              className="w-full px-3 py-2 rounded-xl border border-line text-sm"
             />
           </div>
           <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">شرح کامل تکلیف</label>
+            <label className="block text-xs font-bold text-ink-2 mb-1">شرح کامل تکلیف</label>
             <textarea
               rows={3}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm"
+              className="w-full px-3 py-2 rounded-xl border border-line text-sm"
             />
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">مهلت ارسال</label>
+              <label className="block text-xs font-bold text-ink-2 mb-1">مهلت ارسال</label>
               <input
                 type="datetime-local"
                 dir="ltr"
                 value={dueAt}
                 onChange={(e) => setDueAt(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs"
+                className="w-full px-3 py-2 rounded-xl border border-line text-xs"
               />
             </div>
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">حداکثر نمره</label>
+              <label className="block text-xs font-bold text-ink-2 mb-1">حداکثر نمره</label>
               <input
                 type="number"
                 min={1}
                 max={100}
                 value={maxScore}
                 onChange={(e) => setMaxScore(Number(e.target.value))}
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm"
+                className="w-full px-3 py-2 rounded-xl border border-line text-sm"
               />
             </div>
           </div>
           <div className="flex justify-end gap-2">
-            <button type="button" onClick={() => setOpenCreate(false)} className="px-4 py-2 rounded-xl bg-slate-100 text-sm font-bold cursor-pointer">انصراف</button>
+            <button type="button" onClick={() => setOpenCreate(false)} className="px-4 py-2 rounded-xl bg-fill text-sm font-bold cursor-pointer">انصراف</button>
             <button type="submit" className="tenant-bg text-white px-5 py-2 rounded-xl text-sm font-bold cursor-pointer">انتشار تکلیف</button>
           </div>
         </form>
@@ -370,18 +370,18 @@ export default function AssignmentsPage() {
       >
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">متن پاسخ / گزارش *</label>
+            <label className="block text-xs font-bold text-ink-2 mb-1">متن پاسخ / گزارش *</label>
             <textarea
               required
               rows={5}
               value={answerText}
               onChange={(e) => setAnswerText(e.target.value)}
               placeholder="پاسخ کامل یا لینک مخزن و توضیحات را بنویسید..."
-              className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm"
+              className="w-full px-3 py-2 rounded-xl border border-line text-sm"
             />
           </div>
           <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1" htmlFor="sub-file">
+            <label className="block text-xs font-bold text-ink-2 mb-1" htmlFor="sub-file">
               فایل پیوست (اختیاری — PDF، PPTX، DOCX، ZIP یا تصویر تا ۲۵ مگابایت)
             </label>
             <input
@@ -389,12 +389,12 @@ export default function AssignmentsPage() {
               type="file"
               accept=".pdf,.pptx,.docx,.zip,.png,.jpg,.jpeg,.webp"
               onChange={(e) => setSubmitFile(e.target.files?.[0] ?? null)}
-              className="block w-full text-xs text-slate-600 file:me-3 file:px-3 file:h-9 file:rounded-lg file:border-0 file:bg-blue-50 file:text-blue-700 file:font-bold file:cursor-pointer"
+              className="block w-full text-xs text-ink-2 file:me-3 file:px-3 file:h-9 file:rounded-lg file:border-0 file:bg-primary-soft file:text-primary file:font-bold file:cursor-pointer"
             />
-            {submitFile && <p className="text-[11px] text-slate-500 mt-1.5">{submitFile.name}</p>}
+            {submitFile && <p className="text-[11px] text-ink-3 mt-1.5">{submitFile.name}</p>}
           </div>
           <div className="flex justify-end gap-2">
-            <button type="button" onClick={() => setSubmittingFor(null)} className="px-4 py-2 rounded-xl bg-slate-100 text-sm font-bold cursor-pointer">انصراف</button>
+            <button type="button" onClick={() => setSubmittingFor(null)} className="px-4 py-2 rounded-xl bg-fill text-sm font-bold cursor-pointer">انصراف</button>
             <button type="submit" className="tenant-bg text-white px-5 py-2 rounded-xl text-sm font-bold cursor-pointer">ثبت و ارسال پاسخ</button>
           </div>
         </form>
@@ -411,17 +411,17 @@ export default function AssignmentsPage() {
         {gradingFor && (
           <div className="space-y-4">
             {gradingFor.submissions.length === 0 ? (
-              <p className="text-xs text-slate-500 text-center py-6">هنوز پاسخی برای این تکلیف ارسال نشده است.</p>
+              <p className="text-xs text-ink-3 text-center py-6">هنوز پاسخی برای این تکلیف ارسال نشده است.</p>
             ) : (
               gradingFor.submissions.map((sub) => (
-                <div key={sub.id} className="p-4 rounded-xl border border-slate-200 bg-slate-50/60 space-y-3">
+                <div key={sub.id} className="p-4 rounded-xl border border-line bg-fill/60 space-y-3">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="font-bold text-slate-900">{sub.studentName}</span>
-                    <span className="text-slate-500">
+                    <span className="font-bold text-ink">{sub.studentName}</span>
+                    <span className="text-ink-3">
                       {sub.attachmentName ? `فایل: ${sub.attachmentName}` : "پاسخ متنی"}
                     </span>
                   </div>
-                  <p className="text-xs text-slate-700 bg-white p-3 rounded-lg border border-slate-100 leading-relaxed">
+                  <p className="text-xs text-ink-2 bg-white p-3 rounded-lg border border-line leading-relaxed">
                     {sub.answerText}
                   </p>
                   <div className="grid grid-cols-1 sm:grid-cols-4 gap-2">
@@ -433,13 +433,13 @@ export default function AssignmentsPage() {
                       value={gradeScores[sub.id] ?? (sub.score !== null ? String(sub.score) : "")}
                       onChange={(e) => setGradeScores((p) => ({ ...p, [sub.id]: e.target.value }))}
                       placeholder={`نمره از ${gradingFor.maxScore}`}
-                      className="px-3 py-2 rounded-lg border border-slate-200 bg-white text-xs"
+                      className="px-3 py-2 rounded-lg border border-line bg-white text-xs"
                     />
                     <input
                       value={gradeFeedbacks[sub.id] ?? sub.feedback}
                       onChange={(e) => setGradeFeedbacks((p) => ({ ...p, [sub.id]: e.target.value }))}
                       placeholder="بازخورد استاد..."
-                      className="sm:col-span-2 px-3 py-2 rounded-lg border border-slate-200 bg-white text-xs"
+                      className="sm:col-span-2 px-3 py-2 rounded-lg border border-line bg-white text-xs"
                     />
                     <button
                       onClick={() => handleGrade(gradingFor.id, sub)}

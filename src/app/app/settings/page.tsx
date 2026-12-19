@@ -107,37 +107,37 @@ export default function SettingsPage() {
       <form onSubmit={handleSave} className="surface-card p-6 space-y-5">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">نام سازمان</label>
+            <label className="block text-xs font-bold text-ink-2 mb-1">نام سازمان</label>
             <input
               required
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-line text-sm"
             />
           </div>
           <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">زیردامنه اختصاصی (ثابت)</label>
+            <label className="block text-xs font-bold text-ink-2 mb-1">زیردامنه اختصاصی (ثابت)</label>
             <input
               disabled
               dir="ltr"
               value={`${t?.slug ?? ""}.lms.paramistech.ir`}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-500 text-sm font-mono text-left"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-line bg-fill text-ink-3 text-sm font-mono text-left"
             />
           </div>
         </div>
 
         <div>
-          <label className="block text-xs font-bold text-slate-700 mb-1">معرفی کوتاه سازمان</label>
+          <label className="block text-xs font-bold text-ink-2 mb-1">معرفی کوتاه سازمان</label>
           <input
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm"
+            className="w-full px-3.5 py-2.5 rounded-xl border border-line text-sm"
           />
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">
+            <label className="block text-xs font-bold text-ink-2 mb-1">
               دامنه اختصاصی مشتری {t?.plan?.customDomain ? "(فعال)" : "(ویژه پلن Enterprise)"}
             </label>
             <input
@@ -145,15 +145,15 @@ export default function SettingsPage() {
               value={customDomain}
               onChange={(e) => setCustomDomain(e.target.value)}
               placeholder="learn.yourcompany.ir"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-mono text-left"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-line text-sm font-mono text-left"
             />
           </div>
           <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">منطقه زمانی نمایش تاریخ‌ها</label>
+            <label className="block text-xs font-bold text-ink-2 mb-1">منطقه زمانی نمایش تاریخ‌ها</label>
             <select
               value={timezone}
               onChange={(e) => setTimezone(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-line text-sm bg-white"
             >
               <option value="Asia/Tehran">Asia/Tehran (ایران)</option>
               <option value="Asia/Dubai">Asia/Dubai</option>
@@ -164,7 +164,7 @@ export default function SettingsPage() {
         </div>
 
         <div>
-          <label className="block text-xs font-bold text-slate-700 mb-2">رنگ اصلی برند سازمان</label>
+          <label className="block text-xs font-bold text-ink-2 mb-2">رنگ اصلی برند سازمان</label>
           <div className="flex flex-wrap gap-2.5">
             {COLORS.map((hex) => (
               <button
@@ -184,32 +184,32 @@ export default function SettingsPage() {
           </div>
         </div>
 
-        <div className="pt-4 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="pt-4 border-t border-line grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">حداقل درصد حضور برای گواهینامه</label>
+            <label className="block text-xs font-bold text-ink-2 mb-1">حداقل درصد حضور برای گواهینامه</label>
             <input
               type="number"
               min={0}
               max={100}
               value={minAtt}
               onChange={(e) => setMinAtt(Number(e.target.value))}
-              className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm"
+              className="w-full px-3.5 py-2 rounded-xl border border-line text-sm"
             />
           </div>
           <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">آستانه ثبت تأخیر (دقیقه)</label>
+            <label className="block text-xs font-bold text-ink-2 mb-1">آستانه ثبت تأخیر (دقیقه)</label>
             <input
               type="number"
               min={0}
               max={60}
               value={lateMin}
               onChange={(e) => setLateMin(Number(e.target.value))}
-              className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm"
+              className="w-full px-3.5 py-2 rounded-xl border border-line text-sm"
             />
           </div>
         </div>
 
-        <div className="flex flex-wrap gap-6 text-xs font-medium text-slate-700">
+        <div className="flex flex-wrap gap-6 text-xs font-medium text-ink-2">
           <label className="flex items-center gap-2 cursor-pointer">
             <input type="checkbox" checked={allowResubmit} onChange={(e) => setAllowResubmit(e.target.checked)} />
             <span>مجاز بودن ارسال مجدد تکلیف به‌صورت پیش‌فرض</span>
@@ -234,21 +234,21 @@ export default function SettingsPage() {
 
       {/* Audit Logs */}
       <div className="surface-card overflow-hidden">
-        <div className="px-5 py-4 border-b border-slate-100 flex items-center gap-2">
+        <div className="px-5 py-4 border-b border-line flex items-center gap-2">
           <Shield className="w-4 h-4 tenant-text" />
-          <h3 className="text-sm font-extrabold text-slate-900">تاریخچه عملیات و لاگ امنیتی سازمان (Audit Log)</h3>
+          <h3 className="text-sm font-extrabold text-ink">تاریخچه عملیات و لاگ امنیتی سازمان (Audit Log)</h3>
         </div>
         <div className="divide-y divide-slate-100 text-xs">
           {logs.slice(0, 15).map((log) => (
             <div key={log.id} className="px-5 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
-                <span className="font-bold text-slate-900">{log.actorName}</span>
-                <span className="mx-2 text-slate-300">·</span>
-                <code className="font-mono text-[11px] bg-slate-100 px-2 py-0.5 rounded text-slate-700">
+                <span className="font-bold text-ink">{log.actorName}</span>
+                <span className="mx-2 text-ink-3">·</span>
+                <code className="font-mono text-[11px] bg-fill px-2 py-0.5 rounded text-ink-2">
                   {log.action}
                 </code>
               </div>
-              <span className="text-slate-400">
+              <span className="text-ink-3">
                 {formatJalaliDate(log.createdAt, { withTime: true })} · {log.ipAddress}
               </span>
             </div>

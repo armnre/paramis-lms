@@ -178,27 +178,27 @@ export default function ClassesPage() {
               <CapacityMeter enrolled={cls.enrolledCount} capacity={cls.capacity} />
               <div>
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-lg bg-slate-100 text-slate-700">
+                  <span className="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-lg bg-fill text-ink-2">
                     {cls.code}
                   </span>
-                  <span className="text-[11px] font-bold text-slate-500">{cls.termName}</span>
+                  <span className="text-[11px] font-bold text-ink-3">{cls.termName}</span>
                 </div>
-                <h3 className="text-base font-extrabold text-slate-900 mt-2.5">{cls.title}</h3>
-                <p className="text-xs text-slate-500 mt-1">دوره مرتبط: {cls.courseTitle}</p>
-                <div className="mt-3 space-y-1.5 text-xs text-slate-600">
+                <h3 className="text-base font-extrabold text-ink mt-2.5">{cls.title}</h3>
+                <p className="text-xs text-ink-3 mt-1">دوره مرتبط: {cls.courseTitle}</p>
+                <div className="mt-3 space-y-1.5 text-xs text-ink-2">
                   <div className="flex items-center gap-2">
-                    <GraduationCap className="w-3.5 h-3.5 text-slate-400" />
+                    <GraduationCap className="w-3.5 h-3.5 text-ink-3" />
                     <span>استاد: {cls.instructorName ?? "تعیین نشده"}</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <Calendar className="w-3.5 h-3.5 text-slate-400" />
+                    <Calendar className="w-3.5 h-3.5 text-ink-3" />
                     <span>{cls.scheduleLabel}</span>
                   </div>
                 </div>
               </div>
 
-              <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-3">
-                <div className="flex items-center gap-1.5 text-xs font-bold text-slate-700">
+              <div className="pt-3 border-t border-line flex items-center justify-between gap-3">
+                <div className="flex items-center gap-1.5 text-xs font-bold text-ink-2">
                   <Users className="w-4 h-4 tenant-text" />
                   <span>
                     {formatNumber(cls.enrolledCount)} از {formatNumber(cls.capacity)} دانشجو
@@ -224,12 +224,12 @@ export default function ClassesPage() {
       <Modal open={openCreate} onClose={() => setOpenCreate(false)} title="ایجاد کلاس اجرایی جدید">
         <form onSubmit={handleCreate} className="space-y-4">
           <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">دوره آموزشی مرتبط *</label>
+            <label className="block text-xs font-bold text-ink-2 mb-1">دوره آموزشی مرتبط *</label>
             <select
               required
               value={courseId}
               onChange={(e) => setCourseId(e.target.value)}
-              className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white"
+              className="w-full px-3 py-2 rounded-xl border border-line text-sm bg-white"
             >
               {coursesList.map((c) => (
                 <option key={c.id} value={c.id}>
@@ -240,34 +240,34 @@ export default function ClassesPage() {
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">کد کلاس *</label>
+              <label className="block text-xs font-bold text-ink-2 mb-1">کد کلاس *</label>
               <input
                 required
                 dir="ltr"
                 value={code}
                 onChange={(e) => setCode(e.target.value)}
                 placeholder="CLS-G3"
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-mono text-left"
+                className="w-full px-3 py-2 rounded-xl border border-line text-sm font-mono text-left"
               />
             </div>
             <div className="sm:col-span-2">
-              <label className="block text-xs font-bold text-slate-700 mb-1">عنوان کلاس *</label>
+              <label className="block text-xs font-bold text-ink-2 mb-1">عنوان کلاس *</label>
               <input
                 required
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="مثلاً: گروه صبح — ویژه دانشجویان"
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm"
+                className="w-full px-3 py-2 rounded-xl border border-line text-sm"
               />
             </div>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">استاد کلاس</label>
+              <label className="block text-xs font-bold text-ink-2 mb-1">استاد کلاس</label>
               <select
                 value={instructorId}
                 onChange={(e) => setInstructorId(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white"
+                className="w-full px-3 py-2 rounded-xl border border-line text-sm bg-white"
               >
                 <option value="">انتخاب خودکار</option>
                 {members
@@ -280,31 +280,31 @@ export default function ClassesPage() {
               </select>
             </div>
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">ظرفیت (حداکثر ۵۰ نفر)</label>
+              <label className="block text-xs font-bold text-ink-2 mb-1">ظرفیت (حداکثر ۵۰ نفر)</label>
               <input
                 type="number"
                 min={1}
                 max={50}
                 value={capacity}
                 onChange={(e) => setCapacity(Number(e.target.value))}
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm"
+                className="w-full px-3 py-2 rounded-xl border border-line text-sm"
               />
             </div>
           </div>
           <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">زمان‌بندی هفتگی *</label>
+            <label className="block text-xs font-bold text-ink-2 mb-1">زمان‌بندی هفتگی *</label>
             <input
               required
               value={scheduleLabel}
               onChange={(e) => setScheduleLabel(e.target.value)}
-              className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm"
+              className="w-full px-3 py-2 rounded-xl border border-line text-sm"
             />
           </div>
           <div className="flex justify-end gap-2 pt-2">
             <button
               type="button"
               onClick={() => setOpenCreate(false)}
-              className="px-4 py-2 rounded-xl bg-slate-100 text-sm font-bold cursor-pointer"
+              className="px-4 py-2 rounded-xl bg-fill text-sm font-bold cursor-pointer"
             >
               انصراف
             </button>
@@ -328,7 +328,7 @@ export default function ClassesPage() {
               <select
                 value={enrollUserId}
                 onChange={(e) => setEnrollUserId(e.target.value)}
-                className="flex-1 px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white"
+                className="flex-1 px-3 py-2 rounded-xl border border-line text-sm bg-white"
               >
                 <option value="">انتخاب کاربر از اعضای سازمان...</option>
                 {members.map((m) => (
@@ -345,23 +345,23 @@ export default function ClassesPage() {
               </button>
             </form>
 
-            <div className="divide-y divide-slate-100 border border-slate-200 rounded-xl overflow-hidden">
+            <div className="divide-y divide-slate-100 border border-line rounded-xl overflow-hidden">
               {rosterClass.roster.length === 0 ? (
-                <p className="p-4 text-xs text-slate-500 text-center">هنوز کاربری ثبت‌نام نشده است.</p>
+                <p className="p-4 text-xs text-ink-3 text-center">هنوز کاربری ثبت‌نام نشده است.</p>
               ) : (
                 rosterClass.roster.map((r) => (
                   <div key={r.id} className="p-3 flex items-center justify-between text-xs bg-white">
                     <div>
-                      <p className="font-bold text-slate-900">{r.fullName}</p>
-                      <p className="text-slate-400 font-mono ltr-num text-end">{r.email}</p>
+                      <p className="font-bold text-ink">{r.fullName}</p>
+                      <p className="text-ink-3 font-mono ltr-num text-end">{r.email}</p>
                     </div>
                     <div className="flex items-center gap-2">
-                      <span className="px-2 py-0.5 rounded bg-slate-100 text-slate-600">
+                      <span className="px-2 py-0.5 rounded bg-fill text-ink-2">
                         {TENANT_ROLE_LABELS[r.role] ?? r.role}
                       </span>
                       <button
                         onClick={() => handleRemove(rosterClass.id, r.userId)}
-                        className="p-1 text-slate-400 hover:text-rose-600 cursor-pointer"
+                        className="p-1 text-ink-3 hover:text-rose-600 cursor-pointer"
                       >
                         <X className="w-4 h-4" />
                       </button>

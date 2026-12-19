@@ -156,22 +156,22 @@ export default function CoursesPage() {
       >
         {selectedCourse && (
           <div className="space-y-4">
-            <p className="text-sm text-slate-600 leading-relaxed">{selectedCourse.description}</p>
+            <p className="text-sm text-ink-2 leading-relaxed">{selectedCourse.description}</p>
             <div className="space-y-2.5">
-              <h4 className="text-xs font-bold text-slate-500">سرفصل‌ها و ماژول‌های آموزشی</h4>
+              <h4 className="text-xs font-bold text-ink-3">سرفصل‌ها و ماژول‌های آموزشی</h4>
               {selectedCourse.syllabusJson.map((m) => (
-                <div key={m.order} className="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
+                <div key={m.order} className="p-4 rounded-xl bg-fill border border-line">
                   <div className="flex items-center justify-between">
-                    <p className="text-sm font-bold text-slate-900">
+                    <p className="text-sm font-bold text-ink">
                       فصل {formatNumber(m.order)}: {m.title}
                     </p>
-                    <span className="text-xs text-slate-500">{formatNumber(m.durationHours)} ساعت</span>
+                    <span className="text-xs text-ink-3">{formatNumber(m.durationHours)} ساعت</span>
                   </div>
                   <div className="flex flex-wrap gap-1.5 mt-2">
                     {m.topics.map((tp) => (
                       <span
                         key={tp}
-                        className="text-[11px] px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-700"
+                        className="text-[11px] px-2 py-0.5 rounded-md bg-white border border-line text-ink-2"
                       >
                         {tp}
                       </span>
@@ -194,46 +194,46 @@ export default function CoursesPage() {
         <form onSubmit={handleCreate} className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">کد دوره *</label>
+              <label className="block text-xs font-bold text-ink-2 mb-1">کد دوره *</label>
               <input
                 required
                 dir="ltr"
                 value={code}
                 onChange={(e) => setCode(e.target.value)}
                 placeholder="AI-202"
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-mono text-left"
+                className="w-full px-3 py-2 rounded-xl border border-line text-sm font-mono text-left"
               />
             </div>
             <div className="sm:col-span-2">
-              <label className="block text-xs font-bold text-slate-700 mb-1">عنوان دوره *</label>
+              <label className="block text-xs font-bold text-ink-2 mb-1">عنوان دوره *</label>
               <input
                 required
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="مثلاً: پردازش تصویر و بینایی ماشین"
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm"
+                className="w-full px-3 py-2 rounded-xl border border-line text-sm"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">توضیحات دوره</label>
+            <label className="block text-xs font-bold text-ink-2 mb-1">توضیحات دوره</label>
             <textarea
               rows={3}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="اهداف یادگیری، مخاطبان و خروجی‌های دوره..."
-              className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm"
+              className="w-full px-3 py-2 rounded-xl border border-line text-sm"
             />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">مدرس اصلی</label>
+              <label className="block text-xs font-bold text-ink-2 mb-1">مدرس اصلی</label>
               <select
                 value={leadInstructorId}
                 onChange={(e) => setLeadInstructorId(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white"
+                className="w-full px-3 py-2 rounded-xl border border-line text-sm bg-white"
               >
                 <option value="">انتخاب خودکار (خودم)</option>
                 {instructors.map((i) => (
@@ -244,11 +244,11 @@ export default function CoursesPage() {
               </select>
             </div>
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">تصویر کاور</label>
+              <label className="block text-xs font-bold text-ink-2 mb-1">تصویر کاور</label>
               <select
                 value={coverImage}
                 onChange={(e) => setCoverImage(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white"
+                className="w-full px-3 py-2 rounded-xl border border-line text-sm bg-white"
               >
                 <option value="/images/course-ai.jpg">کاور هوش مصنوعی و داده</option>
                 <option value="/images/course-web.jpg">کاور مهندسی نرم‌افزار و وب</option>
@@ -258,12 +258,12 @@ export default function CoursesPage() {
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">پیش‌نیازها</label>
+            <label className="block text-xs font-bold text-ink-2 mb-1">پیش‌نیازها</label>
             <input
               value={prerequisites}
               onChange={(e) => setPrerequisites(e.target.value)}
               placeholder="مثلاً: آشنایی با برنامه‌نویسی پایتون"
-              className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm"
+              className="w-full px-3 py-2 rounded-xl border border-line text-sm"
             />
           </div>
 
@@ -271,7 +271,7 @@ export default function CoursesPage() {
             <button
               type="button"
               onClick={() => setOpenCreate(false)}
-              className="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-sm font-bold cursor-pointer"
+              className="px-4 py-2 rounded-xl bg-fill text-ink-2 text-sm font-bold cursor-pointer"
             >
               انصراف
             </button>

@@ -269,13 +269,13 @@ export default function PlatformAdminPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <ParamisLogo dark subtitle="پنل مستقل مدیر کل پلتفرم (Super Admin)" />
-            <span className="hidden md:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-300 text-[10px] font-bold">
+            <span className="hidden md:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-blue-500/20 border border-blue-400/30 text-accent text-[10px] font-bold">
               <ShieldCheck className="w-3 h-3" />
               Global SaaS Infrastructure
             </span>
           </div>
           <div className="flex items-center gap-3">
-            <Link href="/" className="text-xs text-slate-300 hover:text-white">
+            <Link href="/" className="text-xs text-ink-3 hover:text-white">
               سایت عمومی
             </Link>
             <button
@@ -303,7 +303,7 @@ export default function PlatformAdminPage() {
               className={`px-4 py-2.5 text-xs font-bold border-b-2 transition whitespace-nowrap cursor-pointer ${
                 tab === t.id
                   ? "border-blue-400 text-white"
-                  : "border-transparent text-slate-400 hover:text-slate-200"
+                  : "border-transparent text-ink-3 hover:text-slate-200"
               }`}
             >
               {t.label}
@@ -328,7 +328,7 @@ export default function PlatformAdminPage() {
                     value={`${formatNumber(data.kpis.activeTenants)} از ${formatNumber(data.kpis.totalTenants)}`}
                     hint={`${formatNumber(data.kpis.suspendedTenants)} معلق · جداسازی کامل داده`}
                     icon={Building2}
-                    accentClass="bg-blue-50 text-blue-600"
+                    accentClass="bg-primary-soft text-primary"
                   />
                   <KpiCard
                     label="جلسات زنده هم‌زمان (BBB)"
@@ -357,10 +357,10 @@ export default function PlatformAdminPage() {
                 <div className="surface-card p-6 space-y-4">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div>
-                      <h2 className="text-base font-extrabold text-slate-900">
+                      <h2 className="text-base font-extrabold text-ink">
                         مانیتورینگ لحظه‌ای اتاق‌های زنده BigBlueButton (Scheduler مرکزی)
                       </h2>
-                      <p className="text-xs text-slate-500 mt-0.5">
+                      <p className="text-xs text-ink-3 mt-0.5">
                         مدیر کل فقط متادیتای ظرفیت را مشاهده می‌کند و به محتوای خصوصی کلاس‌های سازمان‌ها دسترسی ندارد.
                       </p>
                     </div>
@@ -378,7 +378,7 @@ export default function PlatformAdminPage() {
                           className={`p-5 rounded-2xl border ${
                             slot
                               ? "bg-white border-emerald-200 shadow-sm"
-                              : "bg-slate-50 border-dashed border-slate-300 flex flex-col items-center justify-center text-center min-h-[140px]"
+                              : "bg-fill border-dashed border-slate-300 flex flex-col items-center justify-center text-center min-h-[140px]"
                           }`}
                         >
                           {slot ? (
@@ -396,17 +396,17 @@ export default function PlatformAdminPage() {
                                 </span>
                               </div>
                               <div>
-                                <p className="text-xs font-bold text-slate-900">{slot.tenantName}</p>
-                                <p className="text-[11px] text-slate-500 mt-0.5 truncate">{slot.title}</p>
+                                <p className="text-xs font-bold text-ink">{slot.tenantName}</p>
+                                <p className="text-[11px] text-ink-3 mt-0.5 truncate">{slot.title}</p>
                               </div>
                               <div className="space-y-1">
                                 <div className="flex justify-between text-[11px]">
-                                  <span className="text-slate-500">شرکت‌کنندگان</span>
-                                  <span className="font-bold text-slate-900">
+                                  <span className="text-ink-3">شرکت‌کنندگان</span>
+                                  <span className="font-bold text-ink">
                                     {formatNumber(slot.currentParticipants)} / {formatNumber(slot.maxParticipants)}
                                   </span>
                                 </div>
-                                <div className="h-2 rounded-full bg-slate-100 overflow-hidden">
+                                <div className="h-2 rounded-full bg-fill overflow-hidden">
                                   <div
                                     className="h-full bg-emerald-500 rounded-full"
                                     style={{
@@ -420,8 +420,8 @@ export default function PlatformAdminPage() {
                               </div>
                             </div>
                           ) : (
-                            <div className="text-slate-400 space-y-1">
-                              <p className="text-xs font-bold text-slate-600">
+                            <div className="text-ink-3 space-y-1">
+                              <p className="text-xs font-bold text-ink-2">
                                 اسلات {formatNumber(idx + 1)} — آزاد و آماده رزرو
                               </p>
                               <p className="text-[11px]">
@@ -437,10 +437,10 @@ export default function PlatformAdminPage() {
                   {/* Global Capacity Settings Form */}
                   <form
                     onSubmit={handleSaveCapacity}
-                    className="pt-4 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-4 gap-3 items-end"
+                    className="pt-4 border-t border-line grid grid-cols-1 sm:grid-cols-4 gap-3 items-end"
                   >
                     <div>
-                      <label className="block text-[11px] font-bold text-slate-600 mb-1">
+                      <label className="block text-[11px] font-bold text-ink-2 mb-1">
                         سقف اتاق‌های هم‌زمان پلتفرم
                       </label>
                       <input
@@ -449,11 +449,11 @@ export default function PlatformAdminPage() {
                         max={20}
                         value={maxRooms}
                         onChange={(e) => setMaxRooms(Number(e.target.value))}
-                        className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm"
+                        className="w-full px-3 py-2 rounded-xl border border-line text-sm"
                       />
                     </div>
                     <div>
-                      <label className="block text-[11px] font-bold text-slate-600 mb-1">
+                      <label className="block text-[11px] font-bold text-ink-2 mb-1">
                         حداکثر شرکت‌کننده در هر اتاق
                       </label>
                       <input
@@ -462,17 +462,17 @@ export default function PlatformAdminPage() {
                         max={200}
                         value={maxPerRoom}
                         onChange={(e) => setMaxPerRoom(Number(e.target.value))}
-                        className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm"
+                        className="w-full px-3 py-2 rounded-xl border border-line text-sm"
                       />
                     </div>
                     <div>
-                      <label className="block text-[11px] font-bold text-slate-600 mb-1">
+                      <label className="block text-[11px] font-bold text-ink-2 mb-1">
                         وضعیت سرور BigBlueButton
                       </label>
                       <select
                         value={bbbStatus}
                         onChange={(e) => setBbbStatus(e.target.value as typeof bbbStatus)}
-                        className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white"
+                        className="w-full px-3 py-2 rounded-xl border border-line text-sm bg-white"
                       >
                         <option value="healthy">سالم و پایدار (Healthy)</option>
                         <option value="degraded">تحت فشار (Degraded)</option>
@@ -481,7 +481,7 @@ export default function PlatformAdminPage() {
                     </div>
                     <button
                       type="submit"
-                      className="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold h-[38px] cursor-pointer"
+                      className="px-4 py-2 rounded-xl bg-ink hover:bg-slate-800 text-white text-xs font-bold h-[38px] cursor-pointer"
                     >
                       ذخیره ظرفیت سراسری
                     </button>
@@ -493,12 +493,12 @@ export default function PlatformAdminPage() {
             {tab === "tenants" && (
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <h2 className="text-lg font-extrabold text-slate-900">
+                  <h2 className="text-lg font-extrabold text-ink">
                     همه سازمان‌های مشتری ({formatNumber(data.tenants.length)})
                   </h2>
                   <button
                     onClick={() => setOpenCreateTenant(true)}
-                    className="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                    className="px-4 py-2.5 rounded-xl bg-primary hover:bg-primary-hover text-white text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 cursor-pointer"
                   >
                     <Plus className="w-4 h-4" />
                     <span>ثبت و راه‌اندازی سازمان جدید</span>
@@ -508,7 +508,7 @@ export default function PlatformAdminPage() {
                 <div className="surface-card overflow-hidden">
                   <div className="overflow-x-auto">
                     <table className="w-full text-xs text-start">
-                      <thead className="bg-slate-50 border-b border-slate-200 font-bold text-slate-500">
+                      <thead className="bg-fill border-b border-line font-bold text-ink-3">
                         <tr>
                           <th className="px-4 py-3 text-start">سازمان و زیردامنه</th>
                           <th className="px-4 py-3 text-start">پلن اشتراک</th>
@@ -521,19 +521,19 @@ export default function PlatformAdminPage() {
                       </thead>
                       <tbody className="divide-y divide-slate-100">
                         {data.tenants.map((t) => (
-                          <tr key={t.id} className="hover:bg-slate-50/70">
+                          <tr key={t.id} className="hover:bg-fill/70">
                             <td className="px-4 py-3.5">
                               <div className="flex items-center gap-2.5">
                                 <span className="w-3 h-3 rounded-full shrink-0" style={{ backgroundColor: t.brandColor }} />
                                 <div>
-                                  <p className="font-bold text-slate-900">{t.name}</p>
-                                  <p className="font-mono text-[11px] text-slate-400 ltr-num text-end">
+                                  <p className="font-bold text-ink">{t.name}</p>
+                                  <p className="font-mono text-[11px] text-ink-3 ltr-num text-end">
                                     {t.slug}.lms.paramistech.ir
                                   </p>
                                 </div>
                               </div>
                             </td>
-                            <td className="px-4 py-3.5 font-semibold text-slate-700">{t.planNameFa}</td>
+                            <td className="px-4 py-3.5 font-semibold text-ink-2">{t.planNameFa}</td>
                             <td className="px-4 py-3.5">
                               {formatNumber(t.usersCount)} / {formatNumber(t.maxUsers)}
                             </td>
@@ -545,7 +545,7 @@ export default function PlatformAdminPage() {
                             </td>
                             <td className="px-4 py-3.5">
                               <span className="inline-flex items-center gap-1">
-                                <HardDrive className="w-3.5 h-3.5 text-slate-400" />
+                                <HardDrive className="w-3.5 h-3.5 text-ink-3" />
                                 {formatStorage(t.storageUsedMb)} / {formatNumber(t.storageLimitGb)} GB
                               </span>
                             </td>
@@ -586,31 +586,31 @@ export default function PlatformAdminPage() {
                 {data.plans.map((p) => (
                   <div key={p.id} className="surface-card p-6 space-y-4">
                     <div>
-                      <span className="text-[11px] font-mono font-bold text-blue-600 uppercase">{p.code}</span>
-                      <h3 className="text-base font-extrabold text-slate-900 mt-0.5">{p.nameFa}</h3>
-                      <p className="text-sm font-bold text-slate-600 mt-1">
+                      <span className="text-[11px] font-mono font-bold text-primary uppercase">{p.code}</span>
+                      <h3 className="text-base font-extrabold text-ink mt-0.5">{p.nameFa}</h3>
+                      <p className="text-sm font-bold text-ink-2 mt-1">
                         {formatToman(p.priceMonthlyToman)} / ماه
                       </p>
                     </div>
-                    <div className="space-y-3 text-xs pt-3 border-t border-slate-100">
+                    <div className="space-y-3 text-xs pt-3 border-t border-line">
                       <div className="flex items-center justify-between">
-                        <span className="text-slate-600">حداکثر کاربران فعال</span>
+                        <span className="text-ink-2">حداکثر کاربران فعال</span>
                         <span className="font-bold">{formatNumber(p.maxUsers)} نفر</span>
                       </div>
                       <div className="flex items-center justify-between">
-                        <span className="text-slate-600">حداکثر کلاس‌ها</span>
+                        <span className="text-ink-2">حداکثر کلاس‌ها</span>
                         <span className="font-bold">{formatNumber(p.maxClasses)} کلاس</span>
                       </div>
                       <div className="flex items-center justify-between">
-                        <span className="text-slate-600">اتاق زنده هم‌زمان</span>
+                        <span className="text-ink-2">اتاق زنده هم‌زمان</span>
                         <span className="font-bold">{formatNumber(p.maxConcurrentRooms)} اتاق</span>
                       </div>
                       <div className="flex items-center justify-between">
-                        <span className="text-slate-600">فضای ذخیره‌سازی</span>
+                        <span className="text-ink-2">فضای ذخیره‌سازی</span>
                         <span className="font-bold">{formatNumber(p.storageLimitGb)} گیگابایت</span>
                       </div>
-                      <label className="flex items-center justify-between pt-2 border-t border-slate-100 cursor-pointer">
-                        <span className="font-medium text-slate-700">دسترسی به Paramis AI</span>
+                      <label className="flex items-center justify-between pt-2 border-t border-line cursor-pointer">
+                        <span className="font-medium text-ink-2">دسترسی به Paramis AI</span>
                         <input
                           type="checkbox"
                           checked={p.aiGatewayEnabled}
@@ -618,7 +618,7 @@ export default function PlatformAdminPage() {
                         />
                       </label>
                       <label className="flex items-center justify-between cursor-pointer">
-                        <span className="font-medium text-slate-700">برندینگ اختصاصی</span>
+                        <span className="font-medium text-ink-2">برندینگ اختصاصی</span>
                         <input
                           type="checkbox"
                           checked={p.customBranding}
@@ -626,7 +626,7 @@ export default function PlatformAdminPage() {
                         />
                       </label>
                       <label className="flex items-center justify-between cursor-pointer">
-                        <span className="font-medium text-slate-700">دامنه اختصاصی مشتری</span>
+                        <span className="font-medium text-ink-2">دامنه اختصاصی مشتری</span>
                         <input
                           type="checkbox"
                           checked={p.customDomain}
@@ -645,7 +645,7 @@ export default function PlatformAdminPage() {
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <Database className="w-5 h-5 text-emerald-600" />
-                      <h2 className="text-base font-extrabold text-slate-900">
+                      <h2 className="text-base font-extrabold text-ink">
                         وضعیت PostgreSQL Row-Level Security (RLS)
                       </h2>
                     </div>
@@ -657,11 +657,11 @@ export default function PlatformAdminPage() {
                     {data.rlsStatus.tables.map((tbl) => (
                       <div
                         key={tbl.table}
-                        className="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200/70 flex items-center justify-between text-xs"
+                        className="px-3 py-2 rounded-xl bg-fill border border-line flex items-center justify-between text-xs"
                       >
-                        <code className="font-mono text-[11px] text-slate-800 truncate">{tbl.table}</code>
+                        <code className="font-mono text-[11px] text-ink truncate">{tbl.table}</code>
                         <CheckCircle2
-                          className={`w-4 h-4 shrink-0 ${tbl.rlsEnabled ? "text-emerald-500" : "text-slate-300"}`}
+                          className={`w-4 h-4 shrink-0 ${tbl.rlsEnabled ? "text-emerald-500" : "text-ink-3"}`}
                         />
                       </div>
                     ))}
@@ -669,7 +669,7 @@ export default function PlatformAdminPage() {
                 </div>
 
                 <div className="surface-card overflow-hidden">
-                  <div className="px-5 py-4 border-b border-slate-100 font-extrabold text-sm text-slate-900">
+                  <div className="px-5 py-4 border-b border-line font-extrabold text-sm text-ink">
                     لاگ‌های امنیتی و حسابرسی سراسری (Audit Logs)
                   </div>
                   <div className="divide-y divide-slate-100 text-xs">
@@ -679,18 +679,18 @@ export default function PlatformAdminPage() {
                           <span
                             className={`px-2 py-0.5 rounded text-[10px] font-bold ${
                               l.scope === "platform"
-                                ? "bg-slate-900 text-white"
-                                : "bg-blue-50 text-blue-700"
+                                ? "bg-ink text-white"
+                                : "bg-primary-soft text-primary"
                             }`}
                           >
                             {l.scope === "platform" ? "پلتفرم" : "سازمان"}
                           </span>
-                          <span className="font-bold text-slate-900">{l.actorName}</span>
-                          <code className="font-mono text-[11px] bg-slate-100 px-2 py-0.5 rounded">
+                          <span className="font-bold text-ink">{l.actorName}</span>
+                          <code className="font-mono text-[11px] bg-fill px-2 py-0.5 rounded">
                             {l.action}
                           </code>
                         </div>
-                        <span className="text-slate-400">
+                        <span className="text-ink-3">
                           {formatJalaliDate(l.createdAt, { withTime: true })} · {l.ipAddress}
                         </span>
                       </div>
@@ -702,28 +702,28 @@ export default function PlatformAdminPage() {
 
             {tab === "checklist" && (
               <div className="surface-card p-6 space-y-5">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-line">
                   <div>
-                    <h2 className="text-base font-extrabold text-slate-900 flex items-center gap-2">
-                      <ClipboardCheck className="w-5 h-5 text-blue-600" />
+                    <h2 className="text-base font-extrabold text-ink flex items-center gap-2">
+                      <ClipboardCheck className="w-5 h-5 text-primary" />
                       <span>چک‌لیست معیارهای پذیرش MVP (Definition of Done)</span>
                     </h2>
-                    <p className="text-xs text-slate-500 mt-1">
-                      پیشرفت آماده‌سازی پروژه: <strong className="text-slate-900">{formatNumber(checkPct)}٪</strong> —{" "}
+                    <p className="text-xs text-ink-3 mt-1">
+                      پیشرفت آماده‌سازی پروژه: <strong className="text-ink">{formatNumber(checkPct)}٪</strong> —{" "}
                       {formatNumber(doneCount)} از {formatNumber(totalCheck)} مورد تکمیل‌شده
                     </p>
                   </div>
                   <button
                     onClick={handleCopyChecklist}
-                    className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                    className="px-4 py-2 rounded-xl bg-fill hover:bg-fill-hover text-ink text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
                   >
                     <Copy className="w-3.5 h-3.5" />
                     <span>کپی چک‌لیست</span>
                   </button>
                 </div>
 
-                <div className="h-2.5 rounded-full bg-slate-100 overflow-hidden">
-                  <div className="h-full bg-blue-600 transition-all" style={{ width: `${checkPct}%` }} />
+                <div className="h-2.5 rounded-full bg-fill overflow-hidden">
+                  <div className="h-full bg-primary transition-all" style={{ width: `${checkPct}%` }} />
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -733,7 +733,7 @@ export default function PlatformAdminPage() {
                       className={`p-3.5 rounded-xl border flex items-start gap-3 cursor-pointer transition ${
                         item.isCompleted
                           ? "bg-emerald-50/40 border-emerald-200"
-                          : "bg-white border-slate-200 hover:bg-slate-50"
+                          : "bg-white border-line hover:bg-fill"
                       }`}
                     >
                       <input
@@ -743,8 +743,8 @@ export default function PlatformAdminPage() {
                         className="mt-0.5 rounded accent-emerald-600"
                       />
                       <div>
-                        <p className="text-xs font-bold text-slate-900">{item.title}</p>
-                        <p className="text-[10px] font-mono text-slate-400 mt-0.5">{item.phase}</p>
+                        <p className="text-xs font-bold text-ink">{item.title}</p>
+                        <p className="text-[10px] font-mono text-ink-3 mt-0.5">{item.phase}</p>
                       </div>
                     </label>
                   ))}
@@ -760,66 +760,66 @@ export default function PlatformAdminPage() {
         <form onSubmit={handleCreateTenant} className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">نام سازمان *</label>
+              <label className="block text-xs font-bold text-ink-2 mb-1">نام سازمان *</label>
               <input
                 required
                 value={tName}
                 onChange={(e) => setTName(e.target.value)}
                 placeholder="آکادمی فناوری البرز"
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm"
+                className="w-full px-3 py-2 rounded-xl border border-line text-sm"
               />
             </div>
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">زیردامنه (انگلیسی) *</label>
+              <label className="block text-xs font-bold text-ink-2 mb-1">زیردامنه (انگلیسی) *</label>
               <input
                 required
                 dir="ltr"
                 value={tSlug}
                 onChange={(e) => setTSlug(e.target.value.replace(/[^a-zA-Z0-9-]/g, "").toLowerCase())}
                 placeholder="alborz-tech"
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-mono text-left"
+                className="w-full px-3 py-2 rounded-xl border border-line text-sm font-mono text-left"
               />
             </div>
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">پلن اشتراک</label>
-              <select value={tPlan} onChange={(e) => setTPlan(e.target.value)} className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white">
+              <label className="block text-xs font-bold text-ink-2 mb-1">پلن اشتراک</label>
+              <select value={tPlan} onChange={(e) => setTPlan(e.target.value)} className="w-full px-3 py-2 rounded-xl border border-line text-sm bg-white">
                 <option value="starter">Starter</option>
                 <option value="professional">Professional</option>
                 <option value="enterprise">Enterprise</option>
               </select>
             </div>
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">رنگ برند</label>
-              <input type="color" value={tColor} onChange={(e) => setTColor(e.target.value)} className="w-full h-[38px] rounded-xl border border-slate-200 cursor-pointer" />
+              <label className="block text-xs font-bold text-ink-2 mb-1">رنگ برند</label>
+              <input type="color" value={tColor} onChange={(e) => setTColor(e.target.value)} className="w-full h-[38px] rounded-xl border border-line cursor-pointer" />
             </div>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">نام مالک اولیه *</label>
+              <label className="block text-xs font-bold text-ink-2 mb-1">نام مالک اولیه *</label>
               <input
                 required
                 value={ownerName}
                 onChange={(e) => setOwnerName(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm"
+                className="w-full px-3 py-2 rounded-xl border border-line text-sm"
               />
             </div>
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">ایمیل مالک *</label>
+              <label className="block text-xs font-bold text-ink-2 mb-1">ایمیل مالک *</label>
               <input
                 required
                 type="email"
                 dir="ltr"
                 value={ownerEmail}
                 onChange={(e) => setOwnerEmail(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm text-left"
+                className="w-full px-3 py-2 rounded-xl border border-line text-sm text-left"
               />
             </div>
           </div>
           <div className="flex justify-end gap-2 pt-2">
-            <button type="button" onClick={() => setOpenCreateTenant(false)} className="px-4 py-2 rounded-xl bg-slate-100 text-sm font-bold cursor-pointer">انصراف</button>
-            <button type="submit" className="bg-blue-600 text-white px-5 py-2 rounded-xl text-sm font-bold cursor-pointer">ایجاد سازمان</button>
+            <button type="button" onClick={() => setOpenCreateTenant(false)} className="px-4 py-2 rounded-xl bg-fill text-sm font-bold cursor-pointer">انصراف</button>
+            <button type="submit" className="bg-primary text-white px-5 py-2 rounded-xl text-sm font-bold cursor-pointer">ایجاد سازمان</button>
           </div>
         </form>
       </Modal>

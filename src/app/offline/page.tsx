@@ -12,14 +12,14 @@ export default function OfflinePage() {
         <div className="flex justify-center">
           <ParamisLogo subtitle="حالت آفلاین" />
         </div>
-        <h1 className="text-lg font-extrabold text-slate-900">شما آفلاین هستید</h1>
-        <p className="text-sm text-slate-600 leading-relaxed">
+        <h1 className="text-lg font-extrabold text-ink">شما آفلاین هستید</h1>
+        <p className="text-sm text-ink-2 leading-relaxed">
           اتصال اینترنت برقرار نیست. صفحات عمومی و منابع ثابت در دسترس هستند؛ برای ورود به کلاس‌های
           آنلاین و داده‌های سازمانی، اتصال را بررسی کنید.
         </p>
         <Link
           href="/"
-          className="inline-block px-5 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-bold"
+          className="inline-block px-5 py-2.5 rounded-xl bg-primary text-white text-sm font-bold"
         >
           بازگشت به صفحه اصلی
         </Link>

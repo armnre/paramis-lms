@@ -42,8 +42,8 @@ function ResetInner() {
       <Link href="/login" className="inline-block mb-6">
         <ParamisLogo subtitle="تعیین رمز عبور جدید" />
       </Link>
-      <h1 className="text-xl font-extrabold text-slate-900">رمز عبور جدید</h1>
-      <p className="text-sm text-slate-500 mt-1 mb-6">
+      <h1 className="text-xl font-extrabold text-ink">رمز عبور جدید</h1>
+      <p className="text-sm text-ink-3 mt-1 mb-6">
         رمز عبور جدید باید حداقل ۸ کاراکتر باشد.
       </p>
 
@@ -56,7 +56,7 @@ function ResetInner() {
       ) : (
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1.5">رمز عبور جدید</label>
+            <label className="block text-xs font-bold text-ink-2 mb-1.5">رمز عبور جدید</label>
             <PasswordInput
               required
               minLength={8}
@@ -69,7 +69,7 @@ function ResetInner() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white font-bold text-sm transition cursor-pointer"
+            className="w-full py-3 rounded-xl bg-primary hover:bg-primary-hover disabled:opacity-60 text-white font-bold text-sm transition cursor-pointer"
           >
             {loading ? "در حال ذخیره..." : "تغییر رمز عبور"}
           </button>
@@ -82,7 +82,7 @@ function ResetInner() {
 export default function ResetPasswordPage() {
   return (
     <div className="min-h-screen bg-bg flex items-center justify-center py-10 px-4">
-      <Suspense fallback={<div className="text-sm text-slate-500">در حال بارگذاری...</div>}>
+      <Suspense fallback={<div className="text-sm text-ink-3">در حال بارگذاری...</div>}>
         <ResetInner />
       </Suspense>
     </div>

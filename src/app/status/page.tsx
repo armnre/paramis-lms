@@ -59,14 +59,14 @@ export default function StatusPage() {
 
   return (
     <div className="min-h-screen bg-fill">
-      <header className="bg-white border-b border-slate-200/80">
+      <header className="bg-white border-b border-line/80">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           <Link href="/">
             <ParamisLogo subtitle="وضعیت سرویس و نقشه راه" />
           </Link>
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-600 hover:text-blue-600"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink-2 hover:text-primary"
           >
             <ArrowRight className="w-4 h-4" />
             <span>بازگشت به صفحه اصلی</span>
@@ -103,12 +103,12 @@ export default function StatusPage() {
             return (
               <div key={s.name} className="surface-card p-5 flex items-center justify-between gap-4">
                 <div className="flex items-center gap-3.5">
-                  <div className="w-10 h-10 rounded-xl bg-slate-100 text-blue-600 flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-xl bg-fill text-primary flex items-center justify-center shrink-0">
                     <Icon className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="text-sm font-bold text-slate-900">{s.name}</h3>
-                    <p className="text-xs text-slate-500 mt-0.5">{s.latency}</p>
+                    <h3 className="text-sm font-bold text-ink">{s.name}</h3>
+                    <p className="text-xs text-ink-3 mt-0.5">{s.latency}</p>
                   </div>
                 </div>
                 <span className="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold whitespace-nowrap">
@@ -123,17 +123,17 @@ export default function StatusPage() {
         <div className="surface-card p-6 space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Activity className="w-5 h-5 text-blue-600" />
-              <h2 className="text-base font-bold text-slate-900">ظرفیت لحظه‌ای کلاس‌های آنلاین هم‌زمان</h2>
+              <Activity className="w-5 h-5 text-primary" />
+              <h2 className="text-base font-bold text-ink">ظرفیت لحظه‌ای کلاس‌های آنلاین هم‌زمان</h2>
             </div>
-            <span className="text-sm font-bold text-slate-800">
+            <span className="text-sm font-bold text-ink">
               {formatNumber(stats?.totalCurrentParticipants ?? 0)} از{" "}
               {formatNumber(stats?.totalTheoreticalCapacity ?? 150)} شرکت‌کننده
             </span>
           </div>
-          <div className="h-3 rounded-full bg-slate-100 overflow-hidden">
+          <div className="h-3 rounded-full bg-fill overflow-hidden">
             <div
-              className="h-full bg-blue-600 rounded-full transition-all"
+              className="h-full bg-primary rounded-full transition-all"
               style={{
                 width: `${Math.min(
                   100,
@@ -146,25 +146,25 @@ export default function StatusPage() {
               }}
             />
           </div>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-ink-3">
             محدودیت اولیه: ۳ اتاق مستقل هم‌زمان در سطح کل پلتفرم، هر اتاق تا ۵۰ نفر (مجموع ۱۵۰ نفر نظری).
           </p>
         </div>
 
         {/* 6-Phase Roadmap */}
         <div className="space-y-4">
-          <h2 className="text-lg font-extrabold text-slate-900">نقشه راه توسعه محصول (۶ فاز)</h2>
+          <h2 className="text-lg font-extrabold text-ink">نقشه راه توسعه محصول (۶ فاز)</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {ROADMAP.map((r) => (
               <div key={r.phase} className="surface-card p-5 space-y-2.5">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-mono font-bold text-blue-600 ltr-num">{r.phase}</span>
-                  <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700">
+                  <span className="text-xs font-mono font-bold text-primary ltr-num">{r.phase}</span>
+                  <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-primary-soft text-primary">
                     {r.status}
                   </span>
                 </div>
-                <p className="text-xs text-slate-600 leading-relaxed">{r.desc}</p>
-                <p className="text-[11px] text-slate-400 pt-1">برآورد زمان‌بندی: {r.duration}</p>
+                <p className="text-xs text-ink-2 leading-relaxed">{r.desc}</p>
+                <p className="text-[11px] text-ink-3 pt-1">برآورد زمان‌بندی: {r.duration}</p>
               </div>
             ))}
           </div>

@@ -71,10 +71,10 @@ export default function ParamisAiPage() {
           <div className="w-14 h-14 rounded-2xl bg-violet-50 text-violet-600 flex items-center justify-center mx-auto">
             <Lock className="w-7 h-7" />
           </div>
-          <h2 className="text-lg font-extrabold text-slate-900">
+          <h2 className="text-lg font-extrabold text-ink">
             این قابلیت در پلن «{me?.activeTenant?.plan?.nameFa}» غیرفعال است
           </h2>
-          <p className="text-sm text-slate-600 leading-relaxed">
+          <p className="text-sm text-ink-2 leading-relaxed">
             بر اساس سیستم مرکزی Entitlements، دسترسی به درگاه هوش مصنوعی Paramis AI در پلن‌های حرفه‌ای (Professional) و سازمانی (Enterprise) فعال می‌شود.
           </p>
           <Link
@@ -91,7 +91,7 @@ export default function ParamisAiPage() {
             <ToastBanner message={error} type="error" onClose={() => setError(null)} />
             <form onSubmit={handleRun} className="space-y-4">
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-2">حالت دستیار هوشمند</label>
+                <label className="block text-xs font-bold text-ink-2 mb-2">حالت دستیار هوشمند</label>
                 <div className="grid grid-cols-2 gap-2">
                   {MODES.map((m) => (
                     <button
@@ -101,7 +101,7 @@ export default function ParamisAiPage() {
                       className={`px-3 py-2.5 rounded-xl text-xs font-bold border transition cursor-pointer ${
                         mode === m.id
                           ? "tenant-soft tenant-border"
-                          : "bg-white border-slate-200 text-slate-600 hover:bg-slate-50"
+                          : "bg-white border-line text-ink-2 hover:bg-fill"
                       }`}
                     >
                       {m.label}
@@ -111,11 +111,11 @@ export default function ParamisAiPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">دوره مرجع (محدود به سازمان شما)</label>
+                <label className="block text-xs font-bold text-ink-2 mb-1">دوره مرجع (محدود به سازمان شما)</label>
                 <select
                   value={courseId}
                   onChange={(e) => setCourseId(e.target.value)}
-                  className="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm bg-white"
+                  className="w-full px-3 py-2.5 rounded-xl border border-line text-sm bg-white"
                 >
                   {courses.map((c) => (
                     <option key={c.id} value={c.id}>{c.title}</option>
@@ -124,14 +124,14 @@ export default function ParamisAiPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">موضوع یا پرسش آموزشی *</label>
+                <label className="block text-xs font-bold text-ink-2 mb-1">موضوع یا پرسش آموزشی *</label>
                 <textarea
                   required
                   rows={4}
                   value={prompt}
                   onChange={(e) => setPrompt(e.target.value)}
                   placeholder="مثلاً: طراحی سیستم RAG برای اسناد فارسی و جلوگیری از نشت داده بین سازمان‌ها"
-                  className="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm"
+                  className="w-full px-3 py-2.5 rounded-xl border border-line text-sm"
                 />
               </div>
 
@@ -147,10 +147,10 @@ export default function ParamisAiPage() {
           </div>
 
           <div className="lg:col-span-7 surface-card p-6 flex flex-col">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
+            <div className="flex items-center justify-between pb-3 border-b border-line mb-4">
               <div className="flex items-center gap-2">
                 <Sparkles className="w-4 h-4 text-violet-600" />
-                <h3 className="text-sm font-extrabold text-slate-900">خروجی دستیار هوشمند</h3>
+                <h3 className="text-sm font-extrabold text-ink">خروجی دستیار هوشمند</h3>
               </div>
               {provider && (
                 <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-violet-50 text-violet-700">
@@ -159,13 +159,13 @@ export default function ParamisAiPage() {
               )}
             </div>
             {output ? (
-              <div className="text-sm text-slate-800 leading-8 whitespace-pre-line bg-slate-50 rounded-xl p-5 border border-slate-100 flex-1">
+              <div className="text-sm text-ink leading-8 whitespace-pre-line bg-fill rounded-xl p-5 border border-line flex-1">
                 {output}
               </div>
             ) : (
-              <div className="flex-1 flex flex-col items-center justify-center text-center py-12 text-slate-400">
+              <div className="flex-1 flex flex-col items-center justify-center text-center py-12 text-ink-3">
                 <Sparkles className="w-10 h-10 mb-3 opacity-50" />
-                <p className="text-sm font-medium text-slate-600">آماده تولید محتوا و پاسخ‌گویی آموزشی</p>
+                <p className="text-sm font-medium text-ink-2">آماده تولید محتوا و پاسخ‌گویی آموزشی</p>
                 <p className="text-xs mt-1 max-w-sm">
                   حالت مورد نظر و موضوع را انتخاب کنید تا سؤالات آزمون، خلاصه درس یا برنامه مطالعه تولید شود.
                 </p>

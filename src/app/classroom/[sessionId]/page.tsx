@@ -235,22 +235,6 @@ function ClassroomInner() {
     }
   };
 
-  const handleSimulateLoad = async (payload: { delta?: number; targetSimulated?: number }) => {
-    setNotice(null);
-    const res = await fetch(`/api/v1/sessions/${sessionId}/simulate-load`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-    });
-    const d = await res.json();
-    if (!res.ok) {
-      setNotice(d.error ?? "خطای ظرفیت");
-      return;
-    }
-    setNotice(`تست ظرفیت به‌روزرسانی شد: ${formatNumber(d.totalParticipants)} از ${formatNumber(d.maxParticipants)} نفر.`);
-    fetchSessionState();
-  };
-
   const handleSendChat = (e: React.FormEvent) => {
     e.preventDefault();
     if (!chatInput.trim()) return;
@@ -636,11 +620,6 @@ function ClassroomInner() {
                   />
                 </div>
               ))}
-              {(session?.simulatedParticipants ?? 0) > 0 && (
-                <div className="px-3 py-2 rounded-xl border border-dashed border-white/15 text-[11px] text-white/45">
-                  + {formatNumber(session?.simulatedParticipants ?? 0)} شرکت‌کننده متصل در خوشه
-                </div>
-              )}
             </div>
           )}
         </aside>
@@ -657,40 +636,8 @@ function ClassroomInner() {
           )}
 
           {bbbMode === "paramis_smart_room" && !externalUrl && (
-            <div className="px-4 py-2.5 rounded-xl bg-accent/10 border border-accent/25 text-[#BAE6FD] text-xs leading-6">
-              <strong>حالت اتاق هوشمند پارامیس:</strong> جریان ویدیویی واقعی BigBlueButton در این محیط پیکربندی نشده
-              است. مدیریت جلسه، کنترل ظرفیت و حضور و غیاب واقعی هستند.
-            </div>
-          )}
-
-          {roomRole === "moderator" && session && !externalUrl && process.env.NODE_ENV !== "production" && (
-            <div className="px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs">
-              <div className="flex items-center gap-2 text-white/65">
-                <Zap className="w-4 h-4 text-[#FFC978]" aria-hidden="true" />
-                ابزار استاد — تست ظرفیت {formatNumber(session.maxParticipants)} نفره اتاق:
-              </div>
-              <div className="flex items-center gap-2">
-                <button
-                  onClick={() => handleSimulateLoad({ delta: 5 })}
-                  className="px-2.5 h-8 rounded-lg bg-white/[0.08] hover:bg-white/[0.14] text-white/85 font-bold cursor-pointer transition-colors"
-                >
-                  +۵ نفر
-                </button>
-                <button
-                  onClick={() =>
-                    handleSimulateLoad({ targetSimulated: Math.max(0, session.maxParticipants - session.currentParticipants) })
-                  }
-                  className="px-2.5 h-8 rounded-lg bg-primary hover:bg-primary-hover text-white font-bold cursor-pointer transition-colors"
-                >
-                  تکمیل ظرفیت
-                </button>
-                <button
-                  onClick={() => handleSimulateLoad({ targetSimulated: session.maxParticipants + 1 })}
-                  className="px-2.5 h-8 rounded-lg bg-danger/18 border border-danger/35 text-[#FF9BA6] font-bold cursor-pointer transition-colors"
-                >
-                  تست عبور از سقف
-                </button>
-              </div>
+            <div className="px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white/75 text-xs leading-6">
+              سرور کلاس آنلاین هنوز متصل نشده است. لطفاً به مدیر آموزشگاه اطلاع دهید.
             </div>
           )}
 

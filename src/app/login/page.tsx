@@ -18,53 +18,7 @@ import { ParamisLogo } from "@/components/ParamisLogo";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { Button, Field, Input, ToastBanner } from "@/components/ui";
 
-const DEMO_ENABLED =
-  process.env.NEXT_PUBLIC_ENABLE_DEMO_ACCOUNTS !== "false" &&
-  (process.env.NODE_ENV !== "production" ||
-    process.env.NEXT_PUBLIC_ENABLE_DEMO_ACCOUNTS === "true");
 
-const DEMO_ACCOUNTS = [
-  {
-    label: "مدیر کل پلتفرم",
-    sub: "کنترل SaaS، ظرفیت BBB و سازمان‌های مشتری",
-    email: "superadmin@paramistech.ir",
-    badge: "Super Admin",
-    icon: ShieldCheck,
-    tint: "#0A1A30",
-  },
-  {
-    label: "مالک آکادمی پارس",
-    sub: "دکتر سارا محمدی · پلن حرفه‌ای",
-    email: "owner-a@paramistech.ir",
-    badge: "academy-a",
-    icon: Building2,
-    tint: "#2F5BEA",
-  },
-  {
-    label: "مالک آموزشگاه آتیه",
-    sub: "آرش کریمی · پلن شروع",
-    email: "owner-b@paramistech.ir",
-    badge: "academy-b",
-    icon: Building2,
-    tint: "#19A878",
-  },
-  {
-    label: "استاد چندسازمانی",
-    sub: "امیرحسین نوری · عضو هم‌زمان دو سازمان",
-    email: "instructor@paramistech.ir",
-    badge: "Instructor",
-    icon: UserCheck,
-    tint: "#0F9F8F",
-  },
-  {
-    label: "دانشجوی دوره",
-    sub: "مریم رضایی · دانشجو در سازمان A",
-    email: "student-a@paramistech.ir",
-    badge: "Student",
-    icon: GraduationCap,
-    tint: "#0EA5E9",
-  },
-];
 
 export default function LoginPage() {
   const router = useRouter();
@@ -239,46 +193,6 @@ export default function LoginPage() {
               </div>
             </div>
 
-            {/* Demo accounts */}
-            {DEMO_ENABLED && (
-              <div className="mt-6">
-                <div className="flex items-center gap-2 mb-3">
-                  <div className="w-2 h-2 rounded-full bg-success" aria-hidden="true" />
-                  <p className="text-xs font-bold text-body-2">
-                    حساب‌های آزمایشی — رمز عبور همه:{" "}
-                    <code className="font-mono bg-primary-soft text-primary px-1.5 py-0.5 rounded">
-                      Paramis123!
-                    </code>
-                  </p>
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  {DEMO_ACCOUNTS.map((acc) => (
-                    <button
-                      key={acc.email}
-                      type="button"
-                      disabled={loading}
-                      onClick={() => {
-                        setIdentifier(acc.email);
-                        setPassword("Paramis123!");
-                        doLogin(acc.email, "Paramis123!");
-                      }}
-                      className="surface-card p-3 flex items-center gap-3 hover:border-[rgba(30, 111, 241,0.32)] hover:shadow-[var(--shadow-md)] hover:-translate-y-px transition-all text-start cursor-pointer disabled:opacity-50 disabled:translate-y-0"
-                    >
-                      <div
-                        className="w-9 h-9 rounded-xl text-white flex items-center justify-center shrink-0"
-                        style={{ backgroundColor: acc.tint }}
-                      >
-                        <acc.icon className="w-[18px] h-[18px]" aria-hidden="true" />
-                      </div>
-                      <div className="min-w-0">
-                        <p className="text-xs font-bold text-ink truncate">{acc.label}</p>
-                        <p className="text-[10px] text-ink-3 truncate">{acc.sub}</p>
-                      </div>
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
           </div>
         </div>
       </main>

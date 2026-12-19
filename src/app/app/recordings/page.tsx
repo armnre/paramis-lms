@@ -110,15 +110,15 @@ export default function RecordingsPage() {
                     <span className={`px-2.5 py-0.5 rounded-full border text-[11px] font-bold ${meta.className}`}>
                       {meta.label}
                     </span>
-                    <span className="text-[11px] text-slate-400">{formatJalaliDate(r.createdAt)}</span>
+                    <span className="text-[11px] text-ink-3">{formatJalaliDate(r.createdAt)}</span>
                   </div>
-                  <h3 className="text-base font-bold text-slate-900 mt-2.5">{r.title}</h3>
-                  <p className="text-xs text-slate-500 mt-0.5">{r.classTitle}</p>
-                  <p className="text-xs text-slate-600 mt-2.5 leading-relaxed">{r.summaryText}</p>
+                  <h3 className="text-base font-bold text-ink mt-2.5">{r.title}</h3>
+                  <p className="text-xs text-ink-3 mt-0.5">{r.classTitle}</p>
+                  <p className="text-xs text-ink-2 mt-2.5 leading-relaxed">{r.summaryText}</p>
                 </div>
 
-                <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-3 text-xs text-slate-500">
+                <div className="pt-3 border-t border-line flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-3 text-xs text-ink-3">
                     <span className="inline-flex items-center gap-1">
                       <Clock className="w-3.5 h-3.5" />
                       {formatNumber(r.durationMinutes)} دقیقه
@@ -133,7 +133,7 @@ export default function RecordingsPage() {
                       <button
                         disabled={syncingId === r.id}
                         onClick={() => handleSync(r.id)}
-                        className="px-3 py-1.5 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                        className="px-3 py-1.5 rounded-lg bg-primary-soft text-primary hover:bg-blue-100 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
                       >
                         <RefreshCw className={`w-3.5 h-3.5 ${syncingId === r.id ? "animate-spin" : ""}`} />
                         <span>همگام‌سازی و انتشار</span>
@@ -181,14 +181,14 @@ export default function RecordingsPage() {
                 />
               </div>
             )}
-            <div className={`${playing.playbackUrl ? "hidden" : ""} rounded-2xl bg-slate-900 text-white p-8 flex flex-col justify-between min-h-[260px] relative overflow-hidden`}>
-              <div className="flex items-center justify-between text-xs text-slate-300">
+            <div className={`${playing.playbackUrl ? "hidden" : ""} rounded-2xl bg-ink text-white p-8 flex flex-col justify-between min-h-[260px] relative overflow-hidden`}>
+              <div className="flex items-center justify-between text-xs text-ink-3">
                 <span className="px-2.5 py-1 rounded-full bg-white/10">بازپخش تعاملی BBB Presentation</span>
                 <span>{playing.courseTitle}</span>
               </div>
               <div className="my-6 space-y-2">
                 <h4 className="text-xl font-extrabold">{playing.title}</h4>
-                <p className="text-sm text-slate-300 max-w-xl leading-relaxed">{playing.summaryText}</p>
+                <p className="text-sm text-ink-3 max-w-xl leading-relaxed">{playing.summaryText}</p>
               </div>
               <div className="space-y-2">
                 <input
@@ -199,7 +199,7 @@ export default function RecordingsPage() {
                   onChange={(e) => setPlayProgress(Number(e.target.value))}
                   className="w-full accent-blue-500 cursor-pointer"
                 />
-                <div className="flex items-center justify-between text-[11px] text-slate-400">
+                <div className="flex items-center justify-between text-[11px] text-ink-3">
                   <span>
                     دقیقه {formatNumber(Math.round((playProgress / 100) * playing.durationMinutes))} از{" "}
                     {formatNumber(playing.durationMinutes)}

@@ -90,7 +90,7 @@ export default function NotificationsPage() {
           <>
             <button
               onClick={markAllRead}
-              className="bg-white border border-slate-200 px-3.5 py-2.5 rounded-xl text-xs font-bold text-slate-700 inline-flex items-center gap-1.5 cursor-pointer"
+              className="bg-white border border-line px-3.5 py-2.5 rounded-xl text-xs font-bold text-ink-2 inline-flex items-center gap-1.5 cursor-pointer"
             >
               <CheckCheck className="w-4 h-4" />
               <span>خواندن همه</span>
@@ -112,7 +112,7 @@ export default function NotificationsPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div className="lg:col-span-7 space-y-3">
-          <h2 className="text-sm font-extrabold text-slate-900">صندوق اعلان‌های شخصی شما</h2>
+          <h2 className="text-sm font-extrabold text-ink">صندوق اعلان‌های شخصی شما</h2>
           {notifs.length === 0 ? (
             <EmptyState title="اعلانی وجود ندارد" description="همه رویدادهای آموزشی مهم در این بخش نمایش داده می‌شوند." icon={Bell} />
           ) : (
@@ -120,16 +120,16 @@ export default function NotificationsPage() {
               <div
                 key={n.id}
                 className={`surface-card p-4 flex items-start justify-between gap-3 ${
-                  !n.isRead ? "border-blue-200 bg-blue-50/30" : ""
+                  !n.isRead ? "border-blue-200 bg-primary-soft/30" : ""
                 }`}
               >
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
                     {!n.isRead && <span className="w-2 h-2 rounded-full tenant-bg" />}
-                    <p className="text-sm font-bold text-slate-900">{n.title}</p>
+                    <p className="text-sm font-bold text-ink">{n.title}</p>
                   </div>
-                  <p className="text-xs text-slate-600 leading-relaxed">{n.body}</p>
-                  <p className="text-[11px] text-slate-400">
+                  <p className="text-xs text-ink-2 leading-relaxed">{n.body}</p>
+                  <p className="text-[11px] text-ink-3">
                     {formatJalaliDate(n.createdAt, { withTime: true })} · کانال: {n.channel}
                   </p>
                 </div>
@@ -139,15 +139,15 @@ export default function NotificationsPage() {
         </div>
 
         <div className="lg:col-span-5 space-y-3">
-          <h2 className="text-sm font-extrabold text-slate-900 flex items-center gap-2">
+          <h2 className="text-sm font-extrabold text-ink flex items-center gap-2">
             <Megaphone className="w-4 h-4 tenant-text" />
             <span>تابلوی اطلاعیه‌های سازمان</span>
           </h2>
           {anns.map((a) => (
             <div key={a.id} className="surface-card p-4 space-y-1.5">
-              <p className="text-sm font-bold text-slate-900">{a.title}</p>
-              <p className="text-xs text-slate-600 leading-relaxed">{a.body}</p>
-              <p className="text-[11px] text-slate-400 pt-1">
+              <p className="text-sm font-bold text-ink">{a.title}</p>
+              <p className="text-xs text-ink-2 leading-relaxed">{a.body}</p>
+              <p className="text-[11px] text-ink-3 pt-1">
                 نویسنده: {a.authorName ?? "مدیریت"} · {formatJalaliDate(a.createdAt)}
               </p>
             </div>
@@ -158,36 +158,36 @@ export default function NotificationsPage() {
       <Modal open={openCreate} onClose={() => setOpenCreate(false)} title="ارسال اطلاعیه به اعضای سازمان">
         <form onSubmit={handleSend} className="space-y-4">
           <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">عنوان اطلاعیه *</label>
+            <label className="block text-xs font-bold text-ink-2 mb-1">عنوان اطلاعیه *</label>
             <input
               required
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm"
+              className="w-full px-3 py-2 rounded-xl border border-line text-sm"
             />
           </div>
           <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">متن اطلاعیه *</label>
+            <label className="block text-xs font-bold text-ink-2 mb-1">متن اطلاعیه *</label>
             <textarea
               required
               rows={4}
               value={body}
               onChange={(e) => setBody(e.target.value)}
-              className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm"
+              className="w-full px-3 py-2 rounded-xl border border-line text-sm"
             />
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">مخاطبان</label>
-              <select value={targetRole} onChange={(e) => setTargetRole(e.target.value)} className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white">
+              <label className="block text-xs font-bold text-ink-2 mb-1">مخاطبان</label>
+              <select value={targetRole} onChange={(e) => setTargetRole(e.target.value)} className="w-full px-3 py-2 rounded-xl border border-line text-sm bg-white">
                 <option value="all">همه اعضای سازمان</option>
                 <option value="student">فقط دانشجویان</option>
                 <option value="instructor">فقط اساتید</option>
               </select>
             </div>
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">کانال ارسال</label>
-              <select value={channel} onChange={(e) => setChannel(e.target.value)} className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white">
+              <label className="block text-xs font-bold text-ink-2 mb-1">کانال ارسال</label>
+              <select value={channel} onChange={(e) => setChannel(e.target.value)} className="w-full px-3 py-2 rounded-xl border border-line text-sm bg-white">
                 <option value="in_app">اعلان داخل سامانه</option>
                 <option value="email">ایمیل + سامانه</option>
                 <option value="sms">پیامک + سامانه</option>
@@ -196,7 +196,7 @@ export default function NotificationsPage() {
             </div>
           </div>
           <div className="flex justify-end gap-2">
-            <button type="button" onClick={() => setOpenCreate(false)} className="px-4 py-2 rounded-xl bg-slate-100 text-sm font-bold cursor-pointer">انصراف</button>
+            <button type="button" onClick={() => setOpenCreate(false)} className="px-4 py-2 rounded-xl bg-fill text-sm font-bold cursor-pointer">انصراف</button>
             <button type="submit" className="tenant-bg text-white px-5 py-2 rounded-xl text-sm font-bold cursor-pointer">انتشار اطلاعیه</button>
           </div>
         </form>

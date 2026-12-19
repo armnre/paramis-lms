@@ -474,9 +474,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     g.items.filter((i) => i.show).map((i) => ({ href: i.href, label: i.label, icon: i.icon, search: i.search, group: g.label }))
   );
 
-  const bottomNavItems = navGroups
-    .flatMap((g) => g.items)
-    .filter((i) => ["/app", "/app/sessions", "/app/courses", "/app/notifications", "/app/profile"].includes(i.href))
+  const BOTTOM_NAV: Record<typeof kind, string[]> = {
+    student: ["/app", "/app/sessions", "/app/assignments", "/app/exams", "/app/notifications"],
+    instructor: ["/app", "/app/sessions", "/app/attendance", "/app/assignments", "/app/notifications"],
+    admin: ["/app", "/app/sessions", "/app/users", "/app/classes", "/app/notifications"],
+  };
+  const allItems = navGroups.flatMap((g) => g.items);
+  const bottomNavItems = BOTTOM_NAV[kind]
+    .map((href) => allItems.find((i) => i.href === href))
+    .filter((i): i is (typeof allItems)[number] => Boolean(i))
     .slice(0, 5);
 
   const navList = (
@@ -489,7 +495,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       {filteredGroups.map((group) => (
         <div key={group.id} className="mb-4 last:mb-0">
           {group.label && !collapsed && (
-            <p className="px-3 pb-1.5 text-[10px] font-bold tracking-[0.09em] text-ink-3 uppercase">
+            <p className="px-2.5 pb-1.5 text-[11px] font-semibold text-ink-3">
               {group.label}
             </p>
           )}
@@ -506,25 +512,18 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   aria-current={isActive ? "page" : undefined}
                   title={collapsed ? item.label : undefined}
                   className={cn(
-                    "group relative flex items-center gap-2.5 rounded-xl text-[13px] font-medium cursor-pointer",
-                    "transition-[background-color,color,transform] duration-[160ms]",
-                    "px-3 py-2.5",
+                    "group relative flex items-center gap-2.5 rounded-lg text-[13.5px] font-medium cursor-pointer",
+                    "transition-colors duration-[140ms]",
+                    "px-2.5 py-2",
                     isActive
-                      ? "tenant-soft font-bold"
-                      : "text-body-2 hover:bg-fill hover:text-ink"
+                      ? "bg-surface text-ink font-semibold shadow-[var(--shadow-xs)] ring-1 ring-line"
+                      : "text-body-2 hover:bg-fill-hover hover:text-ink"
                   )}
                 >
-                  {isActive && (
-                    <span
-                      className="absolute inset-y-1.5 start-0 w-[3px] rounded-full"
-                      style={{ backgroundColor: accent }}
-                      aria-hidden="true"
-                    />
-                  )}
                   <Icon
                     className={cn(
                       "w-[18px] h-[18px] shrink-0 transition-colors",
-                      isActive ? "" : "text-body-3 group-hover:text-body-2"
+                      isActive ? "text-[var(--tenant-accent)]" : "text-body-3 group-hover:text-body-2"
                     )}
                     aria-hidden="true"
                   />
@@ -562,7 +561,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         {/* Desktop sidebar (RTL start) */}
         <aside
           className={cn(
-            "hidden lg:flex flex-col shrink-0 sticky top-0 h-screen z-20 bg-white border-e border-line transition-[width] duration-[220ms] ease-[cubic-bezier(0.16,1,0.3,1)]",
+            "hidden lg:flex flex-col shrink-0 sticky top-0 h-screen z-20 bg-fill border-e border-line transition-[width] duration-[220ms] ease-[cubic-bezier(0.16,1,0.3,1)]",
             collapsed ? "w-[76px]" : "w-[268px]"
           )}
         >
@@ -749,7 +748,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         {/* Main column */}
         <div className="flex-1 min-w-0 flex flex-col">
           {/* Topbar */}
-          <header className="h-16 bg-white/85 backdrop-blur-md border-b border-line sticky top-0 z-30 px-4 sm:px-6 flex items-center justify-between gap-3">
+          <header className="h-14 bg-bg/80 backdrop-blur-xl border-b border-line sticky top-0 z-30 px-4 sm:px-6 flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 min-w-0">
               <IconButton icon={Menu} label="باز کردن منو" onClick={() => setMobileOpen(true)} className="lg:hidden" />
               <IconButton
@@ -911,7 +910,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
         {/* Mobile bottom nav */}
         <nav
-          className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/90 backdrop-blur-xl border-t border-line px-2 pt-1.5 pb-[calc(0.375rem+env(safe-area-inset-bottom))] grid grid-cols-5 shadow-[0_-8px_24px_-16px_rgba(23,26,43,0.25)]"
+          className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-surface/90 backdrop-blur-xl border-t border-line px-2 pt-1.5 pb-[calc(0.375rem+env(safe-area-inset-bottom))] grid grid-flow-col auto-cols-fr"
           aria-label="ناوبری سریع موبایل"
         >
           {bottomNavItems.map((item) => {
@@ -925,13 +924,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 aria-current={isActive ? "page" : undefined}
                 className={cn(
                   "relative flex flex-col items-center gap-0.5 py-1.5 min-h-[52px] justify-center rounded-2xl text-[10px] font-semibold cursor-pointer transition-all active:scale-95",
-                  isActive ? "text-primary bg-primary-soft" : "text-ink-2 hover:text-body"
+                  isActive ? "text-ink" : "text-ink-3 hover:text-ink-2"
                 )}
               >
-                {isActive && (
-                  <span className="absolute top-0 w-6 h-[3px] rounded-full bg-primary" aria-hidden="true" />
-                )}
-                <Icon className="w-[21px] h-[21px]" aria-hidden="true" />
+                <span className={cn("grid place-items-center w-11 h-7 rounded-full transition-colors", isActive && "bg-primary-soft text-primary")}>
+                  <Icon className="w-[20px] h-[20px]" aria-hidden="true" />
+                </span>
                 <span className="truncate max-w-full px-1">{item.label.split(" ")[0]}</span>
                 {item.badge && (
                   <span className="absolute top-0.5 end-2 min-w-[15px] h-[15px] px-1 rounded-full bg-danger text-white text-[9px] font-bold flex items-center justify-center">
