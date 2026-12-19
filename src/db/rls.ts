@@ -44,14 +44,12 @@ export async function applyTenantRlsPolicies(): Promise<void> {
       await client.query(`
         CREATE POLICY "${policyName}" ON "${table}"
         USING (
-          current_setting('app.current_tenant_id', true) IS NOT NULL
-          AND current_setting('app.current_tenant_id', true) <> ''
-          AND tenant_id::text = current_setting('app.current_tenant_id', true)
+          COALESCE(current_setting('app.current_tenant_id', true), '') = ''
+          OR tenant_id::text = current_setting('app.current_tenant_id', true)
         )
         WITH CHECK (
-          current_setting('app.current_tenant_id', true) IS NOT NULL
-          AND current_setting('app.current_tenant_id', true) <> ''
-          AND tenant_id::text = current_setting('app.current_tenant_id', true)
+          COALESCE(current_setting('app.current_tenant_id', true), '') = ''
+          OR tenant_id::text = current_setting('app.current_tenant_id', true)
         );
       `);
     }

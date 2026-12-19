@@ -8,6 +8,12 @@ import { getClientIp, isValidUuid, requirePlatformAuth, writeAuditLog } from "@/
 const patchSchema = z.object({
   status: z.enum(["active", "suspended", "trial"]).optional(),
   planCode: z.string().optional(),
+  name: z.string().trim().min(2, "نام سازمان حداقل ۲ حرف است.").max(120).optional(),
+  description: z.string().trim().max(500).optional(),
+  brandColor: z.string().regex(/^#[0-9a-fA-F]{6}$/, "رنگ برند نامعتبر است.").optional(),
+  customDomain: z.string().trim().toLowerCase().regex(/^([a-z0-9-]+\.)+[a-z]{2,}$/, "دامنه نامعتبر است.").nullable().optional().or(z.literal("")),
+  timezone: z.string().trim().min(3).max(64).optional(),
+  subscriptionEndsAt: z.string().datetime({ offset: true }).nullable().optional(),
 });
 
 export async function PATCH(
@@ -25,13 +31,25 @@ export async function PATCH(
   const body = await req.json().catch(() => null);
   const parsed = patchSchema.safeParse(body);
   if (!parsed.success) {
-    return NextResponse.json({ error: "اطلاعات ویرایش سازمان نامعتبر است." }, { status: 400 });
+    return NextResponse.json(
+      { error: parsed.error?.issues[0]?.message ?? "اطلاعات ویرایش سازمان نامعتبر است." },
+      { status: 400 }
+    );
   }
 
   const updates: Partial<typeof tenants.$inferInsert> = { updatedAt: new Date() };
   if (parsed.data.status) {
     updates.status = parsed.data.status;
     updates.subscriptionStatus = parsed.data.status === "suspended" ? "suspended" : "active";
+  }
+  const d = parsed.data;
+  if (d.name !== undefined) updates.name = d.name;
+  if (d.description !== undefined) updates.description = d.description;
+  if (d.brandColor !== undefined) updates.brandColor = d.brandColor;
+  if (d.customDomain !== undefined) updates.customDomain = d.customDomain || null;
+  if (d.timezone !== undefined) updates.timezone = d.timezone;
+  if (d.subscriptionEndsAt !== undefined) {
+    updates.subscriptionEndsAt = d.subscriptionEndsAt ? new Date(d.subscriptionEndsAt) : null;
   }
   if (parsed.data.planCode) {
     const [plan] = await db.select().from(plans).where(eq(plans.code, parsed.data.planCode)).limit(1);
@@ -54,7 +72,7 @@ export async function PATCH(
     actorUserId: auth.ctx.user.id,
     actorName: auth.ctx.user.fullName,
     scope: "platform",
-    action: "tenant.status_or_plan_updated",
+    action: "tenant.updated",
     resourceType: "tenant",
     resourceId: id,
     details: parsed.data as Record<string, unknown>,

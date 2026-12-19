@@ -79,18 +79,19 @@ export default function RegisterTenantPage() {
   };
 
   return (
-    <div className="min-h-screen bg-fill py-10 px-4">
-      <div className="max-w-3xl mx-auto">
+    <div className="min-h-dvh bg-bg py-8 sm:py-12 px-4 relative overflow-hidden">
+      <div className="absolute inset-x-0 top-0 h-[340px] hero-mesh opacity-95 [mask-image:linear-gradient(to_bottom,black_40%,transparent)]" aria-hidden="true" />
+      <div className="max-w-3xl mx-auto relative">
         <div className="flex items-center justify-between mb-6">
           <Link href="/">
             <ParamisLogo accent={brandColor} subtitle="راه‌اندازی فضای کاری SaaS" />
           </Link>
-          <Link href="/login" className="text-xs font-bold text-ink-2 hover:text-primary">
+          <Link href="/login" className="text-xs font-bold text-white/90 hover:text-white bg-white/10 ring-1 ring-white/20 rounded-full px-3.5 py-2 backdrop-blur">
             قبلاً ثبت‌نام کرده‌اید؟ ورود
           </Link>
         </div>
 
-        <div className="surface-card p-7 sm:p-9">
+        <div className="surface-card p-6 sm:p-10 rounded-[1.75rem] shadow-[var(--shadow-xl)] animate-rise">
           <div className="flex items-center gap-3 mb-6">
             <div
               className="w-11 h-11 rounded-2xl text-white flex items-center justify-center"
@@ -99,7 +100,7 @@ export default function RegisterTenantPage() {
               <Building2 className="w-5 h-5" />
             </div>
             <div>
-              <h1 className="text-xl font-extrabold text-ink">ثبت‌نام و ساخت سازمان جدید</h1>
+              <h1 className="text-2xl font-black tracking-tight text-ink">ساخت فضای کاری آموزشگاه</h1>
               <p className="text-xs text-ink-3 mt-0.5">
                 فضای کاری کاملاً مستقل با زیردامنه، برندینگ و پایگاه داده ایزوله‌شده در چند ثانیه ساخته می‌شود.
               </p>
@@ -117,7 +118,7 @@ export default function RegisterTenantPage() {
                   value={organizationName}
                   onChange={(e) => setOrganizationName(e.target.value)}
                   placeholder="مثلاً: آکادمی نوآوری سپهر"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-line text-sm focus:border-blue-500 focus:outline-none"
+                  className="w-full px-3.5 py-2.5 h-12 rounded-xl border border-line bg-surface text-sm text-ink placeholder:text-ink-3 hover:border-line-strong focus:border-primary focus:outline-none focus:ring-4 focus:ring-primary/15 transition"
                 />
               </div>
               <div>
@@ -143,7 +144,7 @@ export default function RegisterTenantPage() {
                 <select
                   value={planCode}
                   onChange={(e) => setPlanCode(e.target.value as "starter" | "professional" | "enterprise")}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-line text-sm bg-surface focus:outline-none focus:border-blue-500"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-line text-sm bg-surface focus:outline-none focus:border-primary focus:ring-4 focus:ring-primary/15"
                 >
                   <option value="starter">پلن شروع (Starter) — تا ۸۰ کاربر، ۱ اتاق</option>
                   <option value="professional">پلن حرفه‌ای (Professional) — تا ۳۵۰ کاربر، ۲ اتاق + AI</option>
@@ -155,7 +156,7 @@ export default function RegisterTenantPage() {
                 <select
                   value={billingCycle}
                   onChange={(e) => setBillingCycle(e.target.value as "monthly" | "yearly")}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-line text-sm bg-surface focus:outline-none focus:border-blue-500"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-line text-sm bg-surface focus:outline-none focus:border-primary focus:ring-4 focus:ring-primary/15"
                 >
                   <option value="monthly">ماهانه (شامل دوره آزمایشی)</option>
                   <option value="yearly">سالانه (۲ ماه تخفیف ویژه)</option>
@@ -193,7 +194,7 @@ export default function RegisterTenantPage() {
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="زمینه فعالیت آموزشی سازمان شما..."
-                className="w-full px-3.5 py-2.5 rounded-xl border border-line text-sm focus:outline-none focus:border-blue-500"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-line text-sm focus:outline-none focus:border-primary focus:ring-4 focus:ring-primary/15"
               />
             </div>
 
@@ -207,7 +208,7 @@ export default function RegisterTenantPage() {
                     value={ownerFullName}
                     onChange={(e) => setOwnerFullName(e.target.value)}
                     placeholder="مثلاً: دکتر رضا علوی"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-line text-sm focus:outline-none focus:border-blue-500"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-line text-sm focus:outline-none focus:border-primary focus:ring-4 focus:ring-primary/15"
                   />
                 </div>
                 <div>
@@ -217,7 +218,7 @@ export default function RegisterTenantPage() {
                     value={ownerPhone}
                     onChange={(e) => setOwnerPhone(e.target.value)}
                     placeholder="09121234567"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-line text-sm text-left focus:outline-none focus:border-blue-500"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-line text-sm text-left focus:outline-none focus:border-primary focus:ring-4 focus:ring-primary/15"
                   />
                 </div>
                 <div>
@@ -229,11 +230,11 @@ export default function RegisterTenantPage() {
                     value={ownerEmail}
                     onChange={(e) => setOwnerEmail(e.target.value)}
                     placeholder="admin@sepehr.ir"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-line text-sm text-left focus:outline-none focus:border-blue-500"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-line text-sm text-left focus:outline-none focus:border-primary focus:ring-4 focus:ring-primary/15"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-ink-2 mb-1.5">رمز عبور (حداقل ۶ کاراکتر) *</label>
+                  <label className="block text-xs font-bold text-ink-2 mb-1.5">رمز عبور (حداقل ۸ کاراکتر، شامل حرف و عدد) *</label>
                   <PasswordInput
                     required
                     minLength={6}

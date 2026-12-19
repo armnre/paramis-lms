@@ -120,9 +120,12 @@ export async function createBbbMeeting(params: {
     allowStartStopRecording: params.record,
     duration: params.durationMinutes,
     guestPolicy: params.guestPolicy ?? "ALWAYS_ACCEPT",
-    welcome: `به کلاس «${params.name}» در پارامیس خوش آمدید 👋`,
+    welcome: `به کلاس «${params.name}» خوش آمدید 👋<br/>برای صحبت، میکروفون را روشن کنید و برای سؤال از «دست بالا» استفاده کنید.`,
+    moderatorOnlyMessage: "راهنمای استاد: ضبط را از دکمه‌ی بالای صفحه شروع کنید؛ حضور و غیاب و نمره‌ی مشارکت پس از پایان کلاس خودکار در پارامیس ثبت می‌شود.",
+    notifyRecordingIsOn: params.record,
+    meetingKeepEvents: true,
     bannerText: "Paramis LMS — کلاس آنلاین",
-    bannerColor: "#2F5BEA",
+    bannerColor: "#2347E8",
     logo: base ? `${base}/icons/icon-192.png` : undefined,
     logoutURL: base ? `${base}/app/sessions${params.sessionId ? `?ended=${params.sessionId}` : ""}` : undefined,
     muteOnStart: true,
@@ -166,8 +169,20 @@ export async function getBbbRecordings(meetingID: string): Promise<Array<{ recor
   }));
 }
 
+/** Persian, RTL-friendly Paramis skin injected into the BBB 3 client. */
+export const PARAMIS_BBB_STYLE = [
+  ":root{--color-primary:#2347E8;--color-brand:#2347E8;--btn-primary-bg:#2347E8;--btn-primary-hover-bg:#1A37C2;--border-radius:14px}",
+  "body,button,input,textarea,select{font-family:'Vazirmatn','Vazirmatn Variable',Tahoma,sans-serif!important}",
+  "button[class*='primary']{background:#2347E8!important;border-color:#2347E8!important;border-radius:12px!important}",
+  "button[class*='primary']:hover{background:#1A37C2!important}",
+  "[class*='navbar'],[class*='actionsbar']{background:#0B1221!important}",
+  "[class*='userList'],[class*='chat']{border-radius:16px}",
+  "[class*='modal']{border-radius:20px!important}",
+  "*:focus-visible{outline:2px solid #2347E8!important;outline-offset:2px}",
+].join("");
+
 /** Paramis-specific client customisation applied on every join. */
-function paramisClientSettings(role: "moderator" | "attendee"): Record<string, string> {
+export function paramisClientSettings(role: "moderator" | "attendee"): Record<string, string> {
   return {
     "userdata-bbb_override_default_locale": "fa",
     "userdata-bbb_auto_join_audio": "true",
@@ -178,11 +193,10 @@ function paramisClientSettings(role: "moderator" | "attendee"): Record<string, s
     "userdata-bbb_show_public_chat_on_login": "true",
     "userdata-bbb_preferred_camera_profile": "low",
     "userdata-bbb_mirror_own_webcam": "true",
-    "userdata-bbb_custom_style": [
-      ":root{--color-primary:#2F5BEA;--color-brand:#2F5BEA}",
-      "body{font-family:Vazirmatn,Tahoma,sans-serif}",
-      "button[class*='primary']{background:#2F5BEA!important;border-color:#2F5BEA!important}",
-    ].join(""),
+    "userdata-bbb_display_branding_area": "true",
+    "userdata-bbb_ask_for_feedback_on_logout": "false",
+    "userdata-bbb_client_title": "پارامیس | کلاس آنلاین",
+    "userdata-bbb_custom_style": PARAMIS_BBB_STYLE,
   };
 }
 

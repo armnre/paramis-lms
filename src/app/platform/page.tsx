@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { ParamisLogo } from "@/components/ParamisLogo";
 import { BbbHealthCard } from "@/components/BbbHealthCard";
+import { TenantEditModal, type EditableTenant } from "@/components/platform/TenantEditModal";
 import { KpiCard, LoadingGrid, Modal, ToastBanner } from "@/components/ui";
 import { formatJalaliDate, formatNumber, formatStorage, formatToman } from "@/lib/format";
 
@@ -194,6 +195,8 @@ export default function PlatformAdminPage() {
     setOwnerEmail("");
     load();
   };
+
+  const [editingTenant, setEditingTenant] = useState<EditableTenant | null>(null);
 
   const handleToggleTenant = async (id: string, current: string) => {
     const next = current === "active" ? "suspended" : "active";
@@ -561,6 +564,13 @@ export default function PlatformAdminPage() {
                               </span>
                             </td>
                             <td className="px-4 py-3.5">
+                              <div className="flex items-center gap-1.5">
+                              <button
+                                onClick={() => setEditingTenant(t)}
+                                className="px-3 py-1 rounded-lg font-bold cursor-pointer bg-primary-soft text-primary hover:bg-primary hover:text-white transition-colors"
+                              >
+                                ویرایش
+                              </button>
                               <button
                                 onClick={() => handleToggleTenant(t.id, t.status)}
                                 className={`px-3 py-1 rounded-lg font-bold cursor-pointer ${
@@ -571,6 +581,7 @@ export default function PlatformAdminPage() {
                               >
                                 {t.status === "active" ? "تعلیق سازمان" : "فعال‌سازی مجدد"}
                               </button>
+                              </div>
                             </td>
                           </tr>
                         ))}
@@ -754,6 +765,16 @@ export default function PlatformAdminPage() {
           </>
         )}
       </main>
+
+      <TenantEditModal
+        tenant={editingTenant}
+        plans={data?.plans ?? []}
+        onClose={() => setEditingTenant(null)}
+        onSaved={(msg) => {
+          setToast({ msg, type: "success" });
+          load();
+        }}
+      />
 
       {/* Provision New Tenant Modal */}
       <Modal open={openCreateTenant} onClose={() => setOpenCreateTenant(false)} title="ثبت و فعال‌سازی سازمان جدید">

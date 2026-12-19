@@ -65,6 +65,7 @@ sudo -u $APP_USER env HOME=$SHARED npm_config_cache=$SHARED/.npm NODE_ENV=develo
   npm test && \
   set -a && . $ENV_FILE && set +a && \
   npx --no-install drizzle-kit push --force && \
+  npx --no-install tsx scripts/apply-rls.mts && \
   NODE_OPTIONS=--max-old-space-size=3072 npx --no-install next build && \
   npm prune --omit=dev --no-audit --no-fund"
 

@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { validatePasswordPolicy } from "@/lib/calculations";
-import { eq } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { invoices, memberships, notifications, plans, tenants, users } from "@/db/schema";
 import {
@@ -91,6 +91,7 @@ export async function POST(req: NextRequest) {
           storageUsedMb: 0,
         })
         .returning();
+      await tx.execute(sql`SELECT set_config('app.current_tenant_id', ${newTenant.id}, true)`);
 
       const [newOwner] = await tx
         .insert(users)
