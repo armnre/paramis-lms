@@ -33,6 +33,7 @@ id $APP_USER >/dev/null 2>&1 || useradd --system --home-dir $SHARED --shell /usr
 mkdir -p $BASE/releases $SHARED/uploads $SHARED/.npm /etc/sites $LOG /etc/ssl/paramistech
 touch $LOG/$NAME.app.log; chown $APP_USER:$APP_USER $LOG/$NAME.app.log
 
+cd /tmp
 log "Database (own role + DB on cluster 14/main:5432)"
 if [ ! -f $ENV_FILE ]; then
   DB_PASS=$(openssl rand -hex 24)
@@ -57,8 +58,15 @@ log "Build release $REL"
 mkdir -p $REL
 rsync -a --delete --exclude node_modules --exclude .next --exclude .env --exclude .git "$SRC"/ $REL/
 chown -R $APP_USER:$APP_USER $BASE
-sudo -u $APP_USER env HOME=$SHARED npm_config_cache=$SHARED/.npm bash -c "cd $REL && set -a && . $ENV_FILE && set +a && \
-  npm ci --no-audit --no-fund && npx tsc --noEmit && npm test && npx drizzle-kit push --force && NODE_OPTIONS=--max-old-space-size=3072 npm run build"
+cd /tmp
+sudo -u $APP_USER env HOME=$SHARED npm_config_cache=$SHARED/.npm NODE_ENV=development npm_config_yes=false bash -c "cd $REL && \
+  npm ci --include=dev --no-audit --no-fund && \
+  npx --no-install tsc --noEmit && \
+  npm test && \
+  set -a && . $ENV_FILE && set +a && \
+  npx --no-install drizzle-kit push --force && \
+  NODE_OPTIONS=--max-old-space-size=3072 npx --no-install next build && \
+  npm prune --omit=dev --no-audit --no-fund"
 
 log "Service site-$NAME"
 PREV=$(readlink -f $BASE/current 2>/dev/null || true)
