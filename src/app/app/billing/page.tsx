@@ -118,7 +118,7 @@ export default function BillingPage() {
             <h2 className="text-lg font-extrabold text-ink mt-0.5">{entitlements.plan.nameFa}</h2>
           </div>
           <div className="text-xs text-ink-2">
-            وضعیت: <strong className="text-emerald-700">فعال</strong> · پایان اشتراک:{" "}
+            وضعیت: <strong className="text-success-deep">فعال</strong> · پایان اشتراک:{" "}
             <strong className="text-ink">{formatJalaliDate(tenant.subscriptionEndsAt)}</strong>
           </div>
         </div>
@@ -145,7 +145,7 @@ export default function BillingPage() {
       <div className="space-y-4">
         <div className="flex items-center justify-between">
           <h3 className="text-base font-extrabold text-ink">ارتقا یا تغییر پلن اشتراک</h3>
-          <div className="inline-flex p-1 rounded-xl bg-slate-200/70 text-xs font-bold">
+          <div className="inline-flex p-1 rounded-xl bg-fill text-xs font-bold">
             <button
               onClick={() => setCycle("monthly")}
               className={`px-3 py-1.5 rounded-lg cursor-pointer ${cycle === "monthly" ? "bg-surface text-ink shadow-sm" : "text-ink-2"}`}
@@ -169,7 +169,7 @@ export default function BillingPage() {
               <div
                 key={p.id}
                 className={`surface-card p-5 flex flex-col justify-between gap-4 ${
-                  isCurrent ? "tenant-border ring-1 ring-blue-100" : ""
+                  isCurrent ? "tenant-border ring-1 ring-primary/20" : ""
                 }`}
               >
                 <div>
@@ -179,7 +179,7 @@ export default function BillingPage() {
                   <ul className="mt-4 space-y-2 text-xs text-ink-2">
                     {p.featuresJson.slice(0, 4).map((f) => (
                       <li key={f} className="flex items-start gap-2">
-                        <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                        <Check className="w-3.5 h-3.5 text-success-deep shrink-0 mt-0.5" />
                         <span>{f}</span>
                       </li>
                     ))}
@@ -227,7 +227,7 @@ export default function BillingPage() {
                   <td className="px-4 py-3 font-bold text-ink">{formatToman(inv.amountToman)}</td>
                   <td className="px-4 py-3 text-ink-3">{formatJalaliDate(inv.createdAt)}</td>
                   <td className="px-4 py-3">
-                    <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold text-[10px]">
+                    <span className="px-2 py-0.5 rounded-full bg-success-soft text-success-deep border border-success/30 font-bold text-[10px]">
                       پرداخت‌شده
                     </span>
                   </td>

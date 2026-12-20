@@ -333,7 +333,7 @@ export default function PlatformAdminPage() {
                     value={`${formatNumber(data.capacity.activeLiveRooms)} / ${formatNumber(data.capacity.config.maxConcurrentRooms)}`}
                     hint={`${formatNumber(data.capacity.totalCurrentParticipants)} از ${formatNumber(data.capacity.totalTheoreticalCapacity)} نفر آنلاین`}
                     icon={Radio}
-                    accentClass="bg-emerald-50 text-emerald-600"
+                    accentClass="bg-success-soft text-success-deep"
                   />
                   <KpiCard
                     label="کل کاربران و دوره‌ها"
@@ -347,12 +347,12 @@ export default function PlatformAdminPage() {
                     value={formatToman(data.kpis.totalRevenueToman)}
                     hint={`فضای مصرفی کل: ${formatStorage(data.kpis.totalStorageMb)}`}
                     icon={CreditCard}
-                    accentClass="bg-amber-50 text-amber-600"
+                    accentClass="bg-warning-soft text-warning-deep"
                   />
                 </div>
 
                 {/* Live 3-Slot BBB Room Rack */}
-                <div className="surface-card p-6 space-y-4">
+                <div className="surface-card p-4 sm:p-6 space-y-4">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div>
                       <h2 className="text-base font-extrabold text-ink">
@@ -362,7 +362,7 @@ export default function PlatformAdminPage() {
                         مدیر کل فقط متادیتای ظرفیت را مشاهده می‌کند و به محتوای خصوصی کلاس‌های سازمان‌ها دسترسی ندارد.
                       </p>
                     </div>
-                    <span className="text-xs font-mono px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                    <span className="text-xs font-mono px-3 py-1 rounded-full bg-success-soft text-success-deep border border-success/30">
                       {data.capacity.config.bbbNodeHost}
                     </span>
                   </div>
@@ -375,14 +375,14 @@ export default function PlatformAdminPage() {
                           key={idx}
                           className={`p-5 rounded-2xl border ${
                             slot
-                              ? "bg-surface border-emerald-200 shadow-sm"
+                              ? "bg-surface border-success/30 shadow-sm"
                               : "bg-fill border-dashed border-slate-300 flex flex-col items-center justify-center text-center min-h-[140px]"
                           }`}
                         >
                           {slot ? (
                             <div className="space-y-3">
                               <div className="flex items-center justify-between">
-                                <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-700">
+                                <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-success-deep">
                                   <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                                   اسلات {formatNumber(idx + 1)} — زنده
                                 </span>
@@ -568,7 +568,7 @@ export default function PlatformAdminPage() {
                             </td>
                             <td className="px-4 py-3.5">
                               {formatNumber(t.classesCount)} کلاس ·{" "}
-                              <span className="text-emerald-700 font-bold">
+                              <span className="text-success-deep font-bold">
                                 {formatNumber(t.liveRoomsCount)} زنده
                               </span>
                             </td>
@@ -582,8 +582,8 @@ export default function PlatformAdminPage() {
                               <span
                                 className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${
                                   t.status === "active"
-                                    ? "bg-emerald-50 text-emerald-700 border-emerald-200"
-                                    : "bg-rose-50 text-rose-700 border-rose-200"
+                                    ? "bg-success-soft text-success-deep border-success/30"
+                                    : "bg-danger-soft text-danger-deep border-danger/30"
                                 }`}
                               >
                                 {t.status === "active" ? "فعال" : "معلق"}
@@ -601,8 +601,8 @@ export default function PlatformAdminPage() {
                                 onClick={() => handleToggleTenant(t.id, t.status)}
                                 className={`px-3 py-1 rounded-lg font-bold cursor-pointer ${
                                   t.status === "active"
-                                    ? "bg-rose-50 text-rose-700 hover:bg-rose-100"
-                                    : "bg-emerald-50 text-emerald-700 hover:bg-emerald-100"
+                                    ? "bg-danger-soft text-danger-deep hover:bg-danger-soft"
+                                    : "bg-success-soft text-success-deep hover:bg-success-soft"
                                 }`}
                               >
                                 {t.status === "active" ? "تعلیق سازمان" : "فعال‌سازی مجدد"}
@@ -686,15 +686,15 @@ export default function PlatformAdminPage() {
 
             {tab === "security" && (
               <div className="space-y-6">
-                <div className="surface-card p-6 space-y-4">
+                <div className="surface-card p-4 sm:p-6 space-y-4">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <Database className="w-5 h-5 text-emerald-600" />
+                      <Database className="w-5 h-5 text-success-deep" />
                       <h2 className="text-base font-extrabold text-ink">
                         وضعیت PostgreSQL Row-Level Security (RLS)
                       </h2>
                     </div>
-                    <span className="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold">
+                    <span className="px-3 py-1 rounded-full bg-success-soft text-success-deep border border-success/30 text-xs font-bold">
                       {formatNumber(data.rlsStatus.protectedCount)} از {formatNumber(data.rlsStatus.totalTables)} جدول محافظت‌شده
                     </span>
                   </div>
@@ -777,7 +777,7 @@ export default function PlatformAdminPage() {
                       key={item.id}
                       className={`p-3.5 rounded-xl border flex items-start gap-3 cursor-pointer transition ${
                         item.isCompleted
-                          ? "bg-emerald-50/40 border-emerald-200"
+                          ? "bg-success-soft/40 border-success/30"
                           : "bg-surface border-line hover:bg-fill"
                       }`}
                     >

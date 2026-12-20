@@ -111,7 +111,7 @@ export default function GuestJoinPage() {
   if (!info) {
     return (
       <Shell>
-        <div className="surface-card p-6 space-y-4">
+        <div className="surface-card p-4 sm:p-6 space-y-4">
           <div className="skeleton h-6 w-2/3 rounded-lg" />
           <div className="skeleton h-4 w-1/2 rounded-lg" />
           <div className="skeleton h-12 rounded-xl" />

@@ -133,7 +133,7 @@ export default function RecordingsPage() {
                       <button
                         disabled={syncingId === r.id}
                         onClick={() => handleSync(r.id)}
-                        className="px-3 py-1.5 rounded-lg bg-primary-soft text-primary hover:bg-blue-100 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                        className="px-3 py-1.5 rounded-lg bg-primary-soft text-primary hover:bg-primary/15 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
                       >
                         <RefreshCw className={`w-3.5 h-3.5 ${syncingId === r.id ? "animate-spin" : ""}`} />
                         <span>همگام‌سازی و انتشار</span>

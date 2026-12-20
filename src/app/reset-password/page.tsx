@@ -50,7 +50,7 @@ function ResetInner() {
       <ToastBanner message={error} type="error" onClose={() => setError(null)} />
 
       {!token ? (
-        <p className="text-sm text-rose-700 bg-rose-50 border border-rose-200 rounded-xl p-4">
+        <p className="text-sm text-danger-deep bg-danger-soft border border-danger/30 rounded-xl p-4">
           توکن بازیابی یافت نشد. لطفاً از صفحه «فراموشی رمز عبور» درخواست جدید ثبت کنید.
         </p>
       ) : (

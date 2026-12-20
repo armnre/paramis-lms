@@ -111,7 +111,7 @@ export default function StatusPage() {
                     <p className="text-xs text-ink-3 mt-0.5">{s.latency}</p>
                   </div>
                 </div>
-                <span className="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold whitespace-nowrap">
+                <span className="px-3 py-1 rounded-full bg-success-soft text-success-deep border border-success/30 text-xs font-bold whitespace-nowrap">
                   {s.status}
                 </span>
               </div>

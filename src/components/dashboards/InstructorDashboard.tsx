@@ -91,7 +91,7 @@ export function InstructorDashboard() {
             hint: `در ${formatNumber(data.kpis.coursesCount)} دوره آموزشی`,
             icon: GraduationCap,
             tone: "#2F5BEA",
-            bg: "#EAF2FF",
+            bg: "var(--color-primary-soft)",
             href: "/app/classes",
           },
           {
@@ -100,7 +100,7 @@ export function InstructorDashboard() {
             hint: "تکالیف ارسال‌شده دانشجویان",
             icon: FileText,
             tone: "#F3A640",
-            bg: "#FEF4E7",
+            bg: "var(--color-warning-soft)",
             href: "/app/assignments",
           },
           {
@@ -109,7 +109,7 @@ export function InstructorDashboard() {
             hint: `ظرفیت آزاد پلتفرم: ${formatNumber(data.platformCapacity.remainingRooms)} اتاق`,
             icon: Radio,
             tone: "#19A878",
-            bg: "#E6F6F0",
+            bg: "var(--color-success-soft)",
             href: "/app/sessions",
           },
           {
@@ -118,7 +118,7 @@ export function InstructorDashboard() {
             hint: `${formatNumber(data.kpis.recordingsCount)} ضبط در آرشیو`,
             icon: UserCheck,
             tone: "#0EA5E9",
-            bg: "#E6F7FD",
+            bg: "var(--color-accent-soft)",
             href: "/app/attendance",
           },
         ].map((stat) => (
@@ -208,8 +208,8 @@ export function InstructorDashboard() {
                       key={session.id}
                       className="p-4 rounded-xl border transition-colors"
                       style={{
-                        borderColor: isLive ? "rgba(25,168,120,0.28)" : "#E8EAF2",
-                        background: isLive ? "linear-gradient(115deg,#E6F6F0 0%,#FFFFFF 55%)" : "#FFFFFF",
+                        borderColor: isLive ? "rgba(25,168,120,0.28)" : "var(--color-line)",
+                        background: isLive ? "linear-gradient(115deg,var(--color-success-soft) 0%,var(--color-surface) 55%)" : "var(--color-surface)",
                       }}
                     >
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">

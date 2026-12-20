@@ -6,7 +6,7 @@ export default function OfflinePage() {
   return (
     <div className="min-h-screen bg-bg flex items-center justify-center px-4">
       <div className="w-full max-w-md surface-card p-8 text-center space-y-4">
-        <div className="w-14 h-14 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center mx-auto">
+        <div className="w-14 h-14 rounded-2xl bg-warning-soft text-warning-deep flex items-center justify-center mx-auto">
           <WifiOff className="w-7 h-7" />
         </div>
         <div className="flex justify-center">

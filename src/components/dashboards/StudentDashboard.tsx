@@ -93,8 +93,8 @@ export function StudentDashboard() {
           className="relative overflow-hidden rounded-2xl border p-6 sm:p-7"
           style={{
             background: isLive
-              ? "linear-gradient(120deg, #E6F6F0 0%, #FFFFFF 62%)"
-              : "linear-gradient(120deg, #EAF2FF 0%, #FFFFFF 62%)",
+              ? "linear-gradient(120deg, var(--color-success-soft) 0%, var(--color-surface) 62%)"
+              : "linear-gradient(120deg, var(--color-primary-soft) 0%, var(--color-surface) 62%)",
             borderColor: isLive ? "rgba(25,168,120,0.24)" : "rgba(30, 111, 241,0.18)",
           }}
         >
@@ -193,7 +193,7 @@ export function StudentDashboard() {
             hint: `${formatNumber(data.liveSessions.length)} جلسه زنده`,
             icon: Radio,
             tone: "#19A878",
-            bg: "#E6F6F0",
+            bg: "var(--color-success-soft)",
             href: "/app/sessions",
           },
           {
@@ -202,7 +202,7 @@ export function StudentDashboard() {
             hint: "کارهایی که باید انجام دهید",
             icon: FileText,
             tone: "#F3A640",
-            bg: "#FEF4E7",
+            bg: "var(--color-warning-soft)",
             href: "/app/assignments",
           },
           {
@@ -211,7 +211,7 @@ export function StudentDashboard() {
             hint: "بر اساس تکالیف و آزمون‌ها",
             icon: Award,
             tone: "#2F5BEA",
-            bg: "#EAF2FF",
+            bg: "var(--color-primary-soft)",
             href: "/app/grades",
           },
           {
@@ -220,7 +220,7 @@ export function StudentDashboard() {
             hint: `${formatNumber(data.kpis.enrolledClassesCount)} کلاس فعال`,
             icon: CheckCircle2,
             tone: "#0EA5E9",
-            bg: "#E6F7FD",
+            bg: "var(--color-accent-soft)",
             href: "/app/attendance",
           },
         ].map((stat) => (

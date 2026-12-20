@@ -361,7 +361,7 @@ export default function ClassesPage() {
                       </span>
                       <button
                         onClick={() => handleRemove(rosterClass.id, r.userId)}
-                        className="p-1 text-ink-3 hover:text-rose-600 cursor-pointer"
+                        className="p-1 text-ink-3 hover:text-danger-deep cursor-pointer"
                       >
                         <X className="w-4 h-4" />
                       </button>

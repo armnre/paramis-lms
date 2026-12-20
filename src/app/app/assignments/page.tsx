@@ -254,8 +254,8 @@ export default function AssignmentsPage() {
                 </p>
 
                 {!canGrade && a.mySubmission && (
-                  <div className="mt-2 p-3 rounded-xl bg-emerald-50/70 border border-emerald-200 text-xs space-y-1">
-                    <div className="flex items-center gap-2 font-bold text-emerald-800">
+                  <div className="mt-2 p-3 rounded-xl bg-success-soft/70 border border-success/30 text-xs space-y-1">
+                    <div className="flex items-center gap-2 font-bold text-success-deep">
                       <CheckCircle2 className="w-4 h-4" />
                       <span>
                         {a.mySubmission.status === "graded"
@@ -264,7 +264,7 @@ export default function AssignmentsPage() {
                       </span>
                     </div>
                     {a.mySubmission.feedback && (
-                      <p className="text-emerald-900">بازخورد استاد: {a.mySubmission.feedback}</p>
+                      <p className="text-success-deep">بازخورد استاد: {a.mySubmission.feedback}</p>
                     )}
                   </div>
                 )}

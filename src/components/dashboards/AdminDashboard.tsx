@@ -304,7 +304,7 @@ export function AdminDashboard() {
           <section
             className="rounded-2xl border p-5"
             style={{
-              background: "linear-gradient(135deg,#E6F6F0 0%,#FFFFFF 72%)",
+              background: "linear-gradient(135deg,var(--color-success-soft) 0%,var(--color-surface) 72%)",
               borderColor: "rgba(25,168,120,0.22)",
             }}
           >

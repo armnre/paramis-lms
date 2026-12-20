@@ -120,7 +120,7 @@ function CourseCard({ course: c, index, canManage, onOpen, onDelete }: {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={c.coverImage} alt="" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
         <div className="absolute inset-0 bg-gradient-to-t from-dark/70 via-dark/10 to-transparent" />
-        <span className="absolute top-3 start-3 px-2.5 py-1 rounded-lg bg-white/95 text-ink text-[11px] font-mono font-bold ltr-num">{c.code}</span>
+        <span className="absolute top-3 start-3 px-2.5 py-1 rounded-lg bg-surface/95 text-ink text-[11px] font-mono font-bold ltr-num">{c.code}</span>
         <span className={cn("absolute top-3 end-3 px-2.5 py-1 rounded-full text-[10px] font-bold", STATUS_STYLE[c.status] ?? STATUS_STYLE.archived)}>
           {c.status === "published" ? "منتشرشده" : c.status === "draft" ? "پیش‌نویس" : "آرشیو"}
         </span>

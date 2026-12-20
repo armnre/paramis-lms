@@ -67,7 +67,7 @@ export default function GradesPage() {
           <GradeSummary rows={rows} />
           <SearchField value={gq} onChange={setGq} placeholder="جست‌وجو در دانشجو، کلاس یا دوره…" className="no-print" />
           {rows.filter((r) => !gq.trim() || `${r.studentName} ${r.classTitle} ${r.courseTitle} ${r.classCode}`.toLowerCase().includes(gq.trim().toLowerCase())).map((r) => (
-            <div key={r.enrollmentId} className="surface-card p-6 space-y-4">
+            <div key={r.enrollmentId} className="surface-card p-4 sm:p-6 space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-line">
                 <div>
                   <p className="text-[11px] font-bold text-ink-3">
@@ -79,7 +79,7 @@ export default function GradesPage() {
                 </div>
                 <div className="flex items-center gap-3">
                   {r.certificateEligible && (
-                    <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold">
+                    <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-success-soft border border-success/30 text-success-deep text-xs font-bold">
                       <CheckCircle2 className="w-3.5 h-3.5" />
                       واجد شرایط گواهینامه
                     </span>
@@ -93,7 +93,7 @@ export default function GradesPage() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-3 gap-4 text-center">
+              <div className="grid grid-cols-3 gap-2 sm:gap-4 text-center">
                 <div className="p-3 rounded-xl bg-fill">
                   <p className="text-[11px] text-ink-3">میانگین تکالیف (۳۵٪)</p>
                   <p className="text-base font-extrabold text-ink mt-0.5">

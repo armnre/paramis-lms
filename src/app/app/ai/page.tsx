@@ -68,7 +68,7 @@ export default function ParamisAiPage() {
 
       {!aiEnabled ? (
         <div className="surface-card p-10 text-center max-w-xl mx-auto space-y-4">
-          <div className="w-14 h-14 rounded-2xl bg-violet-50 text-violet-600 flex items-center justify-center mx-auto">
+          <div className="w-14 h-14 rounded-2xl bg-primary-soft text-primary flex items-center justify-center mx-auto">
             <Lock className="w-7 h-7" />
           </div>
           <h2 className="text-lg font-extrabold text-ink">
@@ -149,11 +149,11 @@ export default function ParamisAiPage() {
           <div className="lg:col-span-7 surface-card p-6 flex flex-col">
             <div className="flex items-center justify-between pb-3 border-b border-line mb-4">
               <div className="flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-violet-600" />
+                <Sparkles className="w-4 h-4 text-primary" />
                 <h3 className="text-sm font-extrabold text-ink">خروجی دستیار هوشمند</h3>
               </div>
               {provider && (
-                <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-violet-50 text-violet-700">
+                <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-primary-soft text-primary">
                   {provider}
                 </span>
               )}
