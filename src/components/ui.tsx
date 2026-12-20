@@ -1286,7 +1286,7 @@ export function PageHeader({
   eyebrow?: string;
 }) {
   return (
-    <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7 pb-5 border-b border-divider">
+    <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4 mb-5 sm:mb-7 pb-4 sm:pb-5 border-b border-divider">
       <div className="min-w-0">
         {eyebrow && (
           <p className="inline-flex items-center gap-1.5 text-[11px] font-bold text-primary bg-primary-soft rounded-full px-2.5 py-1 mb-2.5">

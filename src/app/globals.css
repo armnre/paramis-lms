@@ -723,3 +723,20 @@ html:has([data-overlay]) { overflow: hidden; }
   input, select, textarea { min-height: 44px; }
 }
 img { content-visibility: auto; }
+
+/* ===== Paramis polish: consistent interactive states ===== */
+.tenant-bg { transition: filter .15s ease, transform .1s ease, box-shadow .15s ease; }
+.tenant-bg:hover:not(:disabled) { filter: brightness(1.06); box-shadow: var(--shadow-sm, 0 1px 2px rgb(0 0 0 / .08)); }
+.tenant-bg:active:not(:disabled) { transform: scale(.98); }
+.tenant-bg:disabled { opacity: .6; cursor: not-allowed; }
+button:focus-visible, a:focus-visible, [role="tab"]:focus-visible {
+  outline: 2px solid var(--color-primary); outline-offset: 2px; border-radius: .75rem;
+}
+@media (max-width: 640px) {
+  .surface-card { border-radius: 1rem; }
+  button.tenant-bg { min-height: 42px; }
+  .overflow-x-auto { -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
