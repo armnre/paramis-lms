@@ -370,7 +370,7 @@ export function InstructorDashboard() {
 
           <section
             className="rounded-2xl border p-5"
-            style={{ background: "linear-gradient(135deg,#E6F7FD 0%,#FFFFFF 70%)", borderColor: "rgba(71,153,245,0.2)" }}
+            style={{ background: "linear-gradient(135deg,var(--color-accent-soft) 0%,var(--color-surface) 70%)", borderColor: "rgba(71,153,245,0.2)" }}
           >
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl bg-accent text-white flex items-center justify-center shrink-0">

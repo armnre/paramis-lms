@@ -165,7 +165,7 @@ body {
   border-color: var(--tenant-accent);
 }
 .tenant-soft {
-  background-color: color-mix(in srgb, var(--tenant-accent) 10%, white);
+  background-color: color-mix(in srgb, var(--tenant-accent) 10%, var(--color-surface));
   color: var(--tenant-accent);
 }
 
@@ -356,8 +356,6 @@ body { -webkit-tap-highlight-color: transparent; overscroll-behavior-y: none; }
   input, select, textarea { font-size: 16px !important; }
   /* Wide tables scroll inside their own box instead of the whole page */
   table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; white-space: nowrap; }
-  /* Dialogs become bottom sheets */
-  [role="dialog"] { max-height: calc(100dvh - 2rem); overflow-y: auto; }
   h1 { font-size: 1.25rem; line-height: 1.6; }
 }
 
@@ -533,3 +531,172 @@ button[aria-busy="true"]:not([data-ui-button])::before {
 @media (prefers-reduced-motion: reduce) {
   #boot-splash .boot-mark, .route-loader > span, #boot-splash .boot-bar > span { animation: none; }
 }
+
+/* ==========================================================================
+   Overlays (Modal / Drawer) — portal-rendered, fully responsive
+   ========================================================================== */
+.px-overlay { position: fixed; inset: 0; z-index: 90; display: flex; }
+.px-overlay-backdrop {
+  position: absolute; inset: 0;
+  background: rgba(11, 18, 33, 0.52);
+  backdrop-filter: blur(6px) saturate(120%); -webkit-backdrop-filter: blur(6px) saturate(120%);
+  animation: px-ov-fade .2s ease both;
+}
+.px-overlay-frame {
+  position: relative; flex: 1; min-width: 0; display: flex;
+  align-items: flex-end; justify-content: center;
+  padding: 0; pointer-events: none;
+}
+.px-dialog {
+  pointer-events: auto; position: relative; width: 100%;
+  display: flex; flex-direction: column; min-height: 0;
+  max-height: calc(100dvh - max(env(safe-area-inset-top), 12px) - 12px);
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-bottom: 0;
+  border-radius: 24px 24px 0 0;
+  box-shadow: 0 -12px 40px rgba(11,18,33,.18), 0 2px 6px rgba(11,18,33,.06);
+  overflow: hidden; outline: none;
+  animation: px-ov-sheet .32s cubic-bezier(.2,.9,.25,1) both;
+}
+.px-dialog-grip {
+  display: block; width: 40px; height: 4px; border-radius: 99px;
+  background: var(--color-line); margin: 10px auto 0; flex-shrink: 0;
+}
+.px-dialog-head {
+  position: relative; display: flex; align-items: flex-start; gap: 12px;
+  padding: 14px 18px 14px; flex-shrink: 0;
+  border-bottom: 1px solid var(--color-divider);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--color-primary) 6%, transparent), transparent);
+}
+.px-dialog-accent {
+  width: 4px; align-self: stretch; min-height: 28px; border-radius: 99px; flex-shrink: 0;
+  background: linear-gradient(180deg, var(--color-primary), #12B3A8);
+}
+.px-dialog-body {
+  flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden;
+  overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+  padding: 18px 18px calc(18px + env(safe-area-inset-bottom));
+}
+/* Everything inside a dialog may shrink; nothing pushes it wider than the screen. */
+.px-dialog-body * { min-width: 0; }
+.px-dialog-body input, .px-dialog-body select, .px-dialog-body textarea { max-width: 100%; }
+/* Footer row (buttons at the end of a form) sticks to the bottom of the sheet. */
+.px-dialog-body form > .flex.justify-end:last-child,
+.px-dialog-body > .flex.justify-end:last-child {
+  position: sticky; bottom: calc(-18px - env(safe-area-inset-bottom)); z-index: 2;
+  margin: 18px -18px calc(-18px - env(safe-area-inset-bottom));
+  padding: 12px 18px calc(12px + env(safe-area-inset-bottom));
+  background: color-mix(in srgb, var(--color-surface) 92%, transparent);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  border-top: 1px solid var(--color-divider);
+}
+
+@media (min-width: 640px) {
+  .px-overlay-frame { align-items: center; padding: 24px; }
+  .px-dialog {
+    max-height: min(88dvh, 860px);
+    border-radius: 22px; border-bottom: 1px solid var(--color-line);
+    box-shadow: 0 30px 80px -20px rgba(11,18,33,.35), 0 4px 14px rgba(11,18,33,.08);
+    animation: px-ov-pop .26s cubic-bezier(.2,.9,.25,1) both;
+  }
+  .px-dialog-grip { display: none; }
+  .px-dialog-head { padding: 18px 22px; }
+  .px-dialog-body { padding: 22px; }
+  .px-dialog-body form > .flex.justify-end:last-child,
+  .px-dialog-body > .flex.justify-end:last-child {
+    bottom: -22px; margin: 22px -22px -22px; padding: 14px 22px;
+  }
+}
+@media (min-width: 640px) and (max-height: 560px) {
+  .px-overlay-frame { padding: 8px; }
+  .px-dialog { max-height: calc(100dvh - 16px); }
+}
+
+.px-drawer {
+  position: relative; z-index: 1; margin-inline-start: 0; margin-inline-end: auto;
+  width: min(100%, 440px); height: 100%; display: flex; flex-direction: column;
+  background: var(--color-surface); box-shadow: 0 0 60px rgba(11,18,33,.25);
+  padding-top: env(safe-area-inset-top);
+  animation: px-ov-drawer .3s cubic-bezier(.2,.9,.25,1) both;
+}
+
+@keyframes px-ov-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes px-ov-sheet { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes px-ov-pop { from { opacity: 0; transform: translateY(12px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes px-ov-drawer { from { transform: translateX(100%); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .px-overlay-backdrop, .px-dialog, .px-drawer { animation: none; }
+}
+
+/* ==========================================================================
+   Dark theme 2.0 — richer depth, readable tints, no "invisible" elements
+   ========================================================================== */
+.dark {
+  --color-bg: #0A101D;
+  --color-surface: #111A2C;
+  --color-surface-2: #162036;
+  --color-fill: #19243C;
+  --color-fill-hover: #203050;
+  --color-line: #253455;
+  --color-line-strong: #33466F;
+  --color-divider: #1C2843;
+  --color-ink: #EDF2FB;
+  --color-ink-2: #AEB9D0;
+  --color-ink-3: #8090AE;
+  --color-dark: #1E2C4D;
+  --color-warning: #F7B556;
+  --color-danger: #F2667A;
+  --color-success: #2CC58F;
+  /* Legacy palette tints used directly by some screens */
+  --color-emerald-50: #0E2E25; --color-emerald-100: #12392E; --color-emerald-200: #1B5140;
+  --color-emerald-500: #2CC58F; --color-emerald-600: #3DD69E; --color-emerald-700: #4ADE9B; --color-emerald-800: #7BE8B7; --color-emerald-900: #B4F3D5;
+  --color-green-50: #0E2E25; --color-green-100: #12392E; --color-green-200: #1B5140; --color-green-600: #3DD69E; --color-green-700: #4ADE9B;
+  --color-rose-50: #3A1620; --color-rose-100: #471B28; --color-rose-200: #6A2738; --color-rose-600: #FF8A98; --color-rose-700: #FF9EAA;
+  --color-red-50: #3A1620; --color-red-100: #471B28; --color-red-200: #6A2738; --color-red-600: #FF8A98; --color-red-700: #FF9EAA;
+  --color-amber-50: #33260F; --color-amber-100: #3F2F12; --color-amber-200: #5C451A; --color-amber-600: #FCC572; --color-amber-700: #FFD08A;
+  --color-yellow-50: #33260F; --color-yellow-100: #3F2F12; --color-yellow-600: #FCC572; --color-yellow-700: #FFD08A;
+  --color-orange-50: #35200F; --color-orange-100: #432812; --color-orange-600: #FDBA74; --color-orange-700: #FFC995;
+  --color-violet-50: #221A45; --color-violet-100: #2A2056; --color-violet-200: #3B2F78; --color-violet-600: #B7A8FF; --color-violet-700: #C7BCFF;
+  --color-purple-50: #221A45; --color-purple-600: #C4A6FF; --color-purple-700: #D2BBFF;
+  --color-indigo-50: #1A2050; --color-indigo-600: #A5B4FF; --color-indigo-700: #BAC6FF;
+  --color-sky-50: #0F2C3D; --color-sky-100: #12364B; --color-sky-600: #7DD3FC; --color-sky-700: #A5E1FD;
+  --color-blue-50: #16294A; --color-blue-100: #1A3158; --color-blue-200: #24427A; --color-blue-400: #6FA3FF; --color-blue-500: #4C8DFF; --color-blue-600: #6FA3FF; --color-blue-700: #9CC0FF;
+  --color-teal-50: #0D2E2C; --color-teal-600: #2DD4BF; --color-teal-700: #5EEAD4;
+  --color-cyan-50: #0D2A33; --color-cyan-600: #67E8F9; --color-cyan-700: #99F0FB;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,.35), 0 0 0 1px rgba(255,255,255,.02);
+  --shadow-md: 0 2px 6px rgba(0,0,0,.35), 0 12px 28px -12px rgba(0,0,0,.55);
+}
+.dark body, body.dark {
+  background:
+    radial-gradient(1100px 520px at 100% -12%, rgba(76,141,255,.12), transparent 62%),
+    radial-gradient(800px 460px at -8% 108%, rgba(45,212,191,.07), transparent 60%),
+    var(--color-bg);
+  background-attachment: fixed;
+}
+/* Cards get a subtle top highlight so they lift off the canvas */
+.dark .surface-card, .dark .px-dialog, .dark .px-drawer {
+  background-image: linear-gradient(180deg, rgba(255,255,255,.025), transparent 120px);
+  border-color: var(--color-line);
+}
+.dark .px-dialog { box-shadow: 0 30px 80px -20px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.04); }
+.dark .px-overlay-backdrop { background: rgba(3, 6, 14, .66); }
+/* Any light-only utility left behind still reads correctly */
+.dark .bg-white\/90, .dark .bg-white\/92 { background-color: color-mix(in srgb, var(--color-surface) 90%, transparent); }
+.dark .bg-black\/5, .dark .hover\:bg-black\/5:hover { background-color: rgba(255,255,255,.06); }
+.dark .text-black { color: var(--color-ink); }
+.dark .bg-dark { background-color: var(--color-dark); }
+.dark .border-white\/10 { border-color: rgba(255,255,255,.08); }
+/* Form controls */
+.dark input:not([type=checkbox]):not([type=radio]):not([type=range]),
+.dark select, .dark textarea { background-color: var(--color-surface-2); border-color: var(--color-line); color: var(--color-ink); }
+.dark input::placeholder, .dark textarea::placeholder { color: var(--color-ink-3); }
+.dark select option { background-color: var(--color-surface); color: var(--color-ink); }
+.dark input:focus, .dark select:focus, .dark textarea:focus { border-color: var(--color-primary); }
+/* Tables */
+.dark table thead th { background-color: var(--color-surface-2); color: var(--color-ink-2); }
+.dark table tbody tr:hover { background-color: color-mix(in srgb, var(--color-primary) 6%, transparent); }
+/* Muted images look less washed out */
+.dark img { filter: brightness(.9) contrast(1.04); }
+.dark ::-webkit-scrollbar-thumb { background: #2A3A5E; border-color: var(--color-bg); }
+.dark ::selection { background: rgba(76,141,255,.35); color: #fff; }

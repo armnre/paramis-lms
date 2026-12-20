@@ -12,7 +12,8 @@
  * their original signatures so existing pages continue to work unchanged.
  */
 
-import React, { useEffect, useId, useMemo, useRef } from "react";
+import React, { useEffect, useId, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import {
   AlertCircle,
   AlertTriangle,
@@ -777,6 +778,41 @@ export function ErrorState({
    7. OVERLAYS: DIALOG, DRAWER, POPOVER, TOOLTIP
    ========================================================================== */
 
+/**
+ * Overlays are always rendered through a portal into <body>. Rendering them
+ * inline inside animated/transformed page sections made `position: fixed`
+ * relative to that section, which clipped dialogs (half hidden) on every device.
+ */
+function OverlayPortal({ children }: { children: React.ReactNode }) {
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  if (!mounted) return null;
+  return createPortal(children, document.body);
+}
+
+function useOverlayLifecycle(open: boolean, onClose: () => void) {
+  const onCloseRef = useRef(onClose);
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  });
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onCloseRef.current();
+    };
+    window.addEventListener("keydown", onKey);
+    const html = document.documentElement;
+    const prevOverflow = html.style.overflow;
+    html.style.overflow = "hidden";
+    html.classList.add("overlay-open");
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      html.style.overflow = prevOverflow;
+      html.classList.remove("overlay-open");
+    };
+  }, [open]);
+}
+
 export function Modal({
   open,
   onClose,
@@ -793,67 +829,59 @@ export function Modal({
   maxWidth?: string;
 }) {
   const panelRef = useRef<HTMLDivElement>(null);
-  // Keep the latest onClose in a ref so parents passing an inline arrow
-  // don't re-run this effect (and steal focus) on every keystroke.
-  const onCloseRef = useRef(onClose);
-  useEffect(() => {
-    onCloseRef.current = onClose;
-  });
+  const titleId = useId();
+  useOverlayLifecycle(open, onClose);
 
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onCloseRef.current();
-    };
-    window.addEventListener("keydown", onKey);
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
     // Focus once on open: prefer the first form field, never the close button.
     const t = setTimeout(() => {
       const panel = panelRef.current;
       if (!panel || panel.contains(document.activeElement)) return;
-      const field = panel.querySelector<HTMLElement>(
-        "[data-modal-body] input:not([type=hidden]):not([disabled]), [data-modal-body] textarea, [data-modal-body] select"
-      );
+      const isTouch = matchMedia("(pointer: coarse)").matches;
+      const field = isTouch
+        ? null
+        : panel.querySelector<HTMLElement>(
+            "[data-modal-body] input:not([type=hidden]):not([disabled]), [data-modal-body] textarea, [data-modal-body] select"
+          );
       (field ?? panel).focus({ preventScroll: true });
-    }, 60);
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      document.body.style.overflow = prevOverflow;
-      clearTimeout(t);
-    };
+    }, 80);
+    return () => clearTimeout(t);
   }, [open]);
 
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center p-0 sm:p-4">
-      <div
-        className="absolute inset-0 bg-dark/55 backdrop-blur-[3px] anim-fade"
-        onClick={onClose}
-        aria-hidden="true"
-      />
-      <div
-        ref={panelRef}
-        className={cn(
-          "relative w-full bg-surface rounded-t-3xl sm:rounded-2xl border border-line shadow-[var(--shadow-xl)] overflow-hidden max-h-[92dvh] sm:max-h-[90vh] flex flex-col anim-slide-up pb-[env(safe-area-inset-bottom)]",
-          maxWidth
-        )}
-        role="dialog"
-        aria-modal="true"
-        aria-label={title}
-        tabIndex={-1}
-      >
-        <div className="flex items-start justify-between gap-3 px-4 sm:px-6 py-4 sm:py-5 border-b border-divider shrink-0">
-          <div className="min-w-0">
-            <h2 className="text-base font-extrabold text-ink tracking-tight">{title}</h2>
-            {subtitle && <p className="text-xs text-ink-2 mt-1 leading-6">{subtitle}</p>}
+    <OverlayPortal>
+      <div className="px-overlay" data-overlay>
+        <div className="px-overlay-backdrop" onClick={onClose} aria-hidden="true" />
+        <div className="px-overlay-frame">
+          <div
+            ref={panelRef}
+            className={cn("px-dialog", maxWidth)}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby={titleId}
+            tabIndex={-1}
+          >
+            <span className="px-dialog-grip" aria-hidden="true" />
+            <div className="px-dialog-head">
+              <span className="px-dialog-accent" aria-hidden="true" />
+              <div className="min-w-0 flex-1">
+                <h2 id={titleId} className="text-[15px] sm:text-base font-extrabold text-ink tracking-tight leading-7">
+                  {title}
+                </h2>
+                {subtitle && <p className="text-xs text-ink-2 mt-0.5 leading-6">{subtitle}</p>}
+              </div>
+              <IconButton icon={X} label="بستن" onClick={onClose} size="sm" />
+            </div>
+            <div data-modal-body className="px-dialog-body">
+              {children}
+            </div>
           </div>
-          <IconButton icon={X} label="بستن" onClick={onClose} size="sm" />
         </div>
-        <div data-modal-body className="p-4 sm:p-6 overflow-y-auto overscroll-contain min-h-0 flex-1">{children}</div>
       </div>
-    </div>
+    </OverlayPortal>
   );
 }
 
@@ -868,37 +896,23 @@ export function Drawer({
   title: string;
   children: React.ReactNode;
 }) {
-  const onCloseRef = useRef(onClose);
-  useEffect(() => {
-    onCloseRef.current = onClose;
-  });
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onCloseRef.current();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open]);
-
+  useOverlayLifecycle(open, onClose);
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-[70]">
-      <div className="absolute inset-0 bg-dark/55 anim-fade" onClick={onClose} aria-hidden="true" />
-      <div
-        className="absolute inset-y-0 start-0 w-full max-w-md bg-surface shadow-[var(--shadow-xl)] flex flex-col anim-slide-in"
-        role="dialog"
-        aria-modal="true"
-        aria-label={title}
-      >
-        <div className="flex items-center justify-between gap-3 px-5 h-16 border-b border-divider">
-          <h2 className="text-base font-extrabold text-ink">{title}</h2>
-          <IconButton icon={X} label="بستن" onClick={onClose} size="sm" />
+    <OverlayPortal>
+      <div className="px-overlay" data-overlay>
+        <div className="px-overlay-backdrop" onClick={onClose} aria-hidden="true" />
+        <div className="px-drawer" role="dialog" aria-modal="true" aria-label={title}>
+          <div className="px-dialog-head">
+            <span className="px-dialog-accent" aria-hidden="true" />
+            <h2 className="flex-1 min-w-0 text-base font-extrabold text-ink truncate">{title}</h2>
+            <IconButton icon={X} label="بستن" onClick={onClose} size="sm" />
+          </div>
+          <div data-modal-body className="px-dialog-body">{children}</div>
         </div>
-        <div className="flex-1 overflow-y-auto p-5">{children}</div>
       </div>
-    </div>
+    </OverlayPortal>
   );
 }
 

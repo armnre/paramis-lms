@@ -680,7 +680,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <Link
                 href="/platform"
                 className={cn(
-                  "flex items-center gap-2 w-full px-3 py-2.5 rounded-xl bg-dark text-white text-xs font-bold hover:bg-[#1C2338] transition-colors",
+                  "flex items-center gap-2 w-full px-3 py-2.5 rounded-xl bg-dark text-white text-xs font-bold hover:opacity-90 transition-colors",
                   collapsed && "justify-center"
                 )}
                 title="پنل مدیر کل پلتفرم"

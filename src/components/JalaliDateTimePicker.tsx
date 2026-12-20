@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { CalendarDays, ChevronLeft, ChevronRight, Clock } from "lucide-react";
 import { cn, toFaDigits } from "@/lib/format";
 
@@ -84,12 +85,12 @@ const WEEK = ["ش", "ی", "د", "س", "چ", "پ", "ج"];
 const pad = (n: number) => String(n).padStart(2, "0");
 
 /** Parse "YYYY-MM-DD" or "YYYY-MM-DDTHH:mm" (local time). */
-function parseLocal(v: string): Date | null {
+export function parseLocal(v: string): Date | null {
   const m = /^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?/.exec(v);
   if (!m) return null;
   return new Date(+m[1], +m[2] - 1, +m[3], m[4] ? +m[4] : 0, m[5] ? +m[5] : 0);
 }
-function toLocalString(d: Date, withTime: boolean) {
+export function toLocalString(d: Date, withTime: boolean) {
   const base = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
   return withTime ? `${base}T${pad(d.getHours())}:${pad(d.getMinutes())}` : base;
 }
@@ -129,17 +130,50 @@ export function JalaliDateTimePicker({
   const initial = toJalali(selected ?? new Date());
   const [view, setView] = useState({ jy: initial.jy, jm: initial.jm });
   const rootRef = useRef<HTMLDivElement>(null);
+  const popRef = useRef<HTMLDivElement>(null);
+  const [pos, setPos] = useState<React.CSSProperties | null>(null);
+
+  // The calendar floats in a portal with fixed positioning, so it is never cut
+  // off by a dialog's scroll area. On phones it opens as a bottom sheet.
+  useLayoutEffect(() => {
+    if (!open) return;
+    const place = () => {
+      const btn = rootRef.current?.getBoundingClientRect();
+      if (!btn) return;
+      const vw = window.innerWidth, vh = window.innerHeight;
+      if (vw < 640) { setPos({ left: 8, right: 8, bottom: 8 }); return; }
+      const w = 320, h = popRef.current?.offsetHeight ?? (withTime ? 440 : 380);
+      let left = btn.right - w; // RTL: align to the field's right edge
+      left = Math.max(8, Math.min(left, vw - w - 8));
+      const below = vh - btn.bottom - 8;
+      const top = below >= h || btn.top < h ? Math.min(btn.bottom + 8, vh - h - 8) : btn.top - h - 8;
+      setPos({ left, top: Math.max(8, top), width: w });
+    };
+    place();
+    const raf = requestAnimationFrame(place);
+    window.addEventListener("resize", place);
+    window.addEventListener("scroll", place, true);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("resize", place);
+      window.removeEventListener("scroll", place, true);
+    };
+  }, [open, withTime]);
 
   useEffect(() => {
     if (!open) return;
-    const onDown = (e: MouseEvent) => {
-      if (rootRef.current && !rootRef.current.contains(e.target as Node)) setOpen(false);
+    const onDown = (e: MouseEvent | TouchEvent) => {
+      const t = e.target as Node;
+      if (rootRef.current?.contains(t) || popRef.current?.contains(t)) return;
+      setOpen(false);
     };
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     document.addEventListener("mousedown", onDown);
+    document.addEventListener("touchstart", onDown, { passive: true });
     window.addEventListener("keydown", onKey);
     return () => {
       document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("touchstart", onDown);
       window.removeEventListener("keydown", onKey);
     };
   }, [open]);
@@ -204,11 +238,16 @@ export function JalaliDateTimePicker({
         </span>
       </button>
 
-      {open && (
+      {open && typeof document !== "undefined" && createPortal(
+        <>
+        <div className="fixed inset-0 z-[94] bg-dark/40 sm:hidden" aria-hidden="true" onClick={() => setOpen(false)} />
         <div
+          ref={popRef}
           role="dialog"
           aria-label="انتخاب تاریخ شمسی"
-          className="absolute z-[80] mt-2 start-0 w-[min(20rem,calc(100vw-2.5rem))] bg-surface border border-line rounded-2xl shadow-[var(--shadow-xl)] p-3 anim-scale"
+          dir="rtl"
+          style={{ position: "fixed", ...(pos ?? { visibility: "hidden" }) }}
+          className="z-[95] bg-surface border border-line rounded-2xl shadow-[var(--shadow-xl)] p-3 sm:p-3.5 anim-scale font-sans text-ink pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:pb-3.5"
         >
           <div className="flex items-center justify-between mb-2">
             <button type="button" onClick={() => shiftMonth(-1)} className="w-8 h-8 grid place-items-center rounded-lg hover:bg-fill text-ink-2" aria-label="ماه قبل">
@@ -282,6 +321,8 @@ export function JalaliDateTimePicker({
             </div>
           )}
         </div>
+        </>,
+        document.body
       )}
     </div>
   );

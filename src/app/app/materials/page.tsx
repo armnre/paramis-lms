@@ -241,13 +241,13 @@ export default function MaterialsPage() {
                   <Badge variant="brand" size="sm">
                     {MATERIAL_CATEGORY_LABELS[m.category] ?? m.category}
                   </Badge>
-                  <span className="text-[11px] text-[#9AA1B4]">فصل {formatNumber(m.moduleOrder)}</span>
+                  <span className="text-[11px] text-ink-3">فصل {formatNumber(m.moduleOrder)}</span>
                 </div>
                 <h3 className="text-sm font-extrabold text-ink mt-3 leading-6">{m.title}</h3>
                 <p className="text-[11px] text-ink-2 mt-1">{m.courseTitle}</p>
                 {m.description && <p className="text-xs text-body-2 mt-2 line-clamp-2 leading-6">{m.description}</p>}
               </div>
-              <div className="pt-3 border-t border-[#F0F2F8] flex items-center justify-between gap-2">
+              <div className="pt-3 border-t border-divider flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2 text-[11px] text-ink-2 min-w-0">
                   {m.fileId ? (
                     <span className="inline-flex items-center gap-1">
@@ -258,7 +258,7 @@ export default function MaterialsPage() {
                     <span>منبع آنلاین / متنی</span>
                   )}
                   {!m.allowDownload && (
-                    <span className="inline-flex items-center gap-1 text-[#B7791F] font-bold">
+                    <span className="inline-flex items-center gap-1 text-warning-deep font-bold">
                       <Lock className="w-3 h-3" aria-hidden="true" /> فقط مشاهده
                     </span>
                   )}
@@ -295,7 +295,7 @@ export default function MaterialsPage() {
         {viewing && (
           <div className="space-y-5">
             {viewing.contentBody && (
-              <div className="p-5 rounded-xl bg-[#F7F8FC] border border-line text-sm text-body leading-8 whitespace-pre-line">
+              <div className="p-5 rounded-xl bg-surface-2 border border-line text-sm text-body leading-8 whitespace-pre-line">
                 {viewing.contentBody}
               </div>
             )}
@@ -312,7 +312,7 @@ export default function MaterialsPage() {
               </a>
             )}
             {viewing.fileId && !viewing.allowDownload && (
-              <p className="text-xs text-[#B7791F] bg-[#FEF4E7] border border-[rgba(243,166,64,0.28)] rounded-xl p-3">
+              <p className="text-xs text-warning-deep bg-warning-soft border border-[rgba(243,166,64,0.28)] rounded-xl p-3">
                 این فایل فقط برای مشاهده است و دانلود آن توسط مدرس محدود شده است.
               </p>
             )}

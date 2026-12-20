@@ -69,7 +69,7 @@ export function BbbHealthCard() {
         <button
           type="button"
           onClick={() => void load()}
-          className="inline-flex items-center gap-1.5 h-9 px-3 rounded-xl text-xs font-bold text-primary bg-primary-soft hover:bg-[#DCE9FF] transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1.5 h-9 px-3 rounded-xl text-xs font-bold text-primary bg-primary-soft hover:bg-primary-soft transition-colors cursor-pointer"
         >
           <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`} aria-hidden="true" />
           بررسی مجدد

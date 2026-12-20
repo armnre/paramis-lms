@@ -169,7 +169,7 @@ export default function ProfilePage() {
           <section className="surface-card p-5 space-y-3" aria-label="عضویت‌های سازمانی">
             <SectionHeader title="سازمان‌های من" icon={Building2} />
             {me.memberships.map((m) => (
-              <div key={m.tenantId} className="p-3 rounded-xl bg-[#FBFBFE] border border-line flex items-center justify-between gap-2">
+              <div key={m.tenantId} className="p-3 rounded-xl bg-surface-2 border border-line flex items-center justify-between gap-2">
                 <div className="min-w-0">
                   <p className="text-xs font-bold text-ink truncate">{m.name}</p>
                   <p className="text-[11px] text-ink-2">{TENANT_ROLE_LABELS[m.role] ?? m.role}</p>
@@ -191,7 +191,7 @@ export default function ProfilePage() {
               <div key={s.id} className="p-3 rounded-xl border border-line flex items-center justify-between gap-2 text-xs">
                 <div className="min-w-0">
                   <p className="font-bold text-body">{s.isCurrent ? "این دستگاه (نشست جاری)" : "نشست دیگر"}</p>
-                  <p className="text-[11px] text-[#9AA1B4] ltr-num text-end">
+                  <p className="text-[11px] text-ink-3 ltr-num text-end">
                     {s.ipAddress} · {formatJalaliDate(s.createdAt, { withTime: true })}
                   </p>
                 </div>

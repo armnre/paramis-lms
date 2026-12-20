@@ -332,8 +332,8 @@ export default function UsersPage() {
       <ToastBanner message={toast?.msg ?? null} type={toast?.type} onClose={() => setToast(null)} />
 
       {issued && (
-        <div role="status" className="surface-card p-4 mb-5 space-y-2 border-[rgba(243,166,64,0.35)] bg-[#FEF4E7]">
-          <p className="text-sm font-bold text-[#B7791F]">
+        <div role="status" className="surface-card p-4 mb-5 space-y-2 border-[rgba(243,166,64,0.35)] bg-warning-soft">
+          <p className="text-sm font-bold text-warning-deep">
             رمز موقت کاربر جدید — فقط همین یک‌بار نمایش داده می‌شود
           </p>
           {Object.entries(issued).map(([em, pw]) => (

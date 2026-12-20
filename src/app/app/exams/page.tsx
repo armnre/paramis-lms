@@ -418,7 +418,7 @@ export default function ExamsPage() {
         </div>
 
         {low && remainingSec > 0 && (
-          <div role="alert" className="p-3.5 rounded-xl bg-[#FEF4E7] border border-[rgba(243,166,64,0.3)] text-sm font-bold text-[#B7791F]">
+          <div role="alert" className="p-3.5 rounded-xl bg-warning-soft border border-[rgba(243,166,64,0.3)] text-sm font-bold text-warning-deep">
             کمتر از ۵ دقیقه به پایان زمان آزمون باقی مانده است.
           </div>
         )}
@@ -434,15 +434,15 @@ export default function ExamsPage() {
           >
             {offline ? (
               <>
-                <WifiOff className="w-3.5 h-3.5 text-[#E45565]" aria-hidden="true" />
+                <WifiOff className="w-3.5 h-3.5 text-danger" aria-hidden="true" />
                 <span className="text-danger-deep">آفلاین — پاسخ‌ها موقتاً روی دستگاه ذخیره شده‌اند</span>
               </>
             ) : saveState === "saving" ? (
               <span>در حال ذخیره...</span>
             ) : saveState === "saved" ? (
               <>
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#19A878]" aria-hidden="true" />
-                <span className="text-[#0F7A58]">پاسخ‌ها ذخیره شد</span>
+                <CheckCircle2 className="w-3.5 h-3.5 text-success" aria-hidden="true" />
+                <span className="text-success-deep">پاسخ‌ها ذخیره شد</span>
               </>
             ) : saveState === "failed" ? (
               <span className="text-danger-deep">ذخیره نشد؛ با تغییر بعدی یا اتصال مجدد دوباره تلاش می‌شود</span>
@@ -599,7 +599,7 @@ export default function ExamsPage() {
                     {formatNumber(ex.questionsCount)} سؤال · {formatNumber(ex.durationMinutes)} دقیقه · {formatNumber(ex.maxScore)} نمره
                   </p>
                   {!canManage && best !== null && (
-                    <p className="text-xs font-bold text-[#0F7A58]">
+                    <p className="text-xs font-bold text-success-deep">
                       بهترین نمره: {formatNumber(best)} از {formatNumber(ex.maxScore)} ({formatNumber(used)} از {formatNumber(ex.maxAttempts)} تلاش)
                     </p>
                   )}
@@ -609,7 +609,7 @@ export default function ExamsPage() {
                     </p>
                   )}
                   {canManage && ex.attempts.length > 0 && (
-                    <ul className="pt-2 border-t border-[#F0F2F8] space-y-1">
+                    <ul className="pt-2 border-t border-divider space-y-1">
                       {ex.attempts.slice(0, 4).map((at) => (
                         <li key={at.id} className="flex justify-between text-xs text-body">
                           <span>{at.studentName}</span>
@@ -622,7 +622,7 @@ export default function ExamsPage() {
                   )}
                 </div>
                 {!canManage && (
-                  <div className="flex items-center justify-between gap-3 pt-3 border-t border-[#F0F2F8]">
+                  <div className="flex items-center justify-between gap-3 pt-3 border-t border-divider">
                     <span className="text-xs text-ink-2">
                       {open ? "آزمون شما در حال انجام است" : `${formatNumber(Math.max(0, ex.maxAttempts - used))} تلاش باقی‌مانده`}
                     </span>
@@ -680,7 +680,7 @@ export default function ExamsPage() {
 
           <div className="space-y-3">
             {draftQs.map((q, i) => (
-              <fieldset key={q.key} className="p-4 rounded-xl border border-line bg-[#FBFBFE] space-y-3">
+              <fieldset key={q.key} className="p-4 rounded-xl border border-line bg-surface-2 space-y-3">
                 <div className="flex items-center justify-between gap-2">
                   <legend className="text-xs font-extrabold text-ink">سؤال {formatNumber(i + 1)}</legend>
                   {draftQs.length > 1 && (

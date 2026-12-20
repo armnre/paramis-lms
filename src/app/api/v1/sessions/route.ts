@@ -108,6 +108,7 @@ const createSessionSchema = z.object({
   title: z.string().trim().min(3, "عنوان جلسه حداقل ۳ کاراکتر باشد.").max(180),
   description: z.string().trim().max(600).optional().default(""),
   scheduledStartAt: z.string().datetime().or(z.string().min(8)),
+  startNow: z.boolean().optional().default(false),
   durationMinutes: z.number().int().min(15).max(300).default(90),
   maxParticipants: z.number().int().min(2).max(50).default(50),
   recordingEnabled: z.boolean().default(true),
@@ -131,7 +132,8 @@ export async function POST(req: NextRequest) {
   }
 
   const d = parsed.data;
-  const startDate = new Date(d.scheduledStartAt);
+  // Instant classes start "now" on the server clock, never a client-supplied time.
+  const startDate = d.startNow ? new Date() : new Date(d.scheduledStartAt);
   if (Number.isNaN(startDate.getTime())) {
     return NextResponse.json({ error: "تاریخ و ساعت جلسه نامعتبر است." }, { status: 400 });
   }

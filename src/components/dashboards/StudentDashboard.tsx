@@ -445,7 +445,7 @@ export function StudentDashboard() {
           {/* AI quick entry */}
           <section
             className="rounded-2xl border p-5"
-            style={{ background: "linear-gradient(135deg,#EAF2FF 0%,#FFFFFF 70%)", borderColor: "rgba(30, 111, 241,0.18)" }}
+            style={{ background: "linear-gradient(135deg,var(--color-primary-soft) 0%,var(--color-surface) 70%)", borderColor: "rgba(30, 111, 241,0.18)" }}
           >
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl bg-primary text-white flex items-center justify-center shrink-0">

@@ -1,5 +1,6 @@
 "use client";
-import { JalaliDateTimePicker } from "@/components/JalaliDateTimePicker";
+import { JalaliDateTimePicker, toLocalString } from "@/components/JalaliDateTimePicker";
+import { TimePicker } from "@/components/TimePicker";
 
 import React, { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -12,6 +13,7 @@ import {
   ShieldCheck,
   Users,
   Video,
+  Zap,
 } from "lucide-react";
 import {
   Badge,
@@ -103,10 +105,16 @@ export default function SessionsPage() {
   const [maxParticipants, setMaxParticipants] = useState(50);
   const [recordingEnabled, setRecordingEnabled] = useState(true);
   const [waitingRoomEnabled, setWaitingRoomEnabled] = useState(false);
-  const [scheduledStartAt, setScheduledStartAt] = useState(() => {
+  // Next round hour, in the user's local time (not UTC).
+  const defaultStart = () => {
     const d = new Date(Date.now() + 3600 * 1000);
-    return d.toISOString().slice(0, 16);
-  });
+    d.setMinutes(0, 0, 0);
+    return toLocalString(d, true);
+  };
+  const [startDate, setStartDate] = useState(() => defaultStart().slice(0, 10));
+  const [startTime, setStartTime] = useState(() => defaultStart().slice(11, 16));
+  const [createMode, setCreateMode] = useState<"instant" | "scheduled">("scheduled");
+  const scheduledStartAt = `${startDate}T${startTime}`;
   const [access, setAccess] = useState<AccessValue>({ accessMode: "enrolled", guestFields: [], guestPasscode: "" });
   const [shareTarget, setShareTarget] = useState<SessionItem | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
@@ -147,6 +155,10 @@ export default function SessionsPage() {
   const handleCreate = async (e: React.FormEvent) => {
     e.preventDefault();
     setFormError(null);
+    if (createMode === "scheduled" && new Date(scheduledStartAt).getTime() < Date.now() - 60_000) {
+      setFormError("زمان شروع گذشته است. یک زمان در آینده انتخاب کنید یا «کلاس فوری» را بزنید.");
+      return;
+    }
     setSubmitting(true);
     try {
       const res = await fetch("/api/v1/sessions", {
@@ -156,7 +168,8 @@ export default function SessionsPage() {
           classId,
           title,
           description,
-          scheduledStartAt: new Date(scheduledStartAt).toISOString(),
+          scheduledStartAt: createMode === "instant" ? new Date().toISOString() : new Date(scheduledStartAt).toISOString(),
+          startNow: createMode === "instant",
           durationMinutes: Number(durationMinutes),
           maxParticipants: Number(maxParticipants),
           recordingEnabled,
@@ -171,6 +184,29 @@ export default function SessionsPage() {
         setFormError(d.error ?? "خطا در زمان‌بندی جلسه");
         return;
       }
+      if (createMode === "instant" && d.session?.id) {
+        // Start the room right away and take the host straight into it.
+        const started = await fetch(`/api/v1/sessions/${d.session.id}/start`, { method: "POST" });
+        const sd = await started.json().catch(() => ({}));
+        if (!started.ok) {
+          setOpenCreate(false);
+          await load();
+          setToast({ msg: sd.error ?? "جلسه ساخته شد ولی شروع آن ممکن نشد. از لیست جلسات دوباره امتحان کنید.", type: "error" });
+          return;
+        }
+        const joined = await fetch(`/api/v1/sessions/${d.session.id}/join`, { method: "POST" });
+        const jd = await joined.json().catch(() => ({}));
+        setOpenCreate(false);
+        setTitle("");
+        setDescription("");
+        if (joined.ok && jd.joinUrl) {
+          router.push(jd.joinUrl);
+          return;
+        }
+        await Promise.all([load(), refreshMe()]);
+        setToast({ msg: "کلاس فوری آغاز شد. از لیست جلسات وارد شوید.", type: "success" });
+        return;
+      }
       setToast({ msg: access.accessMode === "enrolled" ? "جلسه جدید زمان‌بندی شد و به دانشجویان کلاس اطلاع داده شد." : "جلسه ثبت شد. لینک ورود مهمان آماده است.", type: "success" });
       setOpenCreate(false);
       setTitle("");
@@ -183,6 +219,17 @@ export default function SessionsPage() {
     } finally {
       setSubmitting(false);
     }
+  };
+
+  const openCreateAs = (mode: "instant" | "scheduled") => {
+    setCreateMode(mode);
+    setFormError(null);
+    if (mode === "scheduled") {
+      const d = defaultStart();
+      setStartDate(d.slice(0, 10));
+      setStartTime(d.slice(11, 16));
+    }
+    setOpenCreate(true);
   };
 
   const handleStart = async (id: string) => {
@@ -333,9 +380,14 @@ export default function SessionsPage() {
         subtitle="زمان‌بندی جلسات، کنترل مرکزی ظرفیت هم‌زمان پلتفرم، ورود هوشمند امضاشده و ضبط خودکار."
         actions={
           canCreate && (
-            <Button variant="primary" icon={Plus} onClick={() => setOpenCreate(true)}>
-              زمان‌بندی جلسه جدید
-            </Button>
+            <div className="flex flex-wrap gap-2">
+              <Button variant="outline" icon={Zap} onClick={() => openCreateAs("instant")}>
+                کلاس فوری
+              </Button>
+              <Button variant="primary" icon={Plus} onClick={() => openCreateAs("scheduled")}>
+                زمان‌بندی جلسه
+              </Button>
+            </div>
           )
         }
       />
@@ -408,7 +460,7 @@ export default function SessionsPage() {
           }
           action={
             canCreate ? (
-              <Button variant="primary" icon={Plus} onClick={() => setOpenCreate(true)}>
+              <Button variant="primary" icon={Plus} onClick={() => openCreateAs("scheduled")}>
                 زمان‌بندی جلسه جدید
               </Button>
             ) : undefined
@@ -529,11 +581,34 @@ export default function SessionsPage() {
       <Modal
         open={openCreate}
         onClose={() => setOpenCreate(false)}
-        title="زمان‌بندی جلسه آنلاین جدید"
+        title={createMode === "instant" ? "شروع کلاس آنلاین فوری" : "زمان‌بندی جلسه آنلاین"}
         maxWidth="max-w-2xl"
-        subtitle="شناسه غیرقابل حدس و رمزهای Moderator/Attendee به‌صورت امن در سرور ساخته می‌شوند."
+        subtitle={createMode === "instant" ? "اتاق همین حالا ساخته می‌شود و مستقیم وارد کلاس می‌شوید." : "روز و ساعت جلسه را انتخاب کنید؛ به دانشجویان کلاس اطلاع داده می‌شود."}
       >
-        <form onSubmit={handleCreate} className="space-y-4">
+        <form onSubmit={handleCreate} className="space-y-5">
+          <div role="tablist" aria-label="نوع جلسه" className="grid grid-cols-2 gap-1 p-1 rounded-2xl bg-fill">
+            {([
+              { k: "instant", l: "کلاس فوری", d: "همین الان شروع شود", I: Zap },
+              { k: "scheduled", l: "زمان‌بندی‌شده", d: "برای روز و ساعت مشخص", I: CalendarClock },
+            ] as const).map(({ k, l, d, I }) => (
+              <button
+                key={k}
+                type="button"
+                role="tab"
+                aria-selected={createMode === k}
+                onClick={() => setCreateMode(k)}
+                className={`flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-start transition ${createMode === k ? "bg-surface shadow-[var(--shadow-sm)] text-ink" : "text-ink-2 hover:text-ink"}`}
+              >
+                <span className={`grid place-items-center w-9 h-9 shrink-0 rounded-lg ${createMode === k ? "bg-primary text-white" : "bg-surface-2 text-ink-3"}`}>
+                  <I className="w-4 h-4" aria-hidden="true" />
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-[13px] font-extrabold truncate">{l}</span>
+                  <span className="block text-[11px] text-ink-3 truncate">{d}</span>
+                </span>
+              </button>
+            ))}
+          </div>
           {formError && (
             <div className="p-3 rounded-xl bg-danger-soft border border-[rgba(228,85,101,0.22)] text-xs font-medium text-danger-deep">
               {formError}
@@ -565,16 +640,30 @@ export default function SessionsPage() {
               placeholder="مباحث و پیش‌نیازهای جلسه..."
             />
           </Field>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <Field label="تاریخ و ساعت شروع" required htmlFor="session-start">
-<JalaliDateTimePicker id="session-start" value={scheduledStartAt} onChange={setScheduledStartAt} />
-            </Field>
+          {createMode === "scheduled" && (
+            <div className="rounded-2xl border border-line bg-surface-2 p-4 space-y-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <Field label="تاریخ جلسه" required htmlFor="session-date">
+                  <JalaliDateTimePicker id="session-date" withTime={false} value={startDate} onChange={(v) => setStartDate(v.slice(0, 10))} />
+                </Field>
+                <Field label="ساعت شروع" required htmlFor="session-time">
+                  <TimePicker id="session-time" value={startTime} onChange={setStartTime} />
+                </Field>
+              </div>
+              <p className="flex items-center gap-2 text-xs text-ink-2">
+                <CalendarClock className="w-4 h-4 text-primary shrink-0" aria-hidden="true" />
+                <span>شروع: <b className="text-ink">{formatJalaliDate(new Date(scheduledStartAt).toISOString(), { withTime: true })}</b></span>
+              </p>
+            </div>
+          )}
+          <div className="grid grid-cols-2 gap-4">
             <Field label="مدت (دقیقه)" htmlFor="session-duration">
               <Input
                 id="session-duration"
                 type="number"
                 min={15}
                 max={300}
+                step={15}
                 value={durationMinutes}
                 onChange={(e) => setDurationMinutes(Number(e.target.value))}
                 className="tabular-nums"
@@ -609,8 +698,8 @@ export default function SessionsPage() {
             <Button variant="outline" onClick={() => setOpenCreate(false)} disabled={submitting}>
               انصراف
             </Button>
-            <Button type="submit" variant="primary" loading={submitting}>
-              ثبت جلسه
+            <Button type="submit" variant="primary" icon={createMode === "instant" ? Zap : undefined} loading={submitting}>
+              {createMode === "instant" ? "شروع و ورود به کلاس" : "ثبت جلسه"}
             </Button>
           </div>
         </form>
