@@ -6,8 +6,8 @@ SETTINGS=/etc/bigbluebutton/bbb-html5.yml
 touch "$PROPS" "$SETTINGS"
 
 setprop() { grep -q "^$1=" "$PROPS" && sed -i "s|^$1=.*|$1=$2|" "$PROPS" || echo "$1=$2" >> "$PROPS"; }
-setprop defaultWelcomeMessage "به کلاس آنلاین پارامیس خوش آمدید"
-setprop defaultWelcomeMessageFooter "Paramis LMS"
+setprop defaultWelcomeMessage "به کلاس آنلاین <b>پارامیس LMS</b> خوش آمدید. برای صحبت، میکروفون خود را از نوار پایین روشن کنید."
+setprop defaultWelcomeMessageFooter "پارامیس LMS"
 setprop defaultGuestPolicy ALWAYS_ACCEPT
 setprop muteOnStart true
 setprop defaultMeetingLayout SMART_LAYOUT
@@ -18,13 +18,19 @@ setprop defaultMaxUsers 0
 cat > "$SETTINGS" <<'YML'
 public:
   app:
-    appName: Paramis Classroom
-    copyright: "©2026 Paramis LMS"
+    appName: "پارامیس LMS"
+    copyright: "©2026 پارامیس LMS"
+    clientTitle: "پارامیس LMS | کلاس آنلاین"
+    askForFeedbackOnLogout: false
+    askForConfirmationOnLeave: true
+    mobileFontSize: 16px
+    desktopFontSize: 14px
     helpLink: https://paramis.ir/help
     defaultSettings:
       application:
         locale: fa
-        darkTheme: false
+        darkTheme: true
+        fallbackLocale: fa
   kurento:
     cameraProfiles:
       - id: low

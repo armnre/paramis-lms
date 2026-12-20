@@ -503,6 +503,45 @@ function ClassroomInner() {
   /* ------------------------------------------------------------------ */
   /* ACTIVE CLASSROOM                                                    */
   /* ------------------------------------------------------------------ */
+  // Real BigBlueButton room: immersive, edge-to-edge layout (mobile-first).
+  if (externalUrl) {
+    return (
+      <div className="fixed inset-0 bg-[#0A1328] text-white flex flex-col">
+        <header className="shrink-0 pt-[env(safe-area-inset-top)] bg-[#0F1C38] border-b border-white/10">
+          <div className="h-12 sm:h-14 px-3 sm:px-4 flex items-center gap-2.5">
+            <ParamisLogo dark size={28} showText={false} />
+            <div className="min-w-0 flex-1">
+              <h1 className="text-[13px] sm:text-sm font-bold truncate">{session?.title}</h1>
+              <p className="text-[10px] text-white/50 truncate">
+                {session?.classTitle} · {roomRole === "moderator" ? "مدیر جلسه" : "شرکت‌کننده"}
+              </p>
+            </div>
+            {session?.recordingEnabled && (
+              <span className="hidden xs:inline-flex sm:inline-flex items-center gap-1.5 px-2.5 h-7 rounded-full bg-danger/20 text-[#FF9BA6] text-[11px] font-bold">
+                <span className="w-1.5 h-1.5 rounded-full bg-danger animate-pulse" aria-hidden="true" />
+                <span className="font-mono ltr-num">{formatTimer(elapsedSec)}</span>
+              </span>
+            )}
+            <button
+              onClick={handleLeave}
+              className="inline-flex items-center gap-1.5 h-9 px-3 rounded-xl bg-danger text-white text-xs font-bold active:scale-95 transition"
+            >
+              <LogOut className="w-4 h-4" aria-hidden="true" />
+              <span className="hidden sm:inline">خروج از کلاس</span>
+            </button>
+          </div>
+        </header>
+        <iframe
+          src={externalUrl}
+          title={session?.title ?? "کلاس آنلاین"}
+          allow="camera; microphone; display-capture; fullscreen; autoplay; clipboard-write; speaker-selection"
+          allowFullScreen
+          className="flex-1 w-full border-0 bg-[#0A1328]"
+        />
+      </div>
+    );
+  }
+
   const currentSlide = SLIDES[slideIdx];
   const occupancyPct = session
     ? Math.min(100, Math.round((session.totalParticipants / Math.max(1, session.maxParticipants)) * 100))

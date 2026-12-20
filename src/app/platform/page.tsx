@@ -15,6 +15,9 @@ import {
   Plus,
   Radio,
   ShieldCheck,
+  LayoutDashboard,
+  Layers,
+  ListChecks,
   Users,
 } from "lucide-react";
 import { ParamisLogo } from "@/components/ParamisLogo";
@@ -102,6 +105,14 @@ interface PlatformOverview {
     tables: Array<{ table: string; rlsEnabled: boolean; policyCount: number }>;
   };
 }
+
+const PLATFORM_TABS = (checkPct: number) => [
+  { id: "overview", label: "نمای کلی و مانیتورینگ BBB", short: "نمای کلی", icon: LayoutDashboard },
+  { id: "tenants", label: "مدیریت سازمان‌ها", short: "سازمان‌ها", icon: Building2 },
+  { id: "plans", label: "پلن‌ها و Entitlements", short: "پلن‌ها", icon: Layers },
+  { id: "security", label: "امنیت، RLS و لاگ‌ها", short: "امنیت", icon: ShieldCheck },
+  { id: "checklist", label: `چک‌لیست پذیرش MVP (${formatNumber(checkPct)}٪)`, short: "چک‌لیست", icon: ListChecks },
+];
 
 export default function PlatformAdminPage() {
   const router = useRouter();
@@ -259,7 +270,7 @@ export default function PlatformAdminPage() {
   return (
     <div className="min-h-screen bg-fill">
       {/* Distinct Dark Slate Header for Super Admin Control Plane */}
-      <header className="bg-slate-950 text-white border-b border-slate-800 sticky top-0 z-20">
+      <header className="bg-[#0A1328] text-white border-b border-white/10 sticky top-0 z-20 pt-[env(safe-area-inset-top)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <ParamisLogo dark subtitle="پنل مستقل مدیر کل پلتفرم (Super Admin)" />
@@ -269,7 +280,7 @@ export default function PlatformAdminPage() {
             </span>
           </div>
           <div className="flex items-center gap-3">
-            <Link href="/" className="text-xs text-ink-3 hover:text-white">
+            <Link href="/" className="hidden sm:inline text-xs text-ink-3 hover:text-white">
               سایت عمومی
             </Link>
             <button
@@ -283,30 +294,23 @@ export default function PlatformAdminPage() {
         </div>
 
         {/* Sub-navigation Tabs */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex gap-1 overflow-x-auto pb-0">
-          {[
-            { id: "overview", label: "نمای کلی و مانیتورینگ BBB" },
-            { id: "tenants", label: "مدیریت سازمان‌ها" },
-            { id: "plans", label: "پلن‌ها و Entitlements" },
-            { id: "security", label: "امنیت، RLS و لاگ‌ها" },
-            { id: "checklist", label: `چک‌لیست پذیرش MVP (${formatNumber(checkPct)}٪)` },
-          ].map((t) => (
+        <div className="hidden md:flex max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 gap-1 overflow-x-auto pb-0">
+          {PLATFORM_TABS(checkPct).map((t) => (
             <button
               key={t.id}
               onClick={() => setTab(t.id as typeof tab)}
-              className={`px-4 py-2.5 text-xs font-bold border-b-2 transition whitespace-nowrap cursor-pointer ${
-                tab === t.id
-                  ? "border-blue-400 text-white"
-                  : "border-transparent text-ink-3 hover:text-slate-200"
+              className={`px-4 py-2.5 text-xs font-bold border-b-2 transition whitespace-nowrap cursor-pointer inline-flex items-center gap-1.5 ${
+                tab === t.id ? "border-blue-400 text-white" : "border-transparent text-ink-3 hover:text-slate-200"
               }`}
             >
+              <t.icon className="w-3.5 h-3.5" aria-hidden="true" />
               {t.label}
             </button>
           ))}
         </div>
       </header>
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+      <main className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-5 sm:py-8 pb-[calc(6.5rem+env(safe-area-inset-bottom))] md:pb-8 space-y-6">
         <BbbHealthCard />
         <ToastBanner message={toast?.msg ?? null} type={toast?.type} onClose={() => setToast(null)} />
 
@@ -486,8 +490,8 @@ export default function PlatformAdminPage() {
 
             {tab === "tenants" && (
               <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <h2 className="text-lg font-extrabold text-ink">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <h2 className="text-base sm:text-lg font-extrabold text-ink">
                     همه سازمان‌های مشتری ({formatNumber(data.tenants.length)})
                   </h2>
                   <button
@@ -495,11 +499,42 @@ export default function PlatformAdminPage() {
                     className="px-4 py-2.5 rounded-xl bg-primary hover:bg-primary-hover text-white text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 cursor-pointer"
                   >
                     <Plus className="w-4 h-4" />
-                    <span>ثبت و راه‌اندازی سازمان جدید</span>
+                    <span><span className="sm:hidden">سازمان جدید</span><span className="hidden sm:inline">ثبت و راه‌اندازی سازمان جدید</span></span>
                   </button>
                 </div>
 
-                <div className="surface-card overflow-hidden">
+                <div className="md:hidden grid gap-3">
+                  {data.tenants.map((t) => (
+                    <div key={t.id} className="surface-card p-4">
+                      <div className="flex items-start gap-3">
+                        <span className="w-10 h-10 rounded-xl shrink-0 grid place-items-center text-white font-black" style={{ backgroundColor: t.brandColor }}>
+                          {t.name.slice(0, 1)}
+                        </span>
+                        <div className="min-w-0 flex-1">
+                          <p className="font-extrabold text-ink truncate">{t.name}</p>
+                          <p dir="ltr" className="font-mono text-[11px] text-ink-3 truncate text-end">{t.slug}.lms.paramistech.ir</p>
+                        </div>
+                        <span className={`shrink-0 px-2 py-0.5 rounded-full text-[10px] font-bold ${t.status === "active" ? "bg-success-soft text-success-deep" : "bg-danger-soft text-danger-deep"}`}>
+                          {t.status === "active" ? "فعال" : "معلق"}
+                        </span>
+                      </div>
+                      <dl className="mt-3 grid grid-cols-2 gap-2 text-[11px]">
+                        <div className="rounded-xl bg-surface-2 p-2.5"><dt className="text-ink-3">پلن</dt><dd className="font-bold text-ink mt-0.5">{t.planNameFa}</dd></div>
+                        <div className="rounded-xl bg-surface-2 p-2.5"><dt className="text-ink-3">کاربران</dt><dd className="font-bold text-ink mt-0.5">{formatNumber(t.usersCount)} / {formatNumber(t.maxUsers)}</dd></div>
+                        <div className="rounded-xl bg-surface-2 p-2.5"><dt className="text-ink-3">کلاس / زنده</dt><dd className="font-bold text-ink mt-0.5">{formatNumber(t.classesCount)} · <span className="text-success-deep">{formatNumber(t.liveRoomsCount)}</span></dd></div>
+                        <div className="rounded-xl bg-surface-2 p-2.5"><dt className="text-ink-3">فضا</dt><dd className="font-bold text-ink mt-0.5">{formatStorage(t.storageUsedMb)} / {formatNumber(t.storageLimitGb)} GB</dd></div>
+                      </dl>
+                      <div className="mt-3 grid grid-cols-2 gap-2">
+                        <button onClick={() => setEditingTenant(t)} className="h-10 rounded-xl font-bold text-xs bg-primary-soft text-primary">ویرایش</button>
+                        <button onClick={() => handleToggleTenant(t.id, t.status)} className={`h-10 rounded-xl font-bold text-xs ${t.status === "active" ? "bg-danger-soft text-danger-deep" : "bg-success-soft text-success-deep"}`}>
+                          {t.status === "active" ? "تعلیق" : "فعال‌سازی"}
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="hidden md:block surface-card overflow-hidden">
                   <div className="overflow-x-auto">
                     <table className="w-full text-xs text-start">
                       <thead className="bg-fill border-b border-line font-bold text-ink-3">
@@ -764,6 +799,21 @@ export default function PlatformAdminPage() {
           </>
         )}
       </main>
+
+      {/* Mobile bottom tab bar */}
+      <nav aria-label="بخش‌های پنل مدیریت" className="md:hidden fixed bottom-3 inset-x-3 z-30 mb-[env(safe-area-inset-bottom)] rounded-[1.6rem] bg-[#0A1328]/95 border border-white/10 shadow-[var(--shadow-xl)] grid grid-cols-5 p-1.5">
+        {PLATFORM_TABS(checkPct).map((t) => (
+          <button
+            key={t.id}
+            onClick={() => { setTab(t.id as typeof tab); window.scrollTo({ top: 0, behavior: "smooth" }); }}
+            aria-current={tab === t.id ? "page" : undefined}
+            className={`flex flex-col items-center justify-center gap-0.5 min-h-[52px] rounded-2xl text-[10px] font-bold transition active:scale-95 ${tab === t.id ? "bg-white/10 text-white" : "text-white/55"}`}
+          >
+            <t.icon className="w-5 h-5" aria-hidden="true" />
+            <span className="truncate max-w-full px-0.5">{t.short}</span>
+          </button>
+        ))}
+      </nav>
 
       <TenantEditModal
         tenant={editingTenant}

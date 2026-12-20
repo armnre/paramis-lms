@@ -171,14 +171,25 @@ export async function getBbbRecordings(meetingID: string): Promise<Array<{ recor
 
 /** Persian, RTL-friendly Paramis skin injected into the BBB 3 client. */
 export const PARAMIS_BBB_STYLE = [
-  ":root{--color-primary:#2347E8;--color-brand:#2347E8;--btn-primary-bg:#2347E8;--btn-primary-hover-bg:#1A37C2;--border-radius:14px}",
-  "body,button,input,textarea,select{font-family:'Vazirmatn','Vazirmatn Variable',Tahoma,sans-serif!important}",
-  "button[class*='primary']{background:#2347E8!important;border-color:#2347E8!important;border-radius:12px!important}",
+  "@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap');",
+  ":root{--color-primary:#2347E8;--color-brand:#2347E8;--btn-primary-bg:#2347E8;--btn-primary-hover-bg:#1A37C2;--border-radius:14px;--color-background:#0A1328}",
+  "body,button,input,textarea,select,[class*='label']{font-family:'Vazirmatn',Tahoma,sans-serif!important;letter-spacing:0!important}",
+  "body,#app,[class*='layout']{background:#0A1328!important}",
+  "[class*='navbar']{background:#0F1C38!important;border-bottom:1px solid rgba(255,255,255,.08)!important}",
+  "[class*='actionsbar']{background:#0F1C38!important;border-top:1px solid rgba(255,255,255,.08)!important;padding-bottom:env(safe-area-inset-bottom)!important}",
+  "button[class*='primary'],[class*='buttonWrapper'] button[aria-pressed=true]{background:#2347E8!important;border-color:#2347E8!important}",
   "button[class*='primary']:hover{background:#1A37C2!important}",
-  "[class*='navbar'],[class*='actionsbar']{background:#0B1221!important}",
-  "[class*='userList'],[class*='chat']{border-radius:16px}",
-  "[class*='modal']{border-radius:20px!important}",
-  "*:focus-visible{outline:2px solid #2347E8!important;outline-offset:2px}",
+  "[class*='actionsbar'] button{border-radius:16px!important;transition:transform .12s ease}",
+  "[class*='actionsbar'] button:active{transform:scale(.94)}",
+  "[class*='userList'],[class*='chat'],[class*='notes'],[class*='poll']{background:#111C33!important;color:#E8EDF7!important}",
+  "[class*='chat'] [class*='message']{border-radius:14px!important}",
+  "[class*='modal'],[class*='Modal']{border-radius:22px!important;overflow:hidden}",
+  "[class*='presentationContainer'],[class*='videoListItem'],[class*='webcam']{border-radius:16px!important;overflow:hidden}",
+  "[class*='talkingIndicator'] button{border-radius:999px!important}",
+  "[class*='branding'] img{max-height:36px!important;border-radius:10px}",
+  "*:focus-visible{outline:2px solid #4C8DFF!important;outline-offset:2px}",
+  "::-webkit-scrollbar{width:8px}::-webkit-scrollbar-thumb{background:#2A3A5E;border-radius:99px}",
+  "@media (max-width:640px){[class*='actionsbar'] button{min-width:44px;min-height:44px}[class*='navbar']{min-height:48px}}",
 ].join("");
 
 /** Paramis-specific client customisation applied on every join. */
@@ -195,7 +206,9 @@ export function paramisClientSettings(role: "moderator" | "attendee"): Record<st
     "userdata-bbb_mirror_own_webcam": "true",
     "userdata-bbb_display_branding_area": "true",
     "userdata-bbb_ask_for_feedback_on_logout": "false",
-    "userdata-bbb_client_title": "پارامیس | کلاس آنلاین",
+    "userdata-bbb_hide_presentation_on_join": "false",
+    "userdata-bbb_auto_swap_layout": "false",
+    "userdata-bbb_client_title": "پارامیس LMS | کلاس آنلاین",
     "userdata-bbb_custom_style": PARAMIS_BBB_STYLE,
   };
 }

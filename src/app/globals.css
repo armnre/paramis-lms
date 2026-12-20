@@ -700,3 +700,26 @@ button[aria-busy="true"]:not([data-ui-button])::before {
 .dark img { filter: brightness(.9) contrast(1.04); }
 .dark ::-webkit-scrollbar-thumb { background: #2A3A5E; border-color: var(--color-bg); }
 .dark ::selection { background: rgba(76,141,255,.35); color: #fff; }
+
+/* ==========================================================================
+   Mobile performance & polish
+   ========================================================================== */
+/* Page entrance: opacity only (transforms on wrappers broke fixed overlays and cost GPU). */
+main > * { animation: fadeIn .28s ease-out both; }
+html:has([data-overlay]) { overflow: hidden; }
+@media (max-width: 1023px) {
+  /* Fixed backgrounds force full repaints while scrolling on phones. */
+  body, .dark body { background-attachment: scroll !important; }
+  /* Heavy blur is the #1 scroll-jank source on mid-range Android. */
+  .glass { backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); background: color-mix(in srgb, var(--color-surface) 90%, transparent); }
+  .surface-card:hover { box-shadow: var(--shadow-sm); }
+  .surface-card[data-interactive="true"]:hover { transform: none; }
+  /* Comfortable reading rhythm on small screens */
+  main { padding-inline: 14px; }
+  .surface-card { border-radius: 18px; }
+}
+@media (pointer: coarse) {
+  button, a, [role="button"] { -webkit-tap-highlight-color: transparent; }
+  input, select, textarea { min-height: 44px; }
+}
+img { content-visibility: auto; }

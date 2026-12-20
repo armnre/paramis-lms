@@ -303,8 +303,9 @@ function buildNavGroups(
         label: "ارزیابی",
         match: (h) => ["/app/assignments", "/app/exams", "/app/grades", "/app/attendance"].includes(h),
       },
-      { id: "manage", label: "مدیریت سازمان", match: (h) => ["/app/users", "/app/billing"].includes(h) },
-      { id: "system", label: "حساب و سیستم", match: (h) => ["/app/settings", "/app/profile", "/app/ai"].includes(h) },
+      { id: "smart", label: "ابزار هوشمند", match: (h) => h === "/app/ai" },
+      { id: "manage", label: "مدیریت سازمان", match: (h) => ["/app/users", "/app/settings", "/app/billing"].includes(h) },
+      { id: "account", label: "حساب کاربری", match: (h) => ["/app/notifications", "/app/profile"].includes(h) },
     ];
 
     const result: NavGroup[] = [];
@@ -477,15 +478,20 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   );
 
   const BOTTOM_NAV: Record<typeof kind, string[]> = {
-    student: ["/app", "/app/sessions", "/app/assignments", "/app/exams", "/app/notifications"],
-    instructor: ["/app", "/app/sessions", "/app/attendance", "/app/assignments", "/app/notifications"],
-    admin: ["/app", "/app/sessions", "/app/users", "/app/classes", "/app/notifications"],
+    student: ["/app", "/app/sessions", "/app/assignments", "/app/exams"],
+    instructor: ["/app", "/app/sessions", "/app/attendance", "/app/assignments"],
+    admin: ["/app", "/app/sessions", "/app/classes", "/app/users"],
   };
   const allItems = navGroups.flatMap((g) => g.items);
   const bottomNavItems = BOTTOM_NAV[kind]
     .map((href) => allItems.find((i) => i.href === href))
     .filter((i): i is (typeof allItems)[number] => Boolean(i))
-    .slice(0, 5);
+    .slice(0, 4);
+  const SHORT_LABEL: Record<string, string> = {
+    "/app": "خانه", "/app/sessions": "کلاس زنده", "/app/assignments": "تکالیف", "/app/exams": "آزمون‌ها",
+    "/app/attendance": "حضور", "/app/classes": "کلاس‌ها", "/app/users": "کاربران",
+  };
+  const moreActive = !bottomNavItems.some((i) => (i.href === "/app" ? pathname === "/app" : pathname.startsWith(i.href)));
 
   const navList = (
     <nav className="flex-1 overflow-y-auto px-2.5 py-3" aria-label="ناوبری اصلی">
@@ -706,13 +712,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
         {/* Mobile drawer */}
         {mobileOpen && (
-          <div className="fixed inset-0 z-[60] lg:hidden">
+          <div className="fixed inset-0 z-[60] lg:hidden" data-overlay>
             <div
               className="absolute inset-0 bg-dark/55 backdrop-blur-[2px] anim-fade"
               onClick={() => setMobileOpen(false)}
               aria-hidden="true"
             />
-            <div className="absolute inset-y-0 end-0 w-[288px] max-w-[86vw] bg-surface shadow-[var(--shadow-xl)] flex flex-col anim-slide-in">
+            <div className="absolute inset-y-0 start-0 w-[300px] max-w-[86vw] bg-surface shadow-[var(--shadow-xl)] flex flex-col anim-slide-in pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]">
               <div className="h-16 px-4 flex items-center justify-between border-b border-divider">
                 <ParamisLogo size={32} accent={accent} subtitle={tenant?.slug} />
                 <IconButton icon={X} label="بستن منو" size="sm" onClick={() => setMobileOpen(false)} />
@@ -925,7 +931,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 <span className={cn("grid place-items-center w-11 h-7 rounded-full transition-colors", isActive && "bg-primary text-white shadow-[var(--shadow-md)]")}>
                   <Icon className="w-[20px] h-[20px]" aria-hidden="true" />
                 </span>
-                <span className="truncate max-w-full px-1">{item.label.split(" ")[0]}</span>
+                <span className="truncate max-w-full px-1">{SHORT_LABEL[item.href] ?? item.label.split(" ")[0]}</span>
                 {item.badge && (
                   <span className="absolute top-0.5 end-2 min-w-[15px] h-[15px] px-1 rounded-full bg-danger text-white text-[9px] font-bold flex items-center justify-center">
                     {item.badge}
@@ -934,6 +940,20 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               </Link>
             );
           })}
+          <button
+            type="button"
+            onClick={() => setMobileOpen(true)}
+            aria-label="همه بخش‌ها"
+            className={cn(
+              "relative flex flex-col items-center gap-0.5 py-1.5 min-h-[52px] justify-center rounded-2xl text-[10px] font-semibold cursor-pointer transition-all active:scale-95",
+              moreActive ? "text-ink" : "text-ink-3 hover:text-ink-2"
+            )}
+          >
+            <span className={cn("grid place-items-center w-11 h-7 rounded-full transition-colors", moreActive && "bg-primary text-white shadow-[var(--shadow-md)]")}>
+              <Menu className="w-[20px] h-[20px]" aria-hidden="true" />
+            </span>
+            <span>بیشتر</span>
+          </button>
         </nav>
       </div>
     </WorkspaceContext.Provider>
