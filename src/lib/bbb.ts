@@ -171,7 +171,6 @@ export async function getBbbRecordings(meetingID: string): Promise<Array<{ recor
 
 /** Persian, RTL-friendly Paramis skin injected into the BBB 3 client. */
 export const PARAMIS_BBB_STYLE = [
-  "@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap');",
   ":root{--color-primary:#2347E8;--color-brand:#2347E8;--btn-primary-bg:#2347E8;--btn-primary-hover-bg:#1A37C2;--border-radius:14px;--color-background:#0A1328}",
   "body,button,input,textarea,select,[class*='label']{font-family:'Vazirmatn',Tahoma,sans-serif!important;letter-spacing:0!important}",
   "body,#app,[class*='layout']{background:#0A1328!important}",
