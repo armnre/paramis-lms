@@ -18,4 +18,12 @@ test("only the BBB server may be framed and use camera/mic", async () => {
   const csp = rules[0].headers.find((h: { key: string }) => h.key === "Content-Security-Policy").value;
   assert.match(csp, /frame-src 'self' https:\/\/bbb\.example\.com/);
   assert.match(csp, /object-src 'none'/);
+  const pp = rules[0].headers.find((h: { key: string }) => h.key === "Permissions-Policy").value;
+  for (const feature of ["camera", "microphone", "display-capture", "clipboard-write"]) {
+    assert.ok(pp.includes(`${feature}=`), `Permissions-Policy missing ${feature}`);
+  }
+  assert.match(pp, /camera=\(self "https:\/\/bbb\.example\.com"\)/);
+  assert.match(pp, /microphone=\(self "https:\/\/bbb\.example\.com"\)/);
+  assert.match(pp, /display-capture=\(self "https:\/\/bbb\.example\.com"\)/);
+  assert.match(pp, /clipboard-write=\(self "https:\/\/bbb\.example\.com"\)/);
 });

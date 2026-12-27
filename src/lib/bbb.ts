@@ -81,7 +81,7 @@ async function callBbb(apiCall: ApiCall, params: Record<string, string | number 
   const signed = buildSignedBbbUrl(apiCall, params);
   if (signed.mode !== "external_bbb") return { ok: true, xml: "", checksum: signed.checksum, mode: signed.mode };
   try {
-    const resp = await fetch(signed.url, { method: "GET", signal: AbortSignal.timeout(10000), cache: "no-store" });
+    const resp = await fetch(signed.url, { method: "GET", signal: AbortSignal.timeout(30000), cache: "no-store" });
     const xml = await resp.text();
     const ok = resp.ok && readXmlTag(xml, "returncode") === "SUCCESS";
     if (!ok) console.error(`[bbb] ${apiCall} failed`, readXmlTag(xml, "messageKey"), readXmlTag(xml, "message"));
@@ -252,7 +252,7 @@ export async function checkBbbHealth(): Promise<{
   }
   const started = Date.now();
   try {
-    const root = await fetch(getBbbApiBase(), { signal: AbortSignal.timeout(8000), cache: "no-store" });
+    const root = await fetch(getBbbApiBase(), { signal: AbortSignal.timeout(15000), cache: "no-store" });
     const rootXml = await root.text();
     const latencyMs = Date.now() - started;
     const reachable = root.ok && readXmlTag(rootXml, "returncode") === "SUCCESS";

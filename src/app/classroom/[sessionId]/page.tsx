@@ -221,6 +221,7 @@ function ClassroomInner() {
   };
 
   const handleEndSession = async () => {
+    if (!window.confirm("کلاس برای همه شرکت‌کنندگان پایان یابد؟")) return;
     setNotice(null);
     try {
       const res = await fetch(`/api/v1/sessions/${sessionId}/end`, { method: "POST" });
@@ -521,6 +522,16 @@ function ClassroomInner() {
                 <span className="w-1.5 h-1.5 rounded-full bg-danger animate-pulse" aria-hidden="true" />
                 <span className="font-mono ltr-num">{formatTimer(elapsedSec)}</span>
               </span>
+            )}
+            {roomRole === "moderator" && (
+              <button
+                onClick={handleEndSession}
+                title="پایان کلاس برای همه شرکت‌کنندگان"
+                className="inline-flex items-center gap-1.5 h-9 px-3 rounded-xl bg-white/[0.08] border border-danger/40 text-[#FF9BA6] text-xs font-bold active:scale-95 transition"
+              >
+                <Square className="w-4 h-4" aria-hidden="true" />
+                <span className="hidden sm:inline">پایان کلاس</span>
+              </button>
             )}
             <button
               onClick={handleLeave}
