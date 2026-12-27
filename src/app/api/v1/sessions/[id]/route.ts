@@ -15,6 +15,7 @@ import {
 import { getClientIp, isValidUuid, requireTenantAuth, writeAuditLog } from "@/lib/auth";
 import { isExternalBbbConfigured } from "@/lib/bbb";
 import { findScheduleConflict } from "@/lib/calculations";
+import { getPublicFeatureFlags, isRecordingFeatureEnabled } from "@/lib/features";
 import { formatJalaliDate } from "@/lib/format";
 import { isAdminRole, isInstructorRole } from "@/lib/rbac";
 
@@ -100,15 +101,18 @@ export async function GET(_req: NextRequest, context: { params: Promise<{ id: st
       and(eq(attendanceRecords.sessionId, session.id), eq(attendanceRecords.tenantId, auth.ctx.tenantId))
     );
 
+  const recordingOn = isRecordingFeatureEnabled();
   return NextResponse.json({
     session: {
       ...session,
+      recordingEnabled: recordingOn && session.recordingEnabled,
       totalParticipants: session.currentParticipants + session.simulatedParticipants,
     },
     participants,
     canModerate: isStaff || session.instructorId === auth.ctx.user.id,
     bbbMode: isExternalBbbConfigured() ? "external_bbb" : "paramis_smart_room",
     bbbConfigured: isExternalBbbConfigured(),
+    features: getPublicFeatureFlags(),
   });
 }
 
@@ -206,7 +210,7 @@ export async function PATCH(req: NextRequest, context: { params: Promise<{ id: s
     .update(classSessions)
     .set({
       title: body.title ?? existing.title,
-      recordingEnabled: body.recordingEnabled ?? existing.recordingEnabled,
+      recordingEnabled: isRecordingFeatureEnabled() ? (body.recordingEnabled ?? existing.recordingEnabled) : false,
       waitingRoomEnabled: body.waitingRoomEnabled ?? existing.waitingRoomEnabled,
       scheduledStartAt: newStart,
       durationMinutes: newDuration,

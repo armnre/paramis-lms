@@ -3,6 +3,7 @@ import { and, eq, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { classSessions, enrollments, notifications, recordings, tenants } from "@/db/schema";
 import { getBbbRecordings, isExternalBbbConfigured } from "@/lib/bbb";
+import { isRecordingFeatureEnabled } from "@/lib/features";
 import { getClientIp, isValidUuid, requireTenantAuth, writeAuditLog } from "@/lib/auth";
 
 export async function POST(
@@ -11,6 +12,10 @@ export async function POST(
 ) {
   const auth = await requireTenantAuth("recordings:manage");
   if (!auth.ok) return auth.response;
+
+  if (!isRecordingFeatureEnabled()) {
+    return NextResponse.json({ error: "قابلیت ضبط کلاس در حال حاضر غیرفعال است." }, { status: 403 });
+  }
 
   const { id } = await context.params;
   if (!isValidUuid(id)) {

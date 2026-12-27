@@ -10,6 +10,7 @@ import {
   systemSettings,
   tenants,
 } from "@/db/schema";
+import { isRecordingFeatureEnabled } from "@/lib/features";
 
 export interface PlatformCapacityConfig {
   maxConcurrentRooms: number;
@@ -185,7 +186,7 @@ export async function getTenantEntitlements(tenantId: string): Promise<TenantEnt
       classesCount: Number(classCountRow?.value ?? 0),
       coursesCount: Number(courseCountRow?.value ?? 0),
       liveRoomsCount: Number(liveCountRow?.value ?? 0),
-      recordingsCount: Number(recCountRow?.value ?? 0),
+      recordingsCount: isRecordingFeatureEnabled() ? Number(recCountRow?.value ?? 0) : 0,
       storageUsedMb: tenant.storageUsedMb,
       storageLimitMb,
     },
@@ -195,7 +196,7 @@ export async function getTenantEntitlements(tenantId: string): Promise<TenantEnt
       maxConcurrentRooms: plan.maxConcurrentRooms,
       maxParticipantsPerRoom: plan.maxParticipantsPerRoom,
       storageLimitGb: plan.storageLimitGb,
-      recordingEnabled: plan.recordingEnabled,
+      recordingEnabled: isRecordingFeatureEnabled() && plan.recordingEnabled,
       customBranding: plan.customBranding,
       customDomain: plan.customDomain,
       aiGatewayEnabled: plan.aiGatewayEnabled,

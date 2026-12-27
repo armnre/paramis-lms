@@ -5,6 +5,7 @@ import { classSessions, enrollments, notifications } from "@/db/schema";
 import { getClientIp, isValidUuid, requireTenantAuth, writeAuditLog } from "@/lib/auth";
 import { createBbbMeeting } from "@/lib/bbb";
 import { acquireSchedulerLock, getPlatformCapacityConfig } from "@/lib/entitlements";
+import { isRecordingFeatureEnabled } from "@/lib/features";
 
 export async function POST(
   req: NextRequest,
@@ -104,7 +105,7 @@ export async function POST(
     moderatorPW: session.bbbModeratorSecret,
     attendeePW: session.bbbAttendeeSecret,
     maxParticipants: Math.min(session.maxParticipants, capConfig.maxParticipantsPerRoom),
-    record: session.recordingEnabled,
+    record: isRecordingFeatureEnabled() && session.recordingEnabled,
     durationMinutes: session.durationMinutes,
     guestPolicy: session.waitingRoomEnabled ? "ASK_MODERATOR" : "ALWAYS_ACCEPT",
     tenantId: auth.ctx.tenantId,

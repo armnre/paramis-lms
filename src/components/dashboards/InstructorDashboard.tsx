@@ -33,6 +33,7 @@ import { useDashboard, useSmartJoin } from "./useDashboard";
 
 export function InstructorDashboard() {
   const { me, refreshMe } = useWorkspace();
+  const recordingFlag = me?.features?.recording === true;
   const { data, loading, error, retry, refresh } = useDashboard(me?.activeTenant?.id);
   const [toast, setToast] = useState<{ msg: string; type: "success" | "error" } | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
@@ -115,7 +116,9 @@ export function InstructorDashboard() {
           {
             label: "میانگین حضور کلاس‌ها",
             value: `${formatNumber(data.kpis.avgAttendance)}٪`,
-            hint: `${formatNumber(data.kpis.recordingsCount)} ضبط در آرشیو`,
+            hint: recordingFlag
+              ? `${formatNumber(data.kpis.recordingsCount)} ضبط در آرشیو`
+              : "نرخ حضور و غیاب جلسات آنلاین",
             icon: UserCheck,
             tone: "#0EA5E9",
             bg: "var(--color-accent-soft)",
@@ -216,7 +219,7 @@ export function InstructorDashboard() {
                         <div className="min-w-0">
                           <div className="flex items-center gap-2 flex-wrap">
                             <StatusBadge status={session.status} size="sm" />
-                            {isLive && session.recordingEnabled && (
+                            {recordingFlag && isLive && session.recordingEnabled && (
                               <Badge variant="danger" size="sm">
                                 ● در حال ضبط
                               </Badge>
@@ -293,14 +296,16 @@ export function InstructorDashboard() {
                 tone={data.kpis.pendingToGrade > 5 ? "warning" : "accent"}
                 size="lg"
               />
-              <ProgressBar
-                value={data.kpis.recordingsCount}
-                max={Math.max(10, data.kpis.recordingsCount)}
-                label="ضبط‌های منتشرشده"
-                valueLabel={`${formatNumber(data.kpis.recordingsCount)} جلسه`}
-                tone="accent"
-                size="lg"
-              />
+              {recordingFlag && (
+                <ProgressBar
+                  value={data.kpis.recordingsCount}
+                  max={Math.max(10, data.kpis.recordingsCount)}
+                  label="ضبط‌های منتشرشده"
+                  valueLabel={`${formatNumber(data.kpis.recordingsCount)} جلسه`}
+                  tone="accent"
+                  size="lg"
+                />
+              )}
             </div>
           </section>
         </div>

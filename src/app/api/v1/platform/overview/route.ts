@@ -18,6 +18,7 @@ import { getRlsStatus } from "@/db/rls";
 import { requirePlatformAuth } from "@/lib/auth";
 import { getPlatformCapacitySnapshot } from "@/lib/entitlements";
 import { isExternalBbbConfigured } from "@/lib/bbb";
+import { isRecordingFeatureEnabled } from "@/lib/features";
 
 export const dynamic = "force-dynamic";
 
@@ -115,7 +116,7 @@ export async function GET() {
       totalUsers: Number(totalUsersRow?.value ?? 0),
       totalCourses: courseCounts.reduce((a, b) => a + Number(b.cnt), 0),
       totalClasses: classCounts.reduce((a, b) => a + Number(b.cnt), 0),
-      totalRecordings: Number(totalRecRow?.value ?? 0),
+      totalRecordings: isRecordingFeatureEnabled() ? Number(totalRecRow?.value ?? 0) : 0,
       totalStorageMb,
       totalRevenueToman,
     },

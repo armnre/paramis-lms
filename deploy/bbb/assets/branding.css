@@ -1,0 +1,626 @@
+/*
+ * Paramis LMS — BigBlueButton 3.0 client skin (external stylesheet)
+ * Served from https://<bbb-host>/paramis/branding.css and loaded via
+ * public.app.customStyleUrl / userdata-bbb_custom_style_url.
+ *
+ * Rules only touch visual properties (color, background, border, radius,
+ * shadow, typography, motion) and never layout sizing, so the BBB layout
+ * engine stays intact. No backdrop-filter/transform is applied to containers
+ * that host popovers, to keep fixed-position menus anchored correctly.
+ */
+
+/* ------------------------------------------------------------------ */
+/* 1. Typography                                                       */
+/* ------------------------------------------------------------------ */
+@font-face {
+  font-family: "Vazirmatn";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("fonts/vazirmatn-arabic-wght-normal.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF,
+    U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: "Vazirmatn";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("fonts/vazirmatn-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308,
+    U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113,
+    U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Vazirmatn";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("fonts/vazirmatn-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
+    U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ------------------------------------------------------------------ */
+/* 2. Tokens                                                           */
+/* ------------------------------------------------------------------ */
+:root {
+  --pm-bg: #0a1328;
+  --pm-bg-deep: #060d1f;
+  --pm-nav: #0c1833;
+  --pm-surface: #0f1c38;
+  --pm-surface-2: #132347;
+  --pm-border: rgba(255, 255, 255, 0.09);
+  --pm-border-strong: rgba(255, 255, 255, 0.16);
+  --pm-text: #e8edf7;
+  --pm-text-2: #c3cee4;
+  --pm-muted: #8a9bbb;
+  --pm-primary: #2347e8;
+  --pm-primary-hover: #1a37c2;
+  --pm-accent: #4c8dff;
+  --pm-success: #16a36b;
+  --pm-success-bright: #4ade9b;
+  --pm-danger: #e5484d;
+  --pm-danger-deep: #c93a40;
+  --pm-warning: #f5a524;
+  --pm-font: "Vazirmatn", "Vazirmatn Variable", Tahoma, "Source Sans Pro", Arial, sans-serif;
+  --pm-shadow-pop: 0 24px 64px -20px rgba(0, 0, 0, 0.85);
+
+  /* Align common BBB theme variables where a component reads them. */
+  --color-primary: #2347e8;
+  --color-brand: #2347e8;
+  --color-background: #0a1328;
+  --btn-primary-bg: #2347e8;
+  --btn-primary-hover-bg: #1a37c2;
+}
+
+/* ------------------------------------------------------------------ */
+/* 3. Base canvas                                                      */
+/* ------------------------------------------------------------------ */
+html,
+body {
+  background: var(--pm-bg) !important;
+}
+html body {
+  color: var(--pm-text) !important;
+  font-family: var(--pm-font) !important;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+html body button,
+html body input,
+html body textarea,
+html body select,
+html body optgroup,
+html body [class*="MuiTypography"],
+html body .Toastify,
+html body .MuiMenuItem-root,
+html body .ReactModal__Content {
+  font-family: var(--pm-font) !important;
+  letter-spacing: 0 !important;
+}
+html body #app,
+html body #layout {
+  background:
+    radial-gradient(1100px 520px at 88% -12%, rgba(76, 141, 255, 0.12), transparent 62%),
+    radial-gradient(900px 520px at -10% 110%, rgba(35, 71, 232, 0.14), transparent 60%),
+    var(--pm-bg) !important;
+  color: var(--pm-text) !important;
+}
+html body * {
+  -webkit-tap-highlight-color: transparent;
+}
+html body *:focus-visible {
+  outline: 2px solid var(--pm-accent) !important;
+  outline-offset: 2px !important;
+}
+html body ::selection {
+  background: rgba(76, 141, 255, 0.4);
+  color: #fff;
+}
+html body ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+html body ::-webkit-scrollbar-track {
+  background: transparent;
+}
+html body ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+}
+html body ::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+/* BBB renders a styled-component surface span inside every .buttonWrapper
+   (it carries the stock dark/primary fill); keep it clear so the Paramis
+   button surface below is what actually shows. */
+html body button.buttonWrapper > span {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* ------------------------------------------------------------------ */
+/* 4. Top navbar                                                       */
+/* ------------------------------------------------------------------ */
+html body header#Navbar {
+  background: linear-gradient(180deg, #0e1b3a 0%, #0b1630 100%) !important;
+  border-bottom: 1px solid var(--pm-border) !important;
+  box-shadow: 0 8px 28px -18px rgba(0, 0, 0, 0.9) !important;
+  color: var(--pm-text) !important;
+}
+html body header#Navbar > div {
+  background: transparent !important;
+}
+html body header#Navbar h1,
+html body header#Navbar h1 button,
+html body header#Navbar [data-test="presentationTitle"],
+html body header#Navbar [data-test="presentationTitle"] button {
+  color: var(--pm-text) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.01em !important;
+}
+html body header#Navbar button {
+  border-radius: 14px !important;
+  transition: background-color 0.16s ease, color 0.16s ease, transform 0.12s ease,
+    box-shadow 0.16s ease !important;
+}
+html body header#Navbar button:active {
+  transform: scale(0.96);
+}
+html body header#Navbar .buttonWrapper,
+html body header#Navbar #presentationTitle button {
+  background: rgba(255, 255, 255, 0.055) !important;
+  border: 1px solid var(--pm-border) !important;
+  color: var(--pm-text) !important;
+}
+html body header#Navbar .buttonWrapper:hover,
+html body header#Navbar #presentationTitle button:hover {
+  background: rgba(255, 255, 255, 0.11) !important;
+  border-color: var(--pm-border-strong) !important;
+  color: #fff !important;
+}
+html body header#Navbar .buttonWrapper span,
+html body header#Navbar .buttonWrapper i,
+html body header#Navbar #presentationTitle button i {
+  color: inherit !important;
+}
+html body header#Navbar [data-test="connectionStatusButton"] {
+  border-radius: 12px !important;
+}
+html body header#Navbar #presentationTitle button {
+  border-radius: 12px !important;
+}
+html body header#Navbar [data-test="leaveMeetingDropdown"] {
+  border-radius: 14px !important;
+}
+html body header#Navbar [data-test="leaveMeetingDropdown"] button,
+html body header#Navbar button[data-test="leaveMeetingDropdown"] {
+  background: linear-gradient(135deg, #e5484d 0%, #c93a40 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  color: #fff !important;
+  border-radius: 14px !important;
+  box-shadow: 0 10px 24px -12px rgba(229, 72, 77, 0.85) !important;
+}
+html body header#Navbar [data-test="leaveMeetingDropdown"] button:hover,
+html body header#Navbar button[data-test="leaveMeetingDropdown"]:hover {
+  filter: brightness(1.08);
+}
+
+/* ------------------------------------------------------------------ */
+/* 5. Bottom action bar                                                */
+/* ------------------------------------------------------------------ */
+html body section#ActionsBar {
+  background: linear-gradient(180deg, #0e1b3a 0%, #0a1328 100%) !important;
+  border-top: 1px solid var(--pm-border) !important;
+  box-shadow: 0 -12px 32px -22px rgba(0, 0, 0, 0.95) !important;
+  color: var(--pm-text) !important;
+}
+html body #ActionsBar > div {
+  background: transparent !important;
+}
+html body #ActionsBar .buttonWrapper {
+  border-radius: 16px !important;
+  min-width: 44px !important;
+  min-height: 44px !important;
+  background: rgba(255, 255, 255, 0.055) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  color: var(--pm-text) !important;
+  box-shadow: none !important;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease,
+    box-shadow 0.16s ease, transform 0.12s ease !important;
+}
+html body #ActionsBar .buttonWrapper span,
+html body #ActionsBar .buttonWrapper i {
+  color: inherit !important;
+}
+html body #ActionsBar .buttonWrapper:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border-color: var(--pm-border-strong) !important;
+  color: #fff !important;
+}
+html body #ActionsBar .buttonWrapper:active {
+  transform: scale(0.95);
+}
+html body #ActionsBar .buttonWrapper [class*="icon-bbb"] {
+  transition: transform 0.16s ease !important;
+}
+html body #ActionsBar .buttonWrapper:hover [class*="icon-bbb"] {
+  transform: scale(1.07);
+}
+html body #ActionsBar .buttonWrapper[color="primary"],
+html body #ActionsBar .buttonWrapper[aria-pressed="true"]:not([data-test="raiseHandBtn"]) {
+  background: linear-gradient(135deg, #2a52f0 0%, #4c8dff 100%) !important;
+  border-color: rgba(76, 141, 255, 0.65) !important;
+  color: #fff !important;
+  box-shadow: 0 10px 24px -12px rgba(35, 71, 232, 0.95) !important;
+}
+html body #ActionsBar .buttonWrapper[data-test="raiseHandBtn"][aria-pressed="true"] {
+  background: linear-gradient(135deg, #f5a524 0%, #ffc15e 100%) !important;
+  border-color: rgba(245, 165, 36, 0.7) !important;
+  color: #1b1300 !important;
+  box-shadow: 0 10px 24px -12px rgba(245, 165, 36, 0.85) !important;
+}
+html body #ActionsBar .buttonWrapper[color="danger"] {
+  background: linear-gradient(135deg, #e5484d 0%, #c93a40 100%) !important;
+  border-color: rgba(229, 72, 77, 0.6) !important;
+  color: #fff !important;
+  box-shadow: 0 10px 24px -12px rgba(229, 72, 77, 0.85) !important;
+}
+html body #ActionsBar .buttonWrapper[color="success"] {
+  background: linear-gradient(135deg, #16a36b 0%, #1fc584 100%) !important;
+  border-color: rgba(22, 163, 107, 0.6) !important;
+  color: #fff !important;
+  box-shadow: 0 10px 24px -12px rgba(22, 163, 107, 0.8) !important;
+}
+html body #ActionsBar .buttonWrapper[color="dark"] {
+  background: rgba(255, 255, 255, 0.07) !important;
+  border-color: var(--pm-border) !important;
+  color: var(--pm-text) !important;
+}
+
+/* ------------------------------------------------------------------ */
+/* 6. Sidebar: users, chat, notes                                      */
+/* ------------------------------------------------------------------ */
+html body [data-test="userListContainer"] {
+  background: linear-gradient(180deg, #0d1a38 0%, #0b1630 100%) !important;
+  border-left: 1px solid var(--pm-border) !important;
+  border-right: 1px solid var(--pm-border) !important;
+  color: var(--pm-text) !important;
+}
+html body [data-test="userListContainer"] h1,
+html body [data-test="userListContainer"] h2,
+html body [data-test="userListContainer"] h3 {
+  color: var(--pm-text) !important;
+}
+html body [data-test="brandingArea"] {
+  background: rgba(255, 255, 255, 0.03) !important;
+  border-bottom: 1px solid var(--pm-border) !important;
+}
+html body [data-test="brandingArea"] img {
+  max-height: 38px !important;
+  width: auto !important;
+  max-width: 100% !important;
+  object-fit: contain !important;
+  border-radius: 8px !important;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
+}
+html body [data-test="userListContainer"] [data-test="chatButton"],
+html body [data-test="userListContainer"] [data-test="sharedNotesButton"],
+html body [data-test="userListContainer"] [data-test="manageUsers"] {
+  border-radius: 12px !important;
+  transition: background-color 0.15s ease, color 0.15s ease !important;
+}
+html body [data-test="chatButton"],
+html body [data-test="sharedNotesButton"] {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid var(--pm-border) !important;
+  border-radius: 14px !important;
+  color: var(--pm-text) !important;
+}
+html body [data-test="chatButton"] *,
+html body [data-test="sharedNotesButton"] * {
+  color: inherit !important;
+}
+html body [data-test="chatButton"]:hover,
+html body [data-test="sharedNotesButton"]:hover {
+  background: rgba(76, 141, 255, 0.16) !important;
+  border-color: rgba(76, 141, 255, 0.45) !important;
+  color: #fff !important;
+}
+html body [data-test="userListItemCurrent"] {
+  border-radius: 12px !important;
+  transition: background-color 0.15s ease !important;
+}
+html body [data-test="userListItemCurrent"]:hover {
+  background: rgba(255, 255, 255, 0.045) !important;
+}
+
+/* Chat panel (BBB mounts it as a sibling of #Navbar / #ActionsBar) */
+html body #layout > div:has([data-test="chatTitle"]) {
+  background: linear-gradient(180deg, #0e1b3a 0%, #0b1630 100%) !important;
+  border-inline-start: 1px solid var(--pm-border) !important;
+}
+html body #layout > div:has([data-test="chatTitle"]) > div {
+  background: transparent !important;
+}
+html body [data-test="chatTitle"] {
+  border-bottom: 1px solid var(--pm-border) !important;
+  color: var(--pm-text) !important;
+}
+html body [data-test="hidePublicChat"] {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid var(--pm-border) !important;
+  border-radius: 10px !important;
+  color: var(--pm-text) !important;
+  transition: background-color 0.15s ease, color 0.15s ease !important;
+}
+html body [data-test="hidePublicChat"] * {
+  color: inherit !important;
+}
+html body [data-test="hidePublicChat"]:hover {
+  background: rgba(76, 141, 255, 0.18) !important;
+  color: #fff !important;
+}
+html body [data-test="chatOptionsMenu"] span,
+html body [data-test="chatOptionsMenu"] i {
+  color: var(--pm-text) !important;
+}
+html body [data-test="chatMessages"],
+html body #chat-list {
+  background: transparent !important;
+}
+html body [data-test="chatMessageItem"] .chat-message-content {
+  background: rgba(255, 255, 255, 0.055) !important;
+  border: 1px solid rgba(255, 255, 255, 0.07) !important;
+  border-radius: 16px !important;
+  color: var(--pm-text) !important;
+  padding: 10px 12px !important;
+  line-height: 1.9 !important;
+}
+html body [data-test="chatMessageItem"] .chat-message-content * {
+  color: inherit !important;
+}
+html body form:has(#message-input) > div {
+  gap: 6px !important;
+}
+html body #message-input {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 14px !important;
+  color: #fff !important;
+  caret-color: var(--pm-accent) !important;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease !important;
+}
+html body #message-input:focus {
+  border-color: var(--pm-accent) !important;
+  box-shadow: 0 0 0 3px rgba(76, 141, 255, 0.22) !important;
+  outline: none !important;
+}
+html body #message-input::placeholder {
+  color: var(--pm-muted) !important;
+}
+html body [data-test="sendMessageButton"] {
+  background: linear-gradient(135deg, #2a52f0 0%, #4c8dff 100%) !important;
+  border: 1px solid rgba(76, 141, 255, 0.55) !important;
+  border-radius: 14px !important;
+  color: #fff !important;
+  box-shadow: 0 8px 18px -10px rgba(35, 71, 232, 0.9) !important;
+  transition: filter 0.15s ease, transform 0.12s ease !important;
+}
+html body [data-test="sendMessageButton"]:hover {
+  filter: brightness(1.1);
+}
+html body [data-test="sendMessageButton"]:active {
+  transform: scale(0.94);
+}
+html body [data-test="sendMessageButton"] span,
+html body [data-test="sendMessageButton"] svg,
+html body [data-test="sendMessageButton"] i {
+  background: transparent !important;
+  color: #fff !important;
+}
+html body [data-test="typingIndicator"] {
+  color: var(--pm-muted) !important;
+}
+
+/* ------------------------------------------------------------------ */
+/* 7. Modals (audio, settings, about, ...)                             */
+/* ------------------------------------------------------------------ */
+html body .ReactModal__Overlay,
+html body .ReactModal__Overlay.modalOverlay {
+  background: rgba(3, 8, 22, 0.74) !important;
+}
+html body #modals-container .ReactModal__Content,
+html body .ReactModal__Content#simpleModal {
+  background: linear-gradient(180deg, #132347 0%, #0f1c38 100%) !important;
+  border: 1px solid var(--pm-border-strong) !important;
+  border-radius: 26px !important;
+  box-shadow: var(--pm-shadow-pop) !important;
+  color: var(--pm-text) !important;
+}
+html body #modals-container .ReactModal__Content h1,
+html body #modals-container .ReactModal__Content h2,
+html body #modals-container .ReactModal__Content h3,
+html body #modals-container .ReactModal__Content h4 {
+  color: #fff !important;
+}
+html body #simpleModal .buttonWrapper {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid var(--pm-border-strong) !important;
+  border-radius: 16px !important;
+  color: #fff !important;
+  box-shadow: none !important;
+  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.12s ease,
+    box-shadow 0.16s ease !important;
+}
+html body #simpleModal .buttonWrapper:hover {
+  background: rgba(76, 141, 255, 0.16) !important;
+  border-color: rgba(76, 141, 255, 0.5) !important;
+  box-shadow: 0 12px 28px -14px rgba(35, 71, 232, 0.8) !important;
+}
+html body #simpleModal .buttonWrapper:active {
+  transform: scale(0.97);
+}
+html body #simpleModal .buttonWrapper[color="primary"],
+html body #simpleModal .buttonWrapper.jumbo[color="primary"] {
+  background: linear-gradient(135deg, #2a52f0 0%, #4c8dff 100%) !important;
+  border-color: rgba(76, 141, 255, 0.65) !important;
+}
+html body #simpleModal [data-test="closeModal"] {
+  border-radius: 12px !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: rgba(255, 255, 255, 0.8) !important;
+  transition: background-color 0.15s ease, color 0.15s ease !important;
+}
+html body #simpleModal [data-test="closeModal"]:hover {
+  background: rgba(255, 255, 255, 0.14) !important;
+  color: #fff !important;
+}
+
+/* ------------------------------------------------------------------ */
+/* 8. Popovers & dropdown menus                                        */
+/* ------------------------------------------------------------------ */
+html body .MuiPopover-root .MuiPaper-root,
+html body .MuiMenu-root .MuiPaper-root,
+html body .MuiPopover-paper {
+  background: linear-gradient(180deg, #14254c 0%, #0f1c38 100%) !important;
+  color: var(--pm-text) !important;
+  border: 1px solid var(--pm-border-strong) !important;
+  border-radius: 18px !important;
+  box-shadow: var(--pm-shadow-pop) !important;
+}
+html body .MuiMenu-list {
+  padding: 6px 0 !important;
+}
+html body .MuiMenuItem-root {
+  color: var(--pm-text) !important;
+  border-radius: 10px !important;
+  min-height: 44px !important;
+  margin: 2px 6px !important;
+  transition: background-color 0.14s ease, color 0.14s ease !important;
+}
+html body .MuiMenuItem-root:hover,
+html body .MuiMenuItem-root.Mui-focusVisible,
+html body .MuiMenuItem-root.Mui-selected {
+  background: rgba(76, 141, 255, 0.16) !important;
+  color: #fff !important;
+}
+html body .MuiMenuItem-root .MuiSvgIcon-root,
+html body .MuiMenuItem-root [class*="icon-bbb"] {
+  color: inherit !important;
+}
+html body #directLogoutButton,
+html body #directLogoutButton *,
+html body [data-test="directLogoutButton"],
+html body [data-test="directLogoutButton"] * {
+  color: #ffb3bc !important;
+}
+html body #endMeetingButton,
+html body #endMeetingButton *,
+html body [data-test="endMeetingButton"],
+html body [data-test="endMeetingButton"] * {
+  color: #ff8a97 !important;
+}
+html body #endMeetingButton,
+html body [data-test="endMeetingButton"] {
+  border-radius: 12px !important;
+  font-weight: 700 !important;
+}
+html body #endMeetingButton:hover,
+html body [data-test="endMeetingButton"]:hover {
+  background: rgba(229, 72, 77, 0.16) !important;
+}
+
+/* ------------------------------------------------------------------ */
+/* 9. Toasts & banners                                                 */
+/* ------------------------------------------------------------------ */
+html body .Toastify__toast {
+  background: linear-gradient(180deg, #14254c 0%, #0f1c38 100%) !important;
+  color: var(--pm-text) !important;
+  border: 1px solid var(--pm-border-strong) !important;
+  border-radius: 16px !important;
+  box-shadow: var(--pm-shadow-pop) !important;
+  font-size: 13px !important;
+  padding: 12px 14px !important;
+}
+html body .Toastify__toast-body {
+  color: inherit !important;
+}
+html body .Toastify__progress-bar {
+  background: linear-gradient(90deg, #2347e8, #4c8dff) !important;
+}
+html body .Toastify__close-button {
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+html body [data-test="notificationBannerBar"] {
+  background: rgba(245, 165, 36, 0.14) !important;
+  border: 1px solid rgba(245, 165, 36, 0.35) !important;
+  color: #ffe1a8 !important;
+  border-radius: 14px !important;
+}
+html body [data-test="notificationBannerBar"] * {
+  color: inherit !important;
+}
+
+/* ------------------------------------------------------------------ */
+/* 10. Presentation stage                                              */
+/* ------------------------------------------------------------------ */
+html body [data-test="presentationContainer"] {
+  background: #0b1630 !important;
+}
+html body [data-test="presentationInnerWrapper"] {
+  border-radius: 16px !important;
+}
+
+/* ------------------------------------------------------------------ */
+/* 11. Small extras                                                    */
+/* ------------------------------------------------------------------ */
+html body [data-test="reaction"],
+html body #remove-reaction {
+  border-radius: 14px !important;
+}
+
+/* ------------------------------------------------------------------ */
+/* 12. Mobile refinements                                              */
+/* ------------------------------------------------------------------ */
+@media (max-width: 640px) {
+  html body #ActionsBar .buttonWrapper {
+    border-radius: 14px !important;
+    min-width: 44px !important;
+    min-height: 44px !important;
+  }
+  html body #modals-container .ReactModal__Content,
+  html body .ReactModal__Content#simpleModal {
+    border-radius: 22px !important;
+  }
+  html body .MuiPopover-root .MuiPaper-root,
+  html body .MuiMenu-root .MuiPaper-root,
+  html body .MuiPopover-paper {
+    border-radius: 16px !important;
+  }
+  html body .MuiMenuItem-root {
+    min-height: 46px !important;
+  }
+  html body .Toastify__toast {
+    border-radius: 14px !important;
+    font-size: 12.5px !important;
+  }
+  html body #message-input,
+  html body [data-test="sendMessageButton"] {
+    border-radius: 12px !important;
+  }
+  html body [data-test="chatMessageItem"] .chat-message-content {
+    border-radius: 14px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html body *,
+  html body *::before,
+  html body *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

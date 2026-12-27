@@ -32,6 +32,7 @@ import { useDashboard } from "./useDashboard";
 
 export function AdminDashboard() {
   const { me } = useWorkspace();
+  const recordingFlag = me?.features?.recording === true;
   const { data, loading, error, retry } = useDashboard(me?.activeTenant?.id);
 
   if (loading) {
@@ -156,7 +157,7 @@ export function AdminDashboard() {
               <ProgressBar
                 value={entitlements.usage.storageUsedMb}
                 max={entitlements.usage.storageLimitMb}
-                label="فضای ذخیره‌سازی و ضبط"
+                label={recordingFlag ? "فضای ذخیره‌سازی و ضبط" : "فضای ذخیره‌سازی و محتوا"}
                 valueLabel={`${formatStorage(entitlements.usage.storageUsedMb)} از ${formatNumber(entitlements.limits.storageLimitGb)} گیگابایت`}
                 tone={storagePct > 85 ? "warning" : "brand"}
                 size="lg"
@@ -260,11 +261,13 @@ export function AdminDashboard() {
                 tone={kpis.avgAttendance >= 75 ? "success" : "warning"}
                 size="lg"
               />
-              <div className="pt-4 border-t border-divider grid grid-cols-2 gap-3">
-                <div className="p-3 rounded-xl bg-surface-2 text-center">
-                  <p className="text-lg font-extrabold text-ink tabular-nums">{formatNumber(kpis.recordingsCount)}</p>
-                  <p className="text-[10px] text-ink-2 mt-0.5">جلسات ضبط‌شده</p>
-                </div>
+              <div className={`pt-4 border-t border-divider grid ${recordingFlag ? "grid-cols-2" : "grid-cols-1"} gap-3`}>
+                {recordingFlag && (
+                  <div className="p-3 rounded-xl bg-surface-2 text-center">
+                    <p className="text-lg font-extrabold text-ink tabular-nums">{formatNumber(kpis.recordingsCount)}</p>
+                    <p className="text-[10px] text-ink-2 mt-0.5">جلسات ضبط‌شده</p>
+                  </div>
+                )}
                 <div className="p-3 rounded-xl bg-surface-2 text-center">
                   <p className="text-lg font-extrabold text-ink tabular-nums">
                     {formatNumber(kpis.pendingToGrade)}
@@ -285,7 +288,7 @@ export function AdminDashboard() {
               <ProgressBar
                 value={entitlements.usage.storageUsedMb}
                 max={entitlements.usage.storageLimitMb}
-                label="مصرف فضای محتوا و ضبط"
+                label={recordingFlag ? "مصرف فضای محتوا و ضبط" : "مصرف فضای محتوای آموزشی"}
                 valueLabel={`${formatStorage(entitlements.usage.storageUsedMb)} از ${formatNumber(
                   entitlements.limits.storageLimitGb
                 )} گیگابایت`}
@@ -294,8 +297,12 @@ export function AdminDashboard() {
               />
               <p className="text-[11px] text-ink-2 leading-6">
                 {storagePct > 85
-                  ? "فضای ذخیره‌سازی رو به اتمام است. برای جلوگیری از قطع انتشار ضبط‌ها، پلن سازمان را ارتقا دهید."
-                  : "فضای کافی برای ذخیره محتوای آموزشی و ضبط جلسات در دسترس است."}
+                  ? recordingFlag
+                    ? "فضای ذخیره‌سازی رو به اتمام است. برای جلوگیری از قطع انتشار ضبط‌ها، پلن سازمان را ارتقا دهید."
+                    : "فضای ذخیره‌سازی رو به اتمام است. برای ذخیره محتوای آموزشی بیشتر، پلن سازمان را ارتقا دهید."
+                  : recordingFlag
+                    ? "فضای کافی برای ذخیره محتوای آموزشی و ضبط جلسات در دسترس است."
+                    : "فضای کافی برای ذخیره محتوای آموزشی در دسترس است."}
               </p>
             </div>
           </section>

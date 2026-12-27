@@ -247,7 +247,9 @@ export default function SettingsPage() {
               </div>
               <div className="grid gap-2.5">
                 <Toggle checked={form.allowResubmit} onChange={(v) => set("allowResubmit", v)} label="ارسال دوباره تکلیف" desc="دانشجو تا قبل از مهلت می‌تواند پاسخش را عوض کند." />
-                <Toggle checked={form.defaultRec} onChange={(v) => set("defaultRec", v)} label="ضبط خودکار جلسات جدید" />
+                {me?.features?.recording === true && (
+                  <Toggle checked={form.defaultRec} onChange={(v) => set("defaultRec", v)} label="ضبط خودکار جلسات جدید" />
+                )}
                 <Toggle checked={form.waitingRoomDefault} onChange={(v) => set("waitingRoomDefault", v)} label="اتاق انتظار به‌صورت پیش‌فرض" desc="استاد ورود هر نفر را تأیید می‌کند." />
                 <Toggle checked={form.allowStudentDownload} onChange={(v) => set("allowStudentDownload", v)} label="دانلود جزوه‌ها توسط دانشجو" />
               </div>

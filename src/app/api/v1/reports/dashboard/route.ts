@@ -18,6 +18,7 @@ import {
 import { requireTenantAuth } from "@/lib/auth";
 import { getPlatformCapacitySnapshot, getTenantEntitlements } from "@/lib/entitlements";
 import { getWorkspaceKind } from "@/lib/rbac";
+import { isRecordingFeatureEnabled } from "@/lib/features";
 
 export const dynamic = "force-dynamic";
 
@@ -104,6 +105,7 @@ export async function GET() {
     .where(and(eq(courses.tenantId, tenantId), isNull(courses.deletedAt)))
     .limit(6);
 
+  const recordingOn = isRecordingFeatureEnabled();
   const [memberRows, allAssignments, allSubmissions, allAttendance, allAttempts, recRows] =
     await Promise.all([
       db
@@ -157,16 +159,18 @@ export async function GET() {
         })
         .from(examAttempts)
         .where(eq(examAttempts.tenantId, tenantId)),
-      db
-        .select({
-          id: recordings.id,
-          title: recordings.title,
-          status: recordings.status,
-          durationMinutes: recordings.durationMinutes,
-        })
-        .from(recordings)
-        .where(eq(recordings.tenantId, tenantId))
-        .limit(4),
+      recordingOn
+        ? db
+            .select({
+              id: recordings.id,
+              title: recordings.title,
+              status: recordings.status,
+              durationMinutes: recordings.durationMinutes,
+            })
+            .from(recordings)
+            .where(eq(recordings.tenantId, tenantId))
+            .limit(4)
+        : Promise.resolve([]),
     ]);
 
   const roleCounts = {
@@ -245,7 +249,7 @@ export async function GET() {
     upcomingSessions,
     pendingStudentTasks,
     courses: courseRows,
-    recentRecordings: recRows,
+    recentRecordings: recordingOn ? recRows : [],
     announcements: recentAnnouncements,
   });
 }

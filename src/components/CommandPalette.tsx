@@ -80,7 +80,7 @@ export function CommandPalette({ items, open, onOpenChange }: {
             value={query}
             onChange={(e) => { setQuery(e.target.value); setIndex(0); }}
             onKeyDown={onKeyDown}
-            placeholder="کجا بریم؟ دوره، کلاس، آزمون، ضبط…"
+            placeholder="کجا بریم؟ دوره، کلاس، آزمون…"
             className="flex-1 min-w-0 bg-transparent outline-none text-[15px] text-ink placeholder:text-ink-3"
           />
           <kbd className="hidden sm:inline text-[10px] font-mono text-ink-3 border border-line rounded px-1.5 py-0.5">ESC</kbd>

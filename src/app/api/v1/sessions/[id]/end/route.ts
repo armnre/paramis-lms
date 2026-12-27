@@ -5,6 +5,7 @@ import { attendanceRecords, classSessions, recordings } from "@/db/schema";
 import { getClientIp, isValidUuid, requireTenantAuth, writeAuditLog } from "@/lib/auth";
 import { endBbbMeeting } from "@/lib/bbb";
 import { acquireSchedulerLock } from "@/lib/entitlements";
+import { isRecordingFeatureEnabled } from "@/lib/features";
 
 export async function POST(
   req: NextRequest,
@@ -72,7 +73,7 @@ export async function POST(
       .returning();
 
     let createdRecording = null;
-    if (session.recordingEnabled) {
+    if (isRecordingFeatureEnabled() && session.recordingEnabled) {
       const startRef = session.actualStartAt ?? session.scheduledStartAt;
       const actualDuration = Math.max(
         5,

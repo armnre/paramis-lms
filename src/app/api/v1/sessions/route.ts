@@ -9,6 +9,7 @@ import { getClientIp, requireTenantAuth, writeAuditLog } from "@/lib/auth";
 import { generateBbbMeetingId, generateBbbPassword } from "@/lib/bbb";
 import { getPlatformCapacityConfig, getPlatformCapacitySnapshot } from "@/lib/entitlements";
 import { findScheduleConflict } from "@/lib/calculations";
+import { getPublicFeatureFlags, isRecordingFeatureEnabled } from "@/lib/features";
 import { isAdminRole, isInstructorRole } from "@/lib/rbac";
 
 export const dynamic = "force-dynamic";
@@ -85,11 +86,14 @@ export async function GET() {
   ]);
 
   // Never leak other tenants' session details — only aggregate platform room counts!
+  const recordingOn = isRecordingFeatureEnabled();
   return NextResponse.json({
     sessions: rows.map((r) => ({
       ...r,
+      recordingEnabled: recordingOn && r.recordingEnabled,
       totalParticipants: r.currentParticipants + r.simulatedParticipants,
     })),
+    features: getPublicFeatureFlags(),
     platformCapacity: {
       activeLiveRooms: capacity.activeLiveRooms,
       maxConcurrentRooms: capacity.config.maxConcurrentRooms,
@@ -194,7 +198,7 @@ export async function POST(req: NextRequest) {
       durationMinutes: d.durationMinutes,
       status: "scheduled",
       maxParticipants: safeMax,
-      recordingEnabled: auth.ctx.activeTenant.plan.recordingEnabled ? d.recordingEnabled : false,
+      recordingEnabled: isRecordingFeatureEnabled() && auth.ctx.activeTenant.plan.recordingEnabled ? d.recordingEnabled : false,
       waitingRoomEnabled: d.waitingRoomEnabled,
       bbbMeetingId,
       bbbModeratorSecret: generateBbbPassword("mod"),
@@ -249,6 +253,7 @@ export async function POST(req: NextRequest) {
         maxParticipants: created.maxParticipants,
         scheduledStartAt: created.scheduledStartAt,
         durationMinutes: created.durationMinutes,
+        recordingEnabled: created.recordingEnabled,
         accessMode: created.accessMode,
         publicCode: created.publicCode,
         guestFields: created.guestFields,

@@ -84,6 +84,7 @@ export default function SessionsPage() {
   const { me, refreshMe } = useWorkspace();
   const router = useRouter();
   const role = me?.activeMembership?.role ?? "student";
+  const recordingFlag = me?.features?.recording === true;
   const canCreate = hasPermission(role, "sessions:create");
   const canModerate = hasPermission(role, "sessions:moderate");
 
@@ -172,7 +173,7 @@ export default function SessionsPage() {
           startNow: createMode === "instant",
           durationMinutes: Number(durationMinutes),
           maxParticipants: Number(maxParticipants),
-          recordingEnabled,
+          recordingEnabled: recordingFlag && recordingEnabled,
           waitingRoomEnabled,
           accessMode: access.accessMode,
           guestFields: cleanGuestFields(access.guestFields),
@@ -377,7 +378,11 @@ export default function SessionsPage() {
       <PageHeader
         eyebrow="کلاس مجازی"
         title="کلاس‌های آنلاین و مدیریت جلسات"
-        subtitle="زمان‌بندی جلسات، کنترل مرکزی ظرفیت هم‌زمان پلتفرم، ورود هوشمند امضاشده و ضبط خودکار."
+        subtitle={
+          recordingFlag
+            ? "زمان‌بندی جلسات، کنترل مرکزی ظرفیت هم‌زمان پلتفرم، ورود هوشمند امضاشده و ضبط خودکار."
+            : "زمان‌بندی جلسات، کنترل مرکزی ظرفیت هم‌زمان پلتفرم و ورود هوشمند امضاشده."
+        }
         actions={
           canCreate && (
             <div className="flex flex-wrap gap-2">
@@ -481,7 +486,7 @@ export default function SessionsPage() {
                   <div className="space-y-2 min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
                       <StatusBadge status={s.status} size="sm" />
-                      {s.recordingEnabled && (
+                      {recordingFlag && s.recordingEnabled && (
                         <Badge variant="danger" size="sm">
                           <Video className="w-3 h-3" aria-hidden="true" />
                           ضبط فعال
@@ -564,7 +569,7 @@ export default function SessionsPage() {
                       </Button>
                     )}
 
-                    {s.status === "ended" && (
+                    {recordingFlag && s.status === "ended" && (
                       <Button variant="outline" onClick={() => (window.location.href = "/app/recordings")}>
                         مشاهده ضبط‌ها
                       </Button>
@@ -683,11 +688,13 @@ export default function SessionsPage() {
           </div>
           <SessionAccessEditor value={access} onChange={setAccess} />
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3 pt-1">
-            <Checkbox
-              checked={recordingEnabled}
-              onChange={(e) => setRecordingEnabled(e.target.checked)}
-              label="فعال‌سازی ضبط خودکار جلسه"
-            />
+            {recordingFlag && (
+              <Checkbox
+                checked={recordingEnabled}
+                onChange={(e) => setRecordingEnabled(e.target.checked)}
+                label="فعال‌سازی ضبط خودکار جلسه"
+              />
+            )}
             <Checkbox
               checked={waitingRoomEnabled}
               onChange={(e) => setWaitingRoomEnabled(e.target.checked)}
@@ -757,7 +764,11 @@ export default function SessionsPage() {
         onConfirm={() => confirmEnd && handleEnd(confirmEnd.id)}
         loading={busyId === confirmEnd?.id}
         title="پایان جلسه آنلاین"
-        description={`جلسه «${confirmEnd?.title ?? ""}» پایان می‌یابد، ظرفیت اتاق زنده آزاد می‌شود و ضبط در صف پردازش قرار می‌گیرد. این عمل قابل بازگشت نیست.`}
+        description={
+          recordingFlag
+            ? `جلسه «${confirmEnd?.title ?? ""}» پایان می‌یابد، ظرفیت اتاق زنده آزاد می‌شود و ضبط در صف پردازش قرار می‌گیرد. این عمل قابل بازگشت نیست.`
+            : `جلسه «${confirmEnd?.title ?? ""}» پایان می‌یابد و ظرفیت اتاق زنده آزاد می‌شود. این عمل قابل بازگشت نیست.`
+        }
         confirmLabel="پایان جلسه و آزادسازی ظرفیت"
       />
     </div>

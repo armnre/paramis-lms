@@ -85,7 +85,7 @@ export default function NotificationsPage() {
     <div className="space-y-6">
       <PageHeader
         title="اعلان‌ها و اطلاعیه‌های سازمانی"
-        subtitle="رویدادهای شروع کلاس، انتشار ضبط، ثبت نمره و اطلاعیه‌های چندکاناله (سامانه، ایمیل، پیامک، تلگرام)."
+        subtitle="رویدادهای شروع کلاس، ثبت نمره و اطلاعیه‌های چندکاناله (سامانه، ایمیل، پیامک، تلگرام)."
         actions={
           <>
             <button

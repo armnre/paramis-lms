@@ -1,29 +1,65 @@
 #!/usr/bin/env bash
 # Paramis look & defaults for BigBlueButton 3.0 (idempotent; backups taken before every change).
 # Usage (as root on the BBB server): sudo bash brand.sh [domain]
-#   domain defaults to meet.paramistech.ir (used for the WebRTC-SFU ws URL, pads URL and help link).
+#   domain defaults to meet.paramistech.ir (used for the WebRTC-SFU ws URL, pads URL, help link and asset URLs).
+#
+# What it does:
+#  - bbb-web.properties: Persian welcome/footer (ASCII \uXXXX escaped), guest policy, mute on start, layout,
+#    Paramis default logos (useDefaultLogo/useDefaultDarkLogo + SVG lockups served from /paramis/).
+#  - bbb-html5.yml: Persian RTL client title, dark theme, fa locale, external skin (public.app.customStyleUrl).
+#  - Static branding assets under /var/www/bigbluebutton-default/assets:
+#      paramis/branding.css, paramis/logo.svg, paramis/darklogo.svg, paramis/fonts/*.woff2 (Vazirmatn, OFL),
+#      favicon.ico and a branded Persian landing page (index.html).
+#
 # Notes:
 #  - Does NOT touch securitySalt, allowRequestsWithoutSession, supportedChecksumAlgorithms or apply-config.sh
 #    (the stock apply-config.sh keeps enableUFWRules, so firewall rules survive restarts/upgrades).
 #  - Only writes keys that exist in BBB 3.0's html5 settings schema (validated against settings.yml before restart).
+#  - Restart is skipped when meetings are running (pass FORCE_RESTART=1 to override).
 set -euo pipefail
 DOMAIN="${1:-meet.paramistech.ir}"
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SRC="$HERE/assets"
 PROPS=/etc/bigbluebutton/bbb-web.properties
 SETTINGS=/etc/bigbluebutton/bbb-html5.yml
 APPLY=/etc/bigbluebutton/bbb-conf/apply-config.sh
+ASSETS=/var/www/bigbluebutton-default/assets
 
 [ -f "$PROPS" ] || { echo "ERROR: $PROPS not found — is BigBlueButton 3.0 installed?"; exit 1; }
+for f in branding.css logo.svg darklogo.svg landing.html favicon.ico \
+  fonts/vazirmatn-arabic-wght-normal.woff2 fonts/vazirmatn-latin-ext-wght-normal.woff2 fonts/vazirmatn-latin-wght-normal.woff2; do
+  [ -f "$SRC/$f" ] || { echo "ERROR: missing asset $SRC/$f"; exit 1; }
+done
 
 BK=/root/backups/bbb-brand-$(date +%Y%m%d%H%M%S)
-mkdir -p "$BK"; chmod 700 "$BK"
+mkdir -p "$BK/assets" "$BK/assets/images"; chmod 700 "$BK"
 cp -a "$PROPS" /etc/bigbluebutton/bbb-html5.yml "$APPLY" "$BK"/ 2>/dev/null || cp -a "$PROPS" "$BK"/
+cp -a "$ASSETS/index.html" "$BK/assets/" 2>/dev/null || true
+cp -a "$ASSETS/favicon.ico" "$BK/assets/" 2>/dev/null || true
+cp -a "$ASSETS/images/logo.png" "$BK/assets/images/" 2>/dev/null || true
 echo "backup: $BK"
 
-SALT_BEFORE=$(grep '^securitySalt=' "$PROPS" | sha256sum | cut -d' ' -f1)
+# ---------------------------------------------------------------------------
+# 1. Static branding assets (Paramis skin, logos, fonts, favicon, landing)
+# ---------------------------------------------------------------------------
+install -d -m 755 "$ASSETS/paramis" "$ASSETS/paramis/fonts"
+install -m 644 "$SRC/branding.css" "$ASSETS/paramis/branding.css"
+install -m 644 "$SRC/logo.svg" "$ASSETS/paramis/logo.svg"
+install -m 644 "$SRC/darklogo.svg" "$ASSETS/paramis/darklogo.svg"
+install -m 644 "$SRC"/fonts/*.woff2 "$ASSETS/paramis/fonts/"
+install -m 644 "$SRC/favicon.ico" "$ASSETS/favicon.ico"
+install -m 644 "$SRC/landing.html" "$ASSETS/index.html"
+chown -R root:root "$ASSETS/paramis" "$ASSETS/favicon.ico" "$ASSETS/index.html"
+echo "assets installed under $ASSETS/paramis (+ favicon.ico, index.html)"
 
-python3 - <<'PY'
-import re
+# ---------------------------------------------------------------------------
+# 2. bbb-web.properties (salt untouched, file stays ASCII + root:bigbluebutton 0640)
+# ---------------------------------------------------------------------------
+SALT_BEFORE=$(grep '^securitySalt=' "$PROPS" | sha256sum | cut -d' ' -f1)
+DOMAIN="$DOMAIN" python3 - <<'PY'
+import os, re
 PROPS = "/etc/bigbluebutton/bbb-web.properties"
+DOMAIN = os.environ["DOMAIN"]
 
 def esc(s):
     # bbb-web.properties is loaded as ISO-8859-1; Persian text must be \uXXXX escaped (ASCII-only file).
@@ -38,6 +74,10 @@ updates = {
     'muteOnStart': 'true',
     'defaultMeetingLayout': 'SMART_LAYOUT',
     'defaultMaxUsers': '0',
+    'useDefaultLogo': 'true',
+    'defaultLogoURL': f'https://{DOMAIN}/paramis/logo.svg',
+    'useDefaultDarkLogo': 'true',
+    'defaultDarkLogoURL': f'https://{DOMAIN}/paramis/darklogo.svg',
 }
 lines = open(PROPS, encoding='utf-8').read().splitlines()
 out, seen = [], set()
@@ -57,9 +97,13 @@ with open(PROPS, 'w', encoding='ascii') as f:
     f.write('\n'.join(out) + '\n')
 print("props updated:", sorted(updates))
 PY
+chown root:bigbluebutton "$PROPS" && chmod 640 "$PROPS"
 
 grep -q '^enableUFWRules' "$APPLY" && echo "apply-config.sh intact (enableUFWRules present)"
 
+# ---------------------------------------------------------------------------
+# 3. bbb-html5.yml (client settings override)
+# ---------------------------------------------------------------------------
 cat > "$SETTINGS" <<YML
 public:
   app:
@@ -69,6 +113,7 @@ public:
     mobileFontSize: 16px
     desktopFontSize: 14px
     helpLink: https://lms.paramistech.ir/
+    customStyleUrl: https://${DOMAIN}/paramis/branding.css
     defaultSettings:
       application:
         overrideLocale: fa
@@ -80,6 +125,7 @@ public:
   layout:
     showParticipantsOnLogin: false
 YML
+chown root:root "$SETTINGS" && chmod 644 "$SETTINGS"
 
 yq e '.' "$SETTINGS" >/dev/null
 
@@ -102,12 +148,45 @@ print("override key paths:", len(ok), "unknown:", unknown)
 assert not unknown, unknown
 PY
 
+# ---------------------------------------------------------------------------
+# 4. Public asset checks (before restart, they are static files served by nginx)
+# ---------------------------------------------------------------------------
+for p in paramis/branding.css paramis/logo.svg paramis/darklogo.svg paramis/fonts/vazirmatn-arabic-wght-normal.woff2 index.html favicon.ico; do
+  code=$(curl -sS -o /dev/null -w '%{http_code}' "https://${DOMAIN}/${p}" || echo 000)
+  echo "GET /${p} -> ${code}"
+done
+
+# ---------------------------------------------------------------------------
+# 5. Restart services (only when no meeting is running, unless forced)
+# ---------------------------------------------------------------------------
+RUNNING=$(python3 - <<'PY' || echo ERR
+import hashlib, re, urllib.parse, urllib.request
+props = {}
+for ln in open("/etc/bigbluebutton/bbb-web.properties", encoding="utf-8"):
+    ln = ln.strip()
+    if ln and not ln.startswith("#") and "=" in ln:
+        k, v = ln.split("=", 1)
+        props[k.strip()] = v.strip()
+base = props["bigbluebutton.web.serverURL"].rstrip("/") + "/bigbluebutton/api"
+call = "getMeetings"
+chk = hashlib.sha256((call + props["securitySalt"]).encode()).hexdigest()
+try:
+    xml = urllib.request.urlopen(f"{base}/{call}?checksum={chk}", timeout=15).read().decode("utf-8", "replace")
+    print(len(re.findall(r"<meeting>", xml)))
+except Exception:
+    print("ERR")
+PY
+)
 if command -v bbb-conf >/dev/null 2>&1; then
-  bbb-conf --restart
-  sleep 10
-  SALT_AFTER=$(grep '^securitySalt=' "$PROPS" | sha256sum | cut -d' ' -f1)
-  if [ "$SALT_BEFORE" = "$SALT_AFTER" ]; then echo "salt unchanged: OK"; else echo "ERROR: securitySalt changed"; exit 1; fi
-  bbb-conf --check | tail -20 || true
-  bbb-conf --status || true
+  if { [ "$RUNNING" != "0" ] || [ "$RUNNING" = "ERR" ]; } && [ "${FORCE_RESTART:-0}" != "1" ]; then
+    echo "WARNING: active meetings detected (${RUNNING}) or state unknown — skipping restart. Re-run with FORCE_RESTART=1 during a maintenance window."
+  else
+    bbb-conf --restart
+    sleep 10
+    SALT_AFTER=$(grep '^securitySalt=' "$PROPS" | sha256sum | cut -d' ' -f1)
+    if [ "$SALT_BEFORE" = "$SALT_AFTER" ]; then echo "salt unchanged: OK"; else echo "ERROR: securitySalt changed"; exit 1; fi
+    bbb-conf --check | tail -20 || true
+    bbb-conf --status || true
+  fi
 fi
-echo "Paramis branding applied (domain: ${DOMAIN})."
+echo "Paramis branding applied (domain: ${DOMAIN}). Backup: ${BK}"

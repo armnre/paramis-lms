@@ -1,4 +1,5 @@
 import crypto from "crypto";
+import { isRecordingFeatureEnabled } from "@/lib/features";
 
 /**
  * BigBlueButton server-side adapter for Paramis LMS.
@@ -36,6 +37,28 @@ export function getBbbApiBase(): string {
 
 export function isExternalBbbConfigured(): boolean {
   return Boolean(process.env.BBB_SERVER_URL && process.env.BBB_SHARED_SECRET);
+}
+
+/** Public origin that serves the Paramis BBB branding assets (CSS, fonts, logos). */
+export function getBbbAssetOrigin(): string | undefined {
+  if (!isExternalBbbConfigured()) return undefined;
+  try {
+    return new URL(getBbbApiBase()).origin;
+  } catch {
+    return undefined;
+  }
+}
+
+/** Rich external stylesheet hosted on the BBB server (falls back to the inline skin). */
+export function getBbbBrandingCssUrl(): string | undefined {
+  const origin = getBbbAssetOrigin();
+  return origin ? `${origin}/paramis/branding.css` : undefined;
+}
+
+/** Branded Paramis wordmark hosted with the BBB skin (light / dark background variants). */
+export function getBbbBrandingLogoUrl(dark: boolean): string | undefined {
+  const origin = getBbbAssetOrigin();
+  return origin ? `${origin}/paramis/${dark ? "darklogo.svg" : "logo.svg"}` : undefined;
 }
 
 export function generateBbbMeetingId(tenantSlug: string): string {
@@ -109,24 +132,30 @@ export async function createBbbMeeting(params: {
   sessionId?: string;
 }): Promise<{ ok: boolean; checksum: string; mode: BbbMode }> {
   const base = appUrl();
+  // Recording is a disabled feature for now: even if a caller asks for it, the
+  // meeting is created with recording off unless FEATURE_RECORDING_ENABLED=true.
+  const recordingOn = params.record && isRecordingFeatureEnabled();
   const r = await callBbb("create", {
     meetingID: params.meetingID,
     name: params.name,
     moderatorPW: params.moderatorPW,
     attendeePW: params.attendeePW,
     maxParticipants: params.maxParticipants,
-    record: params.record,
+    record: recordingOn,
     autoStartRecording: false,
-    allowStartStopRecording: params.record,
+    allowStartStopRecording: recordingOn,
     duration: params.durationMinutes,
     guestPolicy: params.guestPolicy ?? "ALWAYS_ACCEPT",
     welcome: `به کلاس «${params.name}» خوش آمدید 👋<br/>برای صحبت، میکروفون را روشن کنید و برای سؤال از «دست بالا» استفاده کنید.`,
-    moderatorOnlyMessage: "راهنمای استاد: ضبط را از دکمه‌ی بالای صفحه شروع کنید؛ حضور و غیاب و نمره‌ی مشارکت پس از پایان کلاس خودکار در پارامیس ثبت می‌شود.",
-    notifyRecordingIsOn: params.record,
+    moderatorOnlyMessage: recordingOn
+      ? "راهنمای استاد: ضبط را از دکمه‌ی بالای صفحه شروع کنید؛ حضور و غیاب و نمره‌ی مشارکت پس از پایان کلاس خودکار در پارامیس ثبت می‌شود."
+      : "راهنمای استاد: حضور و غیاب و نمره‌ی مشارکت پس از پایان کلاس خودکار در پارامیس ثبت می‌شود. برای پایان کلاس از دکمه‌ی «پایان کلاس» در بالای صفحه استفاده کنید.",
+    notifyRecordingIsOn: recordingOn,
     meetingKeepEvents: true,
-    bannerText: "Paramis LMS — کلاس آنلاین",
+    bannerText: "پارامیس LMS — کلاس آنلاین امن",
     bannerColor: "#2347E8",
-    logo: base ? `${base}/icons/icon-192.png` : undefined,
+    logo: getBbbBrandingLogoUrl(false) ?? (base ? `${base}/icons/icon-192.png` : undefined),
+    darklogo: getBbbBrandingLogoUrl(true) ?? (base ? `${base}/icons/icon-192.png` : undefined),
     logoutURL: base ? `${base}/app/sessions${params.sessionId ? `?ended=${params.sessionId}` : ""}` : undefined,
     muteOnStart: true,
     webcamsOnlyForModerator: false,
@@ -169,26 +198,17 @@ export async function getBbbRecordings(meetingID: string): Promise<Array<{ recor
   }));
 }
 
-/** Persian, RTL-friendly Paramis skin injected into the BBB 3 client. */
+/**
+ * Inline Paramis skin — minimal fallback (dark canvas, Persian font, brand tokens).
+ * The full visual design is the hosted stylesheet at /paramis/branding.css
+ * (loaded via userdata-bbb_custom_style_url / public.app.customStyleUrl).
+ * Kept free of @import and external URLs so it works offline and passes CSP.
+ */
 export const PARAMIS_BBB_STYLE = [
-  ":root{--color-primary:#2347E8;--color-brand:#2347E8;--btn-primary-bg:#2347E8;--btn-primary-hover-bg:#1A37C2;--border-radius:14px;--color-background:#0A1328}",
-  "body,button,input,textarea,select,[class*='label']{font-family:'Vazirmatn',Tahoma,sans-serif!important;letter-spacing:0!important}",
-  "body,#app,[class*='layout']{background:#0A1328!important}",
-  "[class*='navbar']{background:#0F1C38!important;border-bottom:1px solid rgba(255,255,255,.08)!important}",
-  "[class*='actionsbar']{background:#0F1C38!important;border-top:1px solid rgba(255,255,255,.08)!important;padding-bottom:env(safe-area-inset-bottom)!important}",
-  "button[class*='primary'],[class*='buttonWrapper'] button[aria-pressed=true]{background:#2347E8!important;border-color:#2347E8!important}",
-  "button[class*='primary']:hover{background:#1A37C2!important}",
-  "[class*='actionsbar'] button{border-radius:16px!important;transition:transform .12s ease}",
-  "[class*='actionsbar'] button:active{transform:scale(.94)}",
-  "[class*='userList'],[class*='chat'],[class*='notes'],[class*='poll']{background:#111C33!important;color:#E8EDF7!important}",
-  "[class*='chat'] [class*='message']{border-radius:14px!important}",
-  "[class*='modal'],[class*='Modal']{border-radius:22px!important;overflow:hidden}",
-  "[class*='presentationContainer'],[class*='videoListItem'],[class*='webcam']{border-radius:16px!important;overflow:hidden}",
-  "[class*='talkingIndicator'] button{border-radius:999px!important}",
-  "[class*='branding'] img{max-height:36px!important;border-radius:10px}",
+  ":root{--color-primary:#2347E8;--color-brand:#2347E8;--btn-primary-bg:#2347E8;--btn-primary-hover-bg:#1A37C2;--color-background:#0A1328}",
+  "body,button,input,textarea,select{font-family:'Vazirmatn',Tahoma,sans-serif!important;letter-spacing:0!important}",
+  "body,#app{background:#0A1328!important}",
   "*:focus-visible{outline:2px solid #4C8DFF!important;outline-offset:2px}",
-  "::-webkit-scrollbar{width:8px}::-webkit-scrollbar-thumb{background:#2A3A5E;border-radius:99px}",
-  "@media (max-width:640px){[class*='actionsbar'] button{min-width:44px;min-height:44px}[class*='navbar']{min-height:48px}}",
 ].join("");
 
 /** Paramis-specific client customisation applied on every join. */
@@ -208,6 +228,7 @@ export function paramisClientSettings(role: "moderator" | "attendee"): Record<st
     "userdata-bbb_hide_presentation_on_join": "false",
     "userdata-bbb_auto_swap_layout": "false",
     "userdata-bbb_client_title": "پارامیس LMS | کلاس آنلاین",
+    ...(getBbbBrandingCssUrl() ? { "userdata-bbb_custom_style_url": getBbbBrandingCssUrl() as string } : {}),
     "userdata-bbb_custom_style": PARAMIS_BBB_STYLE,
   };
 }

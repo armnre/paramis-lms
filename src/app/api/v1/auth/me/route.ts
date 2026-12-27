@@ -4,6 +4,7 @@ import { db } from "@/db";
 import { authSessions, notifications } from "@/db/schema";
 import { requireAuth } from "@/lib/auth";
 import { getPlatformCapacitySnapshot, getTenantEntitlements } from "@/lib/entitlements";
+import { getPublicFeatureFlags } from "@/lib/features";
 
 export const dynamic = "force-dynamic";
 
@@ -48,6 +49,7 @@ export async function GET() {
     activeTenant: ctx.activeTenant,
     activeMembership: ctx.activeMembership,
     entitlements,
+    features: getPublicFeatureFlags(),
     unreadNotifications: Number(unreadRow[0]?.value ?? 0),
     activeSessions: activeSessions.map((s) => ({
       ...s,

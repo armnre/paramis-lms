@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useCallback, useEffect, useState } from "react";
-import { Clock, HardDrive, Play, RefreshCw, Video } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Clock, HardDrive, Play, RefreshCw, Video } from "lucide-react";
 import { useWorkspace } from "@/components/AppShell";
 import { ListFilters, optionsFrom } from "@/components/ListFilters";
 import { EmptyState, LoadingGrid, Modal, PageHeader, ToastBanner } from "@/components/ui";
@@ -28,6 +29,7 @@ export default function RecordingsPage() {
   const { me } = useWorkspace();
   const canManage = hasPermission(me?.activeMembership?.role ?? "student", "recordings:manage");
   const [recordings, setRecordings] = useState<RecordingItem[]>([]);
+  const [recordingFeatureOn, setRecordingFeatureOn] = useState(true);
   const [rq, setRq] = useState("");
   const [rst, setRst] = useState("all");
   const [loading, setLoading] = useState(true);
@@ -43,6 +45,7 @@ export default function RecordingsPage() {
       if (res.ok) {
         const d = await res.json();
         setRecordings(d.recordings ?? []);
+        if (d.recordingEnabled === false) setRecordingFeatureOn(false);
       }
     } finally {
       setLoading(false);
@@ -81,7 +84,7 @@ export default function RecordingsPage() {
   return (
     <div>
       <PageHeader
-        title="آرشیو جلسات ضبط‌شده (Recording Library)"
+        title="آرشیو جلسات ضبط‌شده"
         subtitle="هر ضبط به سازمان، دوره، کلاس و جلسه متصل است و فقط برای دانشجویان مجاز قابل مشاهده است."
       />
 
@@ -89,6 +92,21 @@ export default function RecordingsPage() {
 
       {loading ? (
         <LoadingGrid count={3} />
+      ) : !recordingFeatureOn ? (
+        <EmptyState
+          title="ضبط کلاس در حال حاضر غیرفعال است"
+          description="قابلیت ضبط جلسات آنلاین موقتاً از دسترس خارج شده است. کلاس‌های شما بدون ضبط برگزار می‌شوند و حضور و غیاب همچنان ثبت می‌شود."
+          icon={Video}
+          action={
+            <Link
+              href="/app/sessions"
+              className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-primary text-white text-sm font-bold hover:bg-primary-hover transition-colors"
+            >
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              بازگشت به کلاس‌های آنلاین
+            </Link>
+          }
+        />
       ) : recordings.length === 0 ? (
         <EmptyState
           title="هنوز جلسه ضبط‌شده‌ای ثبت نشده است"

@@ -35,6 +35,7 @@ import { useDashboard, useSmartJoin } from "./useDashboard";
 
 export function StudentDashboard() {
   const { me } = useWorkspace();
+  const recordingFlag = me?.features?.recording === true;
   const { data, loading, error, retry } = useDashboard(me?.activeTenant?.id);
   const [toast, setToast] = useState<string | null>(null);
   const { join, joiningId } = useSmartJoin(setToast);
@@ -121,7 +122,7 @@ export function StudentDashboard() {
                       جلسه پیش‌رو
                     </Badge>
                   )}
-                  {nextClass.recordingEnabled && (
+                  {recordingFlag && nextClass.recordingEnabled && (
                     <Badge variant="danger" size="sm">
                       ● با ضبط خودکار
                     </Badge>
@@ -418,29 +419,31 @@ export function StudentDashboard() {
           </section>
 
           {/* Recent recordings */}
-          <section className="surface-card p-5">
-            <SectionHeader
-              title="آخرین ضبط‌ها"
-              icon={Video}
-              action={
-                <Link href="/app/recordings" className="text-xs font-bold text-primary hover:underline">
-                  آرشیو
-                </Link>
-              }
-            />
-            {data.recentRecordings.length === 0 ? (
-              <p className="text-xs text-ink-3 text-center py-6">هنوز ضبطی در آرشیو نیست.</p>
-            ) : (
-              <ul className="space-y-2.5">
-                {data.recentRecordings.slice(0, 3).map((r) => (
-                  <li key={r.id} className="flex items-center justify-between gap-2.5">
-                    <p className="text-xs font-medium text-body truncate flex-1">{r.title}</p>
-                    <StatusBadge status={r.status} size="sm" />
-                  </li>
-                ))}
-              </ul>
-            )}
-          </section>
+          {recordingFlag && (
+            <section className="surface-card p-5">
+              <SectionHeader
+                title="آخرین ضبط‌ها"
+                icon={Video}
+                action={
+                  <Link href="/app/recordings" className="text-xs font-bold text-primary hover:underline">
+                    آرشیو
+                  </Link>
+                }
+              />
+              {data.recentRecordings.length === 0 ? (
+                <p className="text-xs text-ink-3 text-center py-6">هنوز ضبطی در آرشیو نیست.</p>
+              ) : (
+                <ul className="space-y-2.5">
+                  {data.recentRecordings.slice(0, 3).map((r) => (
+                    <li key={r.id} className="flex items-center justify-between gap-2.5">
+                      <p className="text-xs font-medium text-body truncate flex-1">{r.title}</p>
+                      <StatusBadge status={r.status} size="sm" />
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          )}
 
           {/* AI quick entry */}
           <section

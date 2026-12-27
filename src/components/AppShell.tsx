@@ -110,6 +110,7 @@ export interface MePayload {
     planNameFa: string;
   } | null;
   unreadNotifications: number;
+  features?: { recording: boolean };
   activeSessions: Array<{
     id: string;
     ipAddress: string;
@@ -209,7 +210,7 @@ function buildNavGroups(
         href: "/app/recordings",
         label: "جلسات ضبط‌شده",
         icon: Video,
-        show: hasPermission(role, "recordings:read", customPerms),
+        show: me.features?.recording === true && hasPermission(role, "recordings:read", customPerms),
         search: "recording ضبط",
       },
       {

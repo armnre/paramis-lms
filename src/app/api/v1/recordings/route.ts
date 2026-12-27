@@ -4,12 +4,17 @@ import { db } from "@/db";
 import { classes, classSessions, courses, enrollments, recordings } from "@/db/schema";
 import { requireTenantAuth } from "@/lib/auth";
 import { isAdminRole, isInstructorRole } from "@/lib/rbac";
+import { isRecordingFeatureEnabled } from "@/lib/features";
 
 export const dynamic = "force-dynamic";
 
 export async function GET() {
   const auth = await requireTenantAuth("recordings:read");
   if (!auth.ok) return auth.response;
+
+  if (!isRecordingFeatureEnabled()) {
+    return NextResponse.json({ recordings: [], recordingEnabled: false });
+  }
 
   const { tenantId, user, activeMembership } = auth.ctx;
   const isStaff = isAdminRole(activeMembership.role) || isInstructorRole(activeMembership.role);
@@ -68,5 +73,5 @@ export async function GET() {
     )
     .orderBy(desc(recordings.createdAt));
 
-  return NextResponse.json({ recordings: rows });
+  return NextResponse.json({ recordings: rows, recordingEnabled: true });
 }

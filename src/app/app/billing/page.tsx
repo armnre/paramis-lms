@@ -132,7 +132,7 @@ export default function BillingPage() {
             max={entitlements.limits.maxConcurrentRooms}
           />
           <QuotaBar
-            label="فضای ذخیره‌سازی (محتوا و ضبط)"
+            label="فضای ذخیره‌سازی (محتوا و منابع)"
             used={entitlements.usage.storageUsedMb}
             max={entitlements.usage.storageLimitMb}
             usedLabel={formatStorage(entitlements.usage.storageUsedMb)}
