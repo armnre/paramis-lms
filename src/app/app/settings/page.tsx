@@ -146,7 +146,7 @@ export default function SettingsPage() {
       <ToastBanner message={toast?.msg ?? null} type={toast?.type} onClose={() => setToast(null)} />
 
       <div className="grid lg:grid-cols-[230px_1fr] gap-5 items-start">
-        <nav className="flex lg:flex-col gap-1 overflow-x-auto -mx-4 px-4 lg:mx-0 lg:px-0 lg:sticky lg:top-24 pb-1" aria-label="بخش‌های تنظیمات">
+        <nav className="chips-scroll flex lg:flex-col gap-1 -mx-4 px-4 lg:mx-0 lg:px-0 lg:sticky lg:top-24 pb-1" aria-label="بخش‌های تنظیمات">
           {TABS.map((x) => (
             <button
               key={x.id}

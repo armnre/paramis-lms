@@ -740,3 +740,26 @@ button:focus-visible, a:focus-visible, [role="tab"]:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+/* ==========================================================================
+   Paramis 4.0 — Panel polish (filter pills, sidebar scroll, data cards)
+   ========================================================================== */
+/* Filter pills: wrap neatly on phones instead of clipping at the edge;
+   on large screens they stay in one scrollable row. */
+.chips-scroll { flex-wrap: wrap; scrollbar-width: none; }
+.chips-scroll::-webkit-scrollbar { display: none; }
+@media (min-width: 1024px) {
+  .chips-scroll { flex-wrap: nowrap; overflow-x: auto; }
+}
+/* Sidebar navigation: slim scrollbar + soft bottom fade so overflow is discoverable. */
+.nav-scroll { scrollbar-width: thin; scrollbar-color: var(--color-line-strong) transparent; }
+.nav-scroll::-webkit-scrollbar { width: 6px; }
+.nav-scroll::-webkit-scrollbar-thumb { border: 1px solid transparent; background-clip: padding-box; }
+.nav-scroll { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 16px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 16px), transparent); }
+/* Tactile press feedback for pill buttons and icon controls. */
+@media (pointer: coarse) {
+  button:active:not(:disabled), [role="button"]:active:not(:disabled) { transform: scale(.975); }
+}
+/* Course cover art keeps a branded backdrop while loading or if an image fails. */
+.cover-art { background-image: linear-gradient(135deg, #0B1221 0%, #13235A 55%, #2347E8 100%); }
+.nav-item-active { background-image: linear-gradient(to left, color-mix(in srgb, var(--tenant-accent) 12%, var(--color-surface)), var(--color-surface) 70%); }

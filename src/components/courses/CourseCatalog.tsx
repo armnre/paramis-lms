@@ -66,7 +66,7 @@ export function CourseCatalog({ courses, canManage, onOpen, onDelete }: {
     <div className="space-y-5">
       <div className="flex flex-col lg:flex-row lg:items-center gap-3">
         <SearchField value={query} onChange={setQuery} placeholder="جست‌وجو در عنوان، کد یا مدرس…" className="flex-1 min-w-0" />
-        <div className="flex items-center gap-2 overflow-x-auto -mx-1 px-1 pb-1 lg:pb-0">
+        <div className="chips-scroll flex items-center gap-2 -mx-1 px-1 pb-1 lg:pb-0">
           {STATUS_TABS.map((t) => (
             <button
               key={t.id}
@@ -116,7 +116,7 @@ function CourseCard({ course: c, index, canManage, onOpen, onDelete }: {
       className="animate-rise group surface-card overflow-hidden flex flex-col transition-all duration-200 hover:-translate-y-1 hover:shadow-[var(--shadow-lg)]"
       style={{ animationDelay: `${Math.min(index, 8) * 40}ms` }}
     >
-      <button type="button" onClick={() => onOpen(c.id)} className="relative h-44 overflow-hidden text-start" aria-label={`سرفصل‌های ${c.title}`}>
+      <button type="button" onClick={() => onOpen(c.id)} className="cover-art relative h-44 overflow-hidden text-start" aria-label={`سرفصل‌های ${c.title}`}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={c.coverImage} alt="" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
         <div className="absolute inset-0 bg-gradient-to-t from-dark/70 via-dark/10 to-transparent" />

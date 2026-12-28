@@ -40,7 +40,7 @@ export function AssignmentToolbar({ query, onQuery, tab, onTab, counts, canGrade
   return (
     <div className="flex flex-col lg:flex-row lg:items-center gap-3 mb-5">
       <SearchField value={query} onChange={onQuery} placeholder="جست‌وجو در عنوان یا کلاس…" className="flex-1 min-w-0" />
-      <div className="flex gap-2 overflow-x-auto -mx-1 px-1 pb-1 lg:pb-0">
+      <div className="chips-scroll flex gap-2 -mx-1 px-1 pb-1 lg:pb-0">
         {tabs.map((t) => (
           <button key={t.id} type="button" onClick={() => onTab(t.id)}
             className={cn("shrink-0 h-10 px-4 rounded-full text-[13px] font-bold border transition-colors",

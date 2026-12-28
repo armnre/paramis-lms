@@ -332,7 +332,7 @@ export function InstructorDashboard() {
                       href="/app/courses"
                       className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-surface-2 transition-colors"
                     >
-                      <div className="w-10 h-10 rounded-xl overflow-hidden shrink-0">
+                      <div className="cover-art w-10 h-10 rounded-xl overflow-hidden shrink-0">
                         <img src={course.coverImage} alt="" className="w-full h-full object-cover" />
                       </div>
                       <div className="min-w-0 flex-1">

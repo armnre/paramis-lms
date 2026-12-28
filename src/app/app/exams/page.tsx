@@ -761,7 +761,7 @@ function ExamFilters({ query, onQuery, tab, onTab, exams }: {
   return (
     <div className="flex flex-col lg:flex-row lg:items-center gap-3 mb-5">
       <SearchField value={query} onChange={onQuery} placeholder="جست‌وجو در آزمون‌ها…" className="flex-1 min-w-0" />
-      <div className="flex gap-2 overflow-x-auto -mx-1 px-1 pb-1 lg:pb-0">
+      <div className="chips-scroll flex gap-2 -mx-1 px-1 pb-1 lg:pb-0">
         {tabs.map(([id, label]) => (
           <button key={id} type="button" onClick={() => onTab(id)}
             className={`shrink-0 h-10 px-4 rounded-full text-[13px] font-bold border transition-colors ${tab === id ? "bg-primary text-white border-primary" : "bg-surface text-body-2 border-line hover:bg-fill"}`}>

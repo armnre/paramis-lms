@@ -495,16 +495,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const moreActive = !bottomNavItems.some((i) => (i.href === "/app" ? pathname === "/app" : pathname.startsWith(i.href)));
 
   const navList = (
-    <nav className="flex-1 overflow-y-auto px-2.5 py-3" aria-label="ناوبری اصلی">
+    <nav className="nav-scroll flex-1 overflow-y-auto px-2.5 py-2.5" aria-label="ناوبری اصلی">
       {filteredGroups.length === 0 && (
         <p className="px-3 py-8 text-center text-xs text-ink-3">
           نتیجه‌ای برای «{navQuery}» پیدا نشد.
         </p>
       )}
       {filteredGroups.map((group) => (
-        <div key={group.id} className="mb-4 last:mb-0">
+        <div key={group.id} className="mb-3 last:mb-0">
           {group.label && !collapsed && (
-            <p className="px-2.5 pb-1.5 text-[11px] font-semibold text-ink-3">
+            <p className="px-2.5 pb-1 text-[10.5px] font-bold text-ink-3">
               {group.label}
             </p>
           )}
@@ -523,9 +523,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   className={cn(
                     "group relative flex items-center gap-2.5 rounded-lg text-[13.5px] font-medium cursor-pointer",
                     "transition-colors duration-[140ms]",
-                    "px-2.5 py-2",
+                    "px-2.5 py-[7px]",
                     isActive
-                      ? "bg-surface text-ink font-bold shadow-[var(--shadow-sm)] ring-1 ring-line before:absolute before:inset-y-2 before:-start-2.5 before:w-[3px] before:rounded-full before:bg-[var(--tenant-accent)]"
+                      ? "nav-item-active text-ink font-bold shadow-[var(--shadow-sm)] ring-1 ring-line before:absolute before:inset-y-1.5 before:-start-2.5 before:w-[3px] before:rounded-full before:bg-[var(--tenant-accent)]"
                       : "text-body-2 hover:bg-fill-hover hover:text-ink"
                   )}
                 >
@@ -536,7 +536,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     )}
                     aria-hidden="true"
                   />
-                  {!collapsed && <span className="truncate flex-1">{item.label}</span>}
+                  {!collapsed && <span className="truncate">{item.label}</span>}
                   {!collapsed && item.badge && (
                     <span
                       className={cn(
@@ -596,7 +596,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
           {/* Tenant switcher */}
           {tenant && !collapsed && (
-            <div className="p-3 border-b border-divider relative">
+            <div className="px-3 py-2.5 border-b border-divider relative">
               <button
                 type="button"
                 disabled={switching}
@@ -606,14 +606,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 }}
                 aria-haspopup="menu"
                 aria-expanded={tenantMenuOpen}
-                className="w-full flex items-center justify-between gap-2.5 p-2.5 rounded-xl bg-surface-2 hover:bg-fill border border-line transition-colors text-start cursor-pointer"
+                className="w-full flex items-center justify-between gap-2.5 p-2 rounded-xl bg-surface-2 hover:bg-fill border border-line transition-colors text-start cursor-pointer"
               >
                 <div className="flex items-center gap-2.5 min-w-0">
                   <div
-                    className="w-9 h-9 rounded-xl text-white flex items-center justify-center shrink-0"
+                    className="w-8 h-8 rounded-lg text-white flex items-center justify-center shrink-0"
                     style={{ backgroundColor: accent }}
                   >
-                    <Building2 className="w-[18px] h-[18px]" aria-hidden="true" />
+                    <Building2 className="w-4 h-4" aria-hidden="true" />
                   </div>
                   <div className="min-w-0">
                     <p className="text-xs font-bold text-ink truncate">{tenant.name}</p>
@@ -669,7 +669,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
           {/* Nav search (expanded only) */}
           {!collapsed && (
-            <div className="px-3 pt-3">
+            <div className="px-3 pt-2.5 pb-0.5">
               <SearchField
                 value={navQuery}
                 onChange={setNavQuery}
@@ -837,7 +837,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 >
                   <Avatar name={me.user.fullName} color={accent} size={32} />
                   <ChevronDown
-                    className={cn("w-3.5 h-3.5 text-ink-3 transition-transform", profileMenuOpen && "rotate-180")}
+                    className={cn("hidden sm:block w-3.5 h-3.5 text-ink-3 transition-transform", profileMenuOpen && "rotate-180")}
                     aria-hidden="true"
                   />
                 </button>
@@ -950,7 +950,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               moreActive ? "text-ink" : "text-ink-3 hover:text-ink-2"
             )}
           >
-            <span className={cn("grid place-items-center w-11 h-7 rounded-full transition-colors", moreActive && "bg-primary text-white shadow-[var(--shadow-md)]")}>
+            <span className={cn("grid place-items-center w-11 h-7 rounded-full transition-colors", moreActive && "bg-primary-soft text-primary ring-1 ring-[color-mix(in_srgb,var(--color-primary)_20%,transparent)]")}>
               <Menu className="w-[20px] h-[20px]" aria-hidden="true" />
             </span>
             <span>بیشتر</span>

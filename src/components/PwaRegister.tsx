@@ -83,7 +83,7 @@ export function PwaRegister() {
   const showInstall = !hidden && (deferred || iosHint);
 
   return (
-    <div className="fixed z-[60] bottom-[calc(env(safe-area-inset-bottom)+5rem)] lg:bottom-5 inset-x-3 sm:inset-x-auto sm:end-5 sm:w-[360px] grid gap-2 pointer-events-none">
+    <div className="fixed z-[60] bottom-[calc(env(safe-area-inset-bottom)+5.1rem)] lg:bottom-5 inset-x-3 sm:inset-x-auto sm:end-5 sm:w-[360px] grid gap-2 pointer-events-none">
       {offline && (
         <div className="pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-ink text-white text-sm shadow-[var(--shadow-xl)]">
           <WifiOff className="w-4 h-4 text-warning shrink-0" />
@@ -98,24 +98,30 @@ export function PwaRegister() {
         </div>
       )}
       {showInstall && (
-        <div className="pointer-events-auto flex items-start gap-3 p-4 rounded-2xl bg-surface border border-line shadow-[var(--shadow-xl)] text-sm">
-          <img src="/icons/icon-192.png" alt="" className="w-11 h-11 rounded-xl shrink-0" />
+        <div className="pointer-events-auto relative flex items-center gap-2.5 p-2.5 pe-8 rounded-2xl bg-surface border border-line shadow-[var(--shadow-xl)] anim-slide-up">
+          <img src="/icons/icon-192.png" alt="" className="w-9 h-9 rounded-xl shrink-0 shadow-[var(--shadow-sm)]" />
           <div className="flex-1 min-w-0">
-            <p className="font-bold text-ink">پارامیس را روی گوشی نصب کنید</p>
+            <p className="text-[12.5px] font-extrabold text-ink leading-5 truncate">پارامیس را روی گوشی نصب کنید</p>
             {deferred ? (
-              <p className="mt-0.5 text-ink-2 leading-6">ورود سریع‌تر به کلاس‌ها، مثل یک اپلیکیشن واقعی.</p>
+              <p className="text-[11px] text-ink-2 leading-5 truncate">دسترسی یک‌لمسی به کلاس‌ها، مثل یک اپلیکیشن واقعی</p>
             ) : (
-              <p className="mt-0.5 text-ink-2 leading-6">
-                دکمه <Share className="inline w-4 h-4 -mt-1" /> را بزنید و «Add to Home Screen» را انتخاب کنید.
+              <p className="text-[11px] text-ink-2 leading-5 truncate">
+                منوی <Share className="inline w-3.5 h-3.5 -mt-0.5" aria-hidden="true" /> ← «افزودن به صفحه اصلی»
               </p>
             )}
-            {deferred && (
-              <button onClick={install} className="mt-3 inline-flex items-center gap-1.5 h-9 px-4 rounded-lg bg-primary text-white font-semibold">
-                <Download className="w-4 h-4" /> نصب
-              </button>
-            )}
           </div>
-          <button onClick={dismiss} aria-label="بستن" className="p-1 text-ink-3 hover:text-ink"><X className="w-4 h-4" /></button>
+          {deferred && (
+            <button onClick={install} className="shrink-0 inline-flex items-center gap-1 h-8 px-3 rounded-lg bg-primary text-white text-[11.5px] font-bold hover:bg-primary-hover transition-colors">
+              <Download className="w-3.5 h-3.5" aria-hidden="true" /> نصب
+            </button>
+          )}
+          <button
+            onClick={dismiss}
+            aria-label="بستن پیشنهاد نصب"
+            className="absolute top-1.5 end-1.5 grid place-items-center w-6 h-6 rounded-lg text-ink-3 hover:bg-fill hover:text-ink transition-colors"
+          >
+            <X className="w-3.5 h-3.5" aria-hidden="true" />
+          </button>
         </div>
       )}
     </div>

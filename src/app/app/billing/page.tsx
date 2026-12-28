@@ -3,7 +3,7 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { Check, CreditCard } from "lucide-react";
 import { useWorkspace } from "@/components/AppShell";
-import { LoadingGrid, PageHeader, QuotaBar, ToastBanner } from "@/components/ui";
+import { Badge, Column, DataTable, LoadingGrid, PageHeader, QuotaBar, ToastBanner } from "@/components/ui";
 import { formatJalaliDate, formatNumber, formatStorage, formatToman } from "@/lib/format";
 
 interface BillingPayload {
@@ -100,6 +100,37 @@ export default function BillingPage() {
   if (!data) return <LoadingGrid count={3} />;
 
   const { entitlements, plans, invoices, tenant } = data;
+  const invoiceColumns: Array<Column<BillingPayload["invoices"][number]>> = [
+    {
+      key: "invoiceNumber",
+      header: "شماره فاکتور",
+      render: (inv) => <span className="font-mono font-bold text-ink ltr-num">{inv.invoiceNumber}</span>,
+    },
+    {
+      key: "description",
+      header: "شرح",
+      render: (inv) => <span className="text-ink-2">{inv.description}</span>,
+    },
+    {
+      key: "amount",
+      header: "مبلغ",
+      render: (inv) => <span className="font-bold text-ink tabular-nums whitespace-nowrap">{formatToman(inv.amountToman)}</span>,
+    },
+    {
+      key: "createdAt",
+      header: "تاریخ",
+      render: (inv) => <span className="text-ink-3 whitespace-nowrap">{formatJalaliDate(inv.createdAt)}</span>,
+    },
+    {
+      key: "status",
+      header: "وضعیت",
+      render: () => (
+        <Badge variant="success" size="sm" dot>
+          پرداخت‌شده
+        </Badge>
+      ),
+    },
+  ];
 
   return (
     <div className="space-y-6">
@@ -203,39 +234,20 @@ export default function BillingPage() {
       </div>
 
       {/* Invoices Table */}
-      <div className="surface-card overflow-hidden">
-        <div className="px-5 py-4 border-b border-line flex items-center gap-2">
-          <CreditCard className="w-4 h-4 tenant-text" />
+      <div>
+        <div className="flex items-center gap-2.5 mb-3">
+          <span className="grid place-items-center w-8 h-8 rounded-lg bg-primary-soft text-primary">
+            <CreditCard className="w-4 h-4" aria-hidden="true" />
+          </span>
           <h3 className="text-sm font-extrabold text-ink">تاریخچه فاکتورها و تراکنش‌ها</h3>
         </div>
-        <div className="overflow-x-auto">
-          <table className="w-full text-xs text-start">
-            <thead className="bg-fill text-ink-3 font-bold border-b border-line">
-              <tr>
-                <th className="px-4 py-3 text-start">شماره فاکتور</th>
-                <th className="px-4 py-3 text-start">شرح</th>
-                <th className="px-4 py-3 text-start">مبلغ</th>
-                <th className="px-4 py-3 text-start">تاریخ</th>
-                <th className="px-4 py-3 text-start">وضعیت</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100">
-              {invoices.map((inv) => (
-                <tr key={inv.id}>
-                  <td className="px-4 py-3 font-mono font-bold text-ink ltr-num text-end">{inv.invoiceNumber}</td>
-                  <td className="px-4 py-3 text-ink-2">{inv.description}</td>
-                  <td className="px-4 py-3 font-bold text-ink">{formatToman(inv.amountToman)}</td>
-                  <td className="px-4 py-3 text-ink-3">{formatJalaliDate(inv.createdAt)}</td>
-                  <td className="px-4 py-3">
-                    <span className="px-2 py-0.5 rounded-full bg-success-soft text-success-deep border border-success/30 font-bold text-[10px]">
-                      پرداخت‌شده
-                    </span>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <DataTable
+          columns={invoiceColumns}
+          rows={invoices}
+          rowKey={(inv) => inv.id}
+          emptyTitle="هنوز فاکتوری ثبت نشده است"
+          emptyDescription="پس از فعال‌سازی یا تمدید پلن، فاکتورها در این بخش نمایش داده می‌شوند."
+        />
       </div>
     </div>
   );
