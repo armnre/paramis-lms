@@ -616,6 +616,479 @@ html body #remove-reaction {
   }
 }
 
+/* ------------------------------------------------------------------ */
+/* 13. Mobile action bar v3 — fit 360px+ screens, nothing clipped      */
+/* ------------------------------------------------------------------ */
+/* BBB renders three groups inside #ActionsBar > div:
+     1) right cluster  : "+" actions
+     2) middle cluster : audio (mic + leave + device dropdown), camera, reactions
+     3) left cluster   : raise hand, minimize presentation
+   On narrow screens the stock widths (60 + 238 + 108 = 406px) exceed the
+   available width, so the left cluster is flex-shrunk to 0 and its buttons
+   overflow off-screen. Below we give every group its natural width, shrink
+   the controls to 44px and let space-between distribute the clusters. */
+@media (max-width: 640px) {
+  html body section#ActionsBar {
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+  html body #ActionsBar > div {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 48px !important;
+    padding: 0 6px !important;
+    margin: 0 !important;
+    gap: 2px !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    overflow: visible !important;
+  }
+  /* Groups never collapse and never push siblings out of the viewport */
+  html body #ActionsBar > div > div {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    min-width: 0 !important;
+    padding: 0 !important;
+    gap: 2px !important;
+    overflow: visible !important;
+  }
+  /* Left cluster wrapper (its parent is display:contents, so this div is the flex item) */
+  html body #ActionsBar > div > div:nth-child(3) > div {
+    gap: 2px !important;
+    width: auto !important;
+    min-width: 0 !important;
+  }
+  /* Middle cluster children and the nested audio wrapper keep content width */
+  html body #ActionsBar > div > div:nth-child(2) > * {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    min-width: 0 !important;
+    gap: 2px !important;
+  }
+  html body #ActionsBar > div > div:nth-child(2) > span > div {
+    width: auto !important;
+    min-width: 0 !important;
+  }
+  html body #ActionsBar .buttonWrapper {
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    min-height: 44px !important;
+    padding: 0 !important;
+    border-radius: 14px !important;
+  }
+  /* Softer, brand-tinted surface for default (non-primary) buttons */
+  html body #ActionsBar .buttonWrapper[color="default"] {
+    background: linear-gradient(180deg, #1c3163 0%, #152549 100%) !important;
+    border: 1px solid rgba(120, 160, 255, 0.18) !important;
+    color: #dbe6ff !important;
+  }
+  html body #ActionsBar .buttonWrapper[color="default"]:hover {
+    background: linear-gradient(180deg, #243d7a 0%, #1a2f5e 100%) !important;
+    border-color: rgba(120, 160, 255, 0.4) !important;
+    color: #fff !important;
+  }
+}
+/* Very small phones (320-350px): tighten further so nothing clips */
+@media (max-width: 350px) {
+  html body #ActionsBar > div {
+    padding: 0 4px !important;
+  }
+  html body #ActionsBar > div > div {
+    gap: 2px !important;
+  }
+  html body #ActionsBar .buttonWrapper {
+    width: 38px !important;
+    height: 38px !important;
+    min-width: 38px !important;
+    min-height: 38px !important;
+    border-radius: 11px !important;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* 14. Chat panel v3 — compact bubbles, branded composer               */
+/* ------------------------------------------------------------------ */
+html body [data-test="chatTitle"] {
+  font-weight: 700 !important;
+  font-size: 15px !important;
+  background: linear-gradient(180deg, rgba(76, 141, 255, 0.1) 0%, rgba(76, 141, 255, 0.02) 100%) !important;
+}
+html body [data-test="chatMessages"],
+html body #chat-list {
+  padding: 10px 10px 14px 10px !important;
+}
+html body [data-test="chatMessageItem"] {
+  margin-top: 10px !important;
+}
+html body [data-test="chatMessageItem"]:first-child {
+  margin-top: 2px !important;
+}
+/* bubble: opaque navy surface (survives DarkReader's colour remap, unlike glass) */
+html body [data-test="chatMessageItem"] .chat-message-content {
+  background: linear-gradient(180deg, #1b2e5c 0%, #16264c 100%) !important;
+  border: 1px solid rgba(120, 160, 255, 0.18) !important;
+  border-radius: 16px !important;
+  color: #eef3ff !important;
+  padding: 8px 12px !important;
+  box-shadow: 0 10px 20px -16px rgba(0, 0, 0, 0.85) !important;
+}
+/* drop BBB's nested vertical paddings (they doubled the bubble height) */
+html body [data-test="chatMessageItem"] .chat-message-content > div {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+html body [data-test="chatMessageItem"] [data-test="chatMessageNotificationContent"] {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  padding: 4px 2px !important;
+  text-align: center !important;
+}
+html body [data-test="chatMessageItem"] [data-test="chatMessageNotificationContent"] p {
+  font-size: 12.5px !important;
+  line-height: 1.75 !important;
+  color: #b9c7e6 !important;
+  margin: 0 !important;
+}
+html body [data-test="chatMessageItem"] [data-test="chatMessageNotificationContent"] i {
+  font-size: 18px !important;
+  color: #7fb0ff !important;
+  flex: 0 0 auto !important;
+}
+html body [data-test="chatMessageItem"] [data-test="messageContent"],
+html body [data-test="chatMessageItem"] [data-test="messageContent"] p,
+html body [data-test="chatMessageItem"] .chat-message-content p {
+  font-size: 14.5px !important;
+  line-height: 1.85 !important;
+  margin: 0 !important;
+  color: #eef3ff !important;
+  overflow-wrap: anywhere !important;
+}
+/* sender row: avatar, name, time */
+html body [data-test="chatMessageItem"] div[color] {
+  border-radius: 12px !important;
+  font-weight: 700 !important;
+  box-shadow: 0 4px 10px -6px rgba(0, 0, 0, 0.7) !important;
+}
+html body [data-test="chatMessageItem"] div[color] + div > div > div:first-child {
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  color: #cfe0ff !important;
+}
+html body [data-test="chatMessageItem"] div[color] + div time {
+  font-size: 11px !important;
+  color: #8a9bbb !important;
+  font-variant-numeric: tabular-nums !important;
+}
+/* composer */
+html body form:has(#message-input) {
+  margin-top: 0 !important;
+  padding: 8px 10px 10px 10px !important;
+  background: linear-gradient(180deg, rgba(10, 19, 40, 0.0) 0%, rgba(8, 15, 34, 0.92) 40%) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
+  box-sizing: border-box !important;
+}
+html body form:has(#message-input) > div {
+  gap: 6px !important;
+  align-items: center !important;
+}
+html body form:has(#message-input) > div > div:has(#message-input) {
+  box-shadow: none !important;
+  background: #14244c !important;
+  border: 1px solid rgba(120, 160, 255, 0.22) !important;
+  border-radius: 16px !important;
+  padding: 0 !important;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease !important;
+}
+html body form:has(#message-input):focus-within > div > div:has(#message-input) {
+  border-color: #4c8dff !important;
+  box-shadow: 0 0 0 3px rgba(76, 141, 255, 0.22) !important;
+}
+html body #message-input {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 15px !important;
+  box-shadow: none !important;
+  color: #f2f6ff !important;
+  font-size: 14.5px !important;
+  line-height: 1.6 !important;
+  padding: 10px 12px !important;
+  min-height: 44px !important;
+  box-sizing: border-box !important;
+}
+html body #message-input:focus,
+html body #message-input:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+  border: 0 !important;
+}
+html body [data-test="sendMessageButton"] {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px !important;
+  min-height: 44px !important;
+  padding: 0 !important;
+  border-radius: 14px !important;
+}
+html body [data-test="sendMessageButton"] > span {
+  padding: 0 !important;
+  border-radius: 14px !important;
+  background: transparent !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* ------------------------------------------------------------------ */
+/* 15. Whiteboard (tldraw) v3 — Paramis night-canvas theme             */
+/* ------------------------------------------------------------------ */
+html body .tl-container {
+  --color-background: #0c1a38;
+  --color-panel: #10204a;
+  --color-panel-contrast: #16295a;
+  --color-text: #e8edf7;
+  --color-primary: #2a52f0;
+  --color-selected: #4c8dff;
+  --color-low: #10204a;
+}
+html body .tl-background {
+  background-color: #0c1a38 !important;
+  background-image: radial-gradient(rgba(120, 160, 255, 0.13) 1px, transparent 1.4px) !important;
+  background-size: 22px 22px !important;
+}
+html body .tl-container .tlui-layout__bottom {
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  padding: 0 6px !important;
+  box-sizing: border-box !important;
+}
+html body .tl-container .tlui-layout__bottom__main {
+  width: 100% !important;
+}
+html body .tl-container .tlui-toolbar {
+  width: 100% !important;
+  padding: 0 0 8px !important;
+  box-sizing: border-box !important;
+}
+html body .tl-container .tlui-toolbar__inner {
+  width: 100% !important;
+  gap: 6px !important;
+  align-items: center !important;
+  box-sizing: border-box !important;
+}
+html body .tl-container .tlui-toolbar__left {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+html body .tl-container .tlui-toolbar__tools {
+  background: #10204a !important;
+  border: 1px solid rgba(120, 160, 255, 0.2) !important;
+  border-radius: 15px !important;
+  box-shadow: 0 10px 24px -14px rgba(0, 0, 0, 0.85) !important;
+  box-sizing: border-box !important;
+  align-items: center !important;
+}
+html body .tl-container .tlui-toolbar__tools.tlui-toolbar__tools__mobile {
+  height: 42px !important;
+  padding: 3px 4px !important;
+  gap: 1px !important;
+  flex: 0 1 auto !important;
+  min-width: 0 !important;
+}
+html body .tl-container .tlui-toolbar__tools:not(.tlui-toolbar__tools__mobile) {
+  height: 42px !important;
+  padding: 3px 4px !important;
+  flex: 0 0 auto !important;
+}
+html body .tl-container .tlui-toolbar__tools__mobile > .tlui-popover {
+  display: flex !important;
+  align-items: center !important;
+}
+html body .tl-container .tlui-layout__mobile .tlui-button__tool,
+html body .tl-container .tlui-layout__mobile .tlui-menu__trigger {
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 34px !important;
+  min-height: 34px !important;
+  border-radius: 11px !important;
+  color: #cddaf5 !important;
+  background: transparent !important;
+  padding: 0 !important;
+}
+html body .tl-container .tlui-layout__mobile .tlui-button__tool:hover,
+html body .tl-container .tlui-layout__mobile .tlui-menu__trigger:hover {
+  background: rgba(120, 160, 255, 0.16) !important;
+  color: #ffffff !important;
+}
+html body .tl-container .tlui-layout__mobile .tlui-button__tool[data-state="selected"] {
+  background: linear-gradient(135deg, #2a52f0 0%, #4c8dff 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 14px -6px rgba(35, 71, 232, 0.9) !important;
+}
+html body .tl-container .tlui-layout__mobile .tlui-button__tool > .tlui-icon,
+html body .tl-container .tlui-layout__mobile .tlui-menu__trigger > .tlui-icon {
+  width: 20px !important;
+  height: 20px !important;
+}
+html body .tl-container .tlui-button__tool::after,
+html body .tl-container .tlui-menu__trigger::after {
+  border-radius: 11px !important;
+}
+/* undo / redo / whiteboard options pills over the stage */
+html body button.tlui-undo,
+html body button.tlui-redo {
+  background: #10204a !important;
+  border: 1px solid rgba(120, 160, 255, 0.2) !important;
+  color: #dbe6ff !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 18px -12px rgba(0, 0, 0, 0.85) !important;
+}
+html body button.tlui-undo:hover,
+html body button.tlui-redo:hover {
+  background: #1a3168 !important;
+  color: #ffffff !important;
+}
+html body button.tlui-undo:disabled,
+html body button.tlui-redo:disabled {
+  opacity: 0.45 !important;
+}
+html body [data-test="whiteboardOptionsButton"] {
+  background: #10204a !important;
+  border: 1px solid rgba(120, 160, 255, 0.2) !important;
+  color: #dbe6ff !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 18px -12px rgba(0, 0, 0, 0.85) !important;
+}
+
+/* ------------------------------------------------------------------ */
+/* 16. Presentation slide controls — branded and never clipped         */
+/* ------------------------------------------------------------------ */
+/* #presentationToolbarWrapper is a 3-column RTL grid:
+     col1 (right) = empty spacer for the (recording) slot
+     col2 (middle) = prevSlide, skipSlide <select>, nextSlide
+     col3 (left)  = multi-user whiteboard toggle, fit-to-width
+   BBB's equal 1fr columns make the middle cluster spill over its
+   neighbours on narrow screens, so we use 1fr auto 1fr. */
+html body #presentationToolbarWrapper {
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  max-width: 100vw !important;
+  height: 46px !important;
+  box-sizing: border-box !important;
+  padding: 0 8px !important;
+  gap: 4px !important;
+  align-items: center !important;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) !important;
+  overflow: hidden !important;
+  background: linear-gradient(180deg, #101f44 0%, #0c1832 100%) !important;
+  border-top: 1px solid rgba(120, 160, 255, 0.14) !important;
+}
+html body #presentationToolbarWrapper > div:nth-child(2) {
+  min-width: 0 !important;
+  overflow: hidden !important;
+}
+html body #presentationToolbarWrapper > div:nth-child(2) > div {
+  display: none !important;
+}
+html body #presentationToolbarWrapper > div:nth-child(3),
+html body #presentationToolbarWrapper > div:nth-child(4) {
+  display: flex !important;
+  min-width: 0 !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+}
+html body #presentationToolbarWrapper button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 36px !important;
+  min-height: 36px !important;
+  padding: 0 !important;
+  background: rgba(120, 160, 255, 0.1) !important;
+  border: 1px solid rgba(120, 160, 255, 0.16) !important;
+  color: #dbe6ff !important;
+  border-radius: 11px !important;
+  box-shadow: none !important;
+  transition: background-color 0.15s ease, color 0.15s ease !important;
+}
+html body #presentationToolbarWrapper button:hover {
+  background: rgba(76, 141, 255, 0.24) !important;
+  color: #ffffff !important;
+}
+html body #presentationToolbarWrapper button[aria-disabled="true"] {
+  opacity: 0.4 !important;
+}
+html body #presentationToolbarWrapper button span,
+html body #presentationToolbarWrapper button i {
+  color: inherit !important;
+}
+html body #presentationToolbarWrapper select {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  box-sizing: border-box !important;
+  width: auto !important;
+  min-width: 96px !important;
+  max-width: 130px !important;
+  height: 36px !important;
+  padding: 0 10px 0 28px !important;
+  background-color: rgba(120, 160, 255, 0.1) !important;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23cddaf5' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>") !important;
+  background-repeat: no-repeat !important;
+  background-position: left 9px center !important;
+  background-size: 14px 14px !important;
+  border: 1px solid rgba(120, 160, 255, 0.16) !important;
+  border-radius: 11px !important;
+  color: #e8edf7 !important;
+  font-family: var(--pm-font) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  text-align: center !important;
+  text-align-last: center !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+html body #presentationToolbarWrapper select option {
+  background: #0f1c38 !important;
+  color: #e8edf7 !important;
+}
+@media (max-width: 400px) {
+  html body #presentationToolbarWrapper {
+    padding: 0 6px !important;
+    gap: 2px !important;
+  }
+  html body #presentationToolbarWrapper > div:nth-child(3),
+  html body #presentationToolbarWrapper > div:nth-child(4) {
+    gap: 2px !important;
+  }
+  html body #presentationToolbarWrapper button {
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+    min-height: 34px !important;
+    border-radius: 10px !important;
+  }
+  html body #presentationToolbarWrapper select {
+    height: 34px !important;
+    min-width: 88px !important;
+    max-width: 112px !important;
+    font-size: 12.5px !important;
+    padding: 0 8px 0 24px !important;
+    background-position: left 7px center !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html body *,
   html body *::before,
