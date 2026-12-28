@@ -146,13 +146,13 @@ export async function createBbbMeeting(params: {
     allowStartStopRecording: recordingOn,
     duration: params.durationMinutes,
     guestPolicy: params.guestPolicy ?? "ALWAYS_ACCEPT",
-    welcome: `به کلاس «${params.name}» خوش آمدید 👋<br/>برای صحبت، میکروفون را روشن کنید و برای سؤال از «دست بالا» استفاده کنید.`,
+    welcome: `به کلاس «${params.name}» خوش آمدید 👋<br/>برای صحبت کردن، میکروفون را از نوار پایین روشن کنید؛ برای پرسش، دست خود را بالا ببرید و برای گفت‌وگو با استاد و هم‌کلاسی‌ها، دکمه‌ی «گفتگو» را بزنید.`,
     moderatorOnlyMessage: recordingOn
       ? "راهنمای استاد: ضبط را از دکمه‌ی بالای صفحه شروع کنید؛ حضور و غیاب و نمره‌ی مشارکت پس از پایان کلاس خودکار در پارامیس ثبت می‌شود."
       : "راهنمای استاد: حضور و غیاب و نمره‌ی مشارکت پس از پایان کلاس خودکار در پارامیس ثبت می‌شود. برای پایان کلاس از دکمه‌ی «پایان کلاس» در بالای صفحه استفاده کنید.",
     notifyRecordingIsOn: recordingOn,
     meetingKeepEvents: true,
-    bannerText: "پارامیس LMS — کلاس آنلاین امن",
+    bannerText: "پارامیس LMS",
     bannerColor: "#2347E8",
     logo: getBbbBrandingLogoUrl(false) ?? (base ? `${base}/icons/icon-192.png` : undefined),
     darklogo: getBbbBrandingLogoUrl(true) ?? (base ? `${base}/icons/icon-192.png` : undefined),
@@ -227,7 +227,7 @@ export function paramisClientSettings(role: "moderator" | "attendee"): Record<st
     "userdata-bbb_ask_for_feedback_on_logout": "false",
     "userdata-bbb_hide_presentation_on_join": "false",
     "userdata-bbb_auto_swap_layout": "false",
-    "userdata-bbb_client_title": "پارامیس LMS | کلاس آنلاین",
+    "userdata-bbb_client_title": "پارامیس LMS",
     ...(getBbbBrandingCssUrl() ? { "userdata-bbb_custom_style_url": getBbbBrandingCssUrl() as string } : {}),
     "userdata-bbb_custom_style": PARAMIS_BBB_STYLE,
   };

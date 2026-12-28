@@ -1,0 +1,6 @@
+{
+  "requiredSdkVersion": "~0.0.105",
+  "name": "ParamisChatButton",
+  "javascriptEntrypointUrl": "https://%%DOMAIN%%/plugins/paramis-chat-button/ParamisChatButton.js?v=3",
+  "localesBaseUrl": "https://%%DOMAIN%%/plugins/paramis-chat-button/"
+}

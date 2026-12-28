@@ -29,6 +29,7 @@ import {
   ShieldCheck,
   Sparkles,
   Square,
+  UserCheck,
   Users,
   Video,
   VideoOff,
@@ -523,7 +524,7 @@ function ClassroomInner() {
   /* ENTERING (loading)                                                  */
   /* ------------------------------------------------------------------ */
   if (phase === "entering") {
-    const steps = ["تأیید هویت و نقش شما", "بررسی ظرفیت و وضعیت اتاق", "اتصال امن به کلاس آنلاین"];
+    const steps = ["تأیید هویت و نقش شما", "آماده‌سازی اتاق کلاس", "اتصال به کلاس آنلاین"];
     return (
       <div className="min-h-[100dvh] bg-[#060D1F] text-white flex items-center justify-center p-4 relative overflow-hidden">
         <div className="pointer-events-none absolute -top-32 -left-24 w-[420px] h-[420px] rounded-full bg-primary/25 blur-[130px]" aria-hidden="true" />
@@ -601,10 +602,10 @@ function ClassroomInner() {
       },
     ];
     const guideItems = [
-      { icon: Mic, title: "میکروفون", text: "برای صحبت، دسترسی میکروفون را در پنجره مرورگر تأیید کنید." },
-      { icon: Video, title: "دوربین", text: "برای نمایش تصویر، اجازه دسترسی به دوربین لازم است." },
-      { icon: ShieldCheck, title: "ورود امن", text: "لینک ورود شما یک‌بارمصرف است و فقط برای شما صادر شده." },
-      { icon: Wifi, title: "اینترنت پایدار", text: "برای بهترین کیفیت، از اتصال پایدار و مرورگر به‌روز استفاده کنید." },
+      { icon: Mic, title: "میکروفون", text: "برای صحبت کافی است میکروفون را روشن کنید؛ اگر مرورگر اجازه خواست، تأیید کنید." },
+      { icon: Video, title: "دوربین", text: "تصویر شما به‌صورت پیش‌فرض خاموش است و هر زمان بخواهید می‌توانید آن را روشن کنید." },
+      { icon: ShieldCheck, title: "ورود امن", text: "ورود شما با لینک اختصاصی و یک‌بارمصرف انجام می‌شود و فقط برای شما صادر شده است." },
+      { icon: Wifi, title: "اینترنت پایدار", text: "برای بهترین کیفیت صدا و تصویر، از اتصال پایدار و مرورگر به‌روز استفاده کنید." },
     ];
 
     return (
@@ -614,7 +615,7 @@ function ClassroomInner() {
 
         <header className="relative z-10 border-b border-white/[0.07] bg-[#060D1F]/70 backdrop-blur-xl">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-            <ParamisLogo dark subtitle="اتاق کلاس آنلاین" />
+            <ParamisLogo dark />
             <Link
               href="/app/sessions"
               className="inline-flex items-center gap-1.5 text-xs font-bold text-white/75 hover:text-white h-10 px-3.5 rounded-xl border border-white/10 bg-white/[0.04] hover:bg-white/[0.1] transition-colors"
@@ -640,16 +641,16 @@ function ClassroomInner() {
                       اتاق انتظار فعال
                     </span>
                   )}
-                  <span className="inline-flex items-center gap-1.5 px-2.5 h-7 rounded-lg bg-white/10 border border-white/15 text-white/85 text-[11px] font-bold">
-                    <ShieldCheck className="w-3.5 h-3.5 text-[#4ADE9B]" aria-hidden="true" />
-                    کلاس آنلاین امن
+                  <span className="inline-flex items-center gap-1.5 px-2.5 h-7 rounded-lg bg-primary/20 border border-primary/35 text-[#CFE0FF] text-[11px] font-bold">
+                    <UserCheck className="w-3.5 h-3.5 text-[#9DB8FF]" aria-hidden="true" />
+                    ورود به‌عنوان {roleLabel}
                   </span>
                 </div>
                 <h1 className="text-2xl sm:text-[34px] font-black leading-[1.35] tracking-tight">
                   {session?.title ?? "در حال دریافت اطلاعات جلسه..."}
                 </h1>
                 <p className="text-white/70 text-sm leading-7 max-w-2xl">
-                  {session?.description || "جلسه آموزشی آنلاین با ارائه استاد، پرسش و پاسخ و اشتراک صفحه."}
+                  {session?.description || "در این کلاس، درس را همراه با ارائه‌ی استاد، پرسش و پاسخ زنده و گفت‌وگوی مستقیم با هم‌کلاسی‌ها تجربه می‌کنید."}
                 </p>
                 <div className="flex flex-wrap items-center gap-2 pt-1">
                   {session && (
@@ -680,7 +681,7 @@ function ClassroomInner() {
                 <div className="flex items-center justify-between gap-2">
                   <p className="text-[13px] font-extrabold text-white flex items-center gap-2">
                     <Sparkles className="w-4 h-4 text-[#9DB8FF]" aria-hidden="true" />
-                    آمادگی ورود به کلاس
+                    ورود به کلاس
                   </p>
                   {canJoin && (
                     <span className="inline-flex items-center gap-1.5 text-[10px] font-bold text-[#4ADE9B]">
@@ -712,11 +713,14 @@ function ClassroomInner() {
                   <>
                     <div className="space-y-2.5">
                       {[
-                        { label: "تأیید دسترسی شما به جلسه", ok: true },
-                        { label: "تأیید عضویت و نقش سازمانی", ok: true },
-                        { label: "در دسترس بودن اتاق", ok: canJoin },
+                        { label: "دسترسی شما به این جلسه تأیید شد", ok: true },
+                        { label: "عضویت و نقش شما در کلاس تأیید شد", ok: true },
+                        { label: canJoin ? "اتاق کلاس آماده‌ی ورود است" : "اتاق کلاس هنوز آماده نیست", ok: canJoin },
                         {
-                          label: "ظرفیت آزاد اتاق",
+                          label:
+                            session.totalParticipants < session.maxParticipants
+                              ? "ظرفیت کلاس برای ورود شما آزاد است"
+                              : "ظرفیت کلاس تکمیل است",
                           ok: session.totalParticipants < session.maxParticipants,
                         },
                       ].map((check) => (
@@ -750,7 +754,7 @@ function ClassroomInner() {
                         </button>
                         <p className="text-[11px] text-white/45 text-center leading-6 flex items-center justify-center gap-1.5">
                           <ShieldCheck className="w-3.5 h-3.5 text-[#4ADE9B]" aria-hidden="true" />
-                          لینک ورود یک‌بارمصرف · اتصال رمزنگاری‌شده
+                          لینک ورود اختصاصی · اتصال امن و رمزنگاری‌شده
                         </p>
                       </div>
                     ) : (
@@ -836,7 +840,7 @@ function ClassroomInner() {
                   <span className="w-8 h-8 rounded-xl bg-primary/20 text-[#9DB8FF] flex items-center justify-center">
                     <Info className="w-4 h-4" aria-hidden="true" />
                   </span>
-                  راهنمای ورود
+                  نکته‌های ورود به کلاس
                 </h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
                   {guideItems.map((g) => (
